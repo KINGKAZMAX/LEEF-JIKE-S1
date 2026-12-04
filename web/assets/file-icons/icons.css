@@ -1,0 +1,28 @@
+.file-symbol.leef-file-art:is(.leef-file-fig, .leef-file-pdf, .leef-file-word),
+.v5-document:is(.leef-file-fig, .leef-file-pdf, .leef-file-word),
+.document-symbol:is(.leef-file-fig, .leef-file-pdf, .leef-file-word) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+:is(.leef-file-fig, .leef-file-pdf, .leef-file-word)::before,
+:is(.leef-file-fig, .leef-file-pdf, .leef-file-word)::after { content: none !important; }
+:is(.leef-file-fig, .leef-file-pdf, .leef-file-word) > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

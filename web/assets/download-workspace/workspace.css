@@ -1,0 +1,212 @@
+.lx-host .file-symbol.leef-file-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  isolation: isolate;
+  box-shadow: 0 4px 6px #090b1c38;
+}
+
+.lx-host .file-symbol.leef-file-photo {
+  padding: 4px;
+  border: 1px solid #dedbea;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.lx-host .leef-file-photo::before { content: none; }
+.lx-host .leef-file-photo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+/* File illustrations share LEEF's lilac, graphite and blue palette. */
+.lx-host .file-symbol.leef-file-document {
+  border: 0;
+  border-radius: 5px;
+  clip-path: polygon(0 0, 71% 0, 100% 25%, 100% 100%, 0 100%);
+  background: linear-gradient(155deg, #fff, #e6dff4);
+}
+
+.lx-host .leef-file-document::before {
+  width: 30%;
+  height: 26%;
+  background: #b0a6c4;
+  border-radius: 0 0 0 3px;
+  clip-path: none;
+}
+
+.lx-host .leef-file-document::after {
+  content: "";
+  position: absolute;
+  inset: 28% 15% 26%;
+  z-index: -1;
+  background: repeating-linear-gradient(to bottom, #8275985e 0 1px, transparent 1px 4px);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+.lx-host .leef-file-document[data-format="CSV"]::after {
+  background: repeating-linear-gradient(to right, #80739462 0 1px, transparent 1px 5px), repeating-linear-gradient(to bottom, #80739462 0 1px, transparent 1px 4px);
+}
+.lx-host .leef-file-document[data-format="ZIP"]::after {
+  inset: 0 37% 43% 46%;
+  border-inline: 1px solid #73668b;
+  background: repeating-linear-gradient(to bottom, #73668b 0 2px, #d8cee9 2px 4px);
+}
+
+.lx-host .file-symbol.leef-file-document > span {
+  inset: auto 0 8%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4e406a;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  text-shadow: 0 1px #fff;
+}
+
+.lx-host .lx-finder.leef-download-window {
+  --download-bg: #20222e;
+  --download-panel: #2d3042;
+  --download-border: #43465a;
+  background: var(--download-bg);
+}
+
+.lx-host .leef-download-window > .lx-window-title {
+  left: 205px;
+  color: #f2edff;
+  background: #33364b;
+  border-bottom: 1px solid var(--download-border);
+}
+
+.lx-host .leef-download-window .lx-finder-layout { grid-template-columns: 205px minmax(0, 1fr); }
+.lx-host .leef-download-window .lx-finder-layout > aside {
+  padding-inline: 12px;
+  background: var(--download-panel);
+  border-right: 1px solid var(--download-border);
+}
+.lx-host .leef-download-window .lx-finder-layout > aside > button {
+  justify-content: flex-start;
+  height: 35px;
+  padding-inline: 10px;
+  font-size: 15px;
+  color: #eeecfb;
+}
+.lx-host .leef-download-window .lx-finder-layout > aside > button.active {
+  background: #514774;
+  color: #fff;
+}
+.lx-host .leef-download-window .lx-finder-layout > aside > button::before {
+  content: attr(data-workspace-icon);
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  margin-right: 7px;
+  color: #d5b5ff;
+  font-size: 18px;
+}
+.lx-host .leef-download-window .lx-finder-content,
+.lx-host .leef-download-window .lx-download-container,
+.lx-host .leef-download-window .lx-finder-count { background: var(--download-bg); }
+
+.lx-host .leef-download-window .lx-finder-path {
+  order: 3;
+  background: var(--download-panel);
+  border-top: 1px solid var(--download-border);
+  color: #d3cbee;
+  font-size: 12px;
+}
+.lx-host .leef-download-window .lx-finder-count { color: #a8a8bf; }
+.lx-host .leef-download-window .lx-download-container.is-icons {
+  display: flex;
+  flex-direction: column;
+  align-content: stretch;
+  gap: 0;
+  padding: 0 !important;
+}
+.leef-download-date { flex: none; border-bottom: 1px solid #ffffff1a; }
+.leef-download-date summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  cursor: pointer;
+  color: #ece8fa;
+  font-weight: 650;
+  font-size: 17px;
+}
+.leef-download-date summary span { color: #b5afcc; font-size: 12px; font-weight: 500; }
+.leef-download-date summary:focus-visible { outline: 2px solid #c5acff; outline-offset: -3px; }
+.leef-download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 4px 8px;
+  padding: 4px 12px 10px;
+}
+.lx-host .lx-download-container.is-icons .leef-download-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 134px;
+  height: auto;
+  gap: 5px;
+  padding: 8px 6px 5px;
+  text-align: center;
+  color: #f0ebfb;
+  background: transparent;
+  cursor: default;
+}
+.lx-host .lx-download-container.is-icons .leef-download-tile:is(:hover,.hovered) { background: #ffffff10; }
+.lx-host .lx-download-container.is-icons .leef-download-tile:is(.selected,.owned) { background: #5d4b88; }
+.lx-host .leef-download-tile .file-symbol { width: 56px; height: 64px; margin: 0 0 3px; }
+.lx-host .leef-download-tile .leef-file-photo { width: 66px; }
+.lx-host .leef-download-tile .file-symbol.is-folder { width: 68px; height: 51px; margin-top: 13px; }
+.lx-host .leef-download-tile .leef-file-document > span { font-size: 11px; }
+.leef-download-filename {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.leef-download-meta { font-size: 12px; color: #a6baff; }
+.lx-host .lx-download-container.is-icons .lx-download-group { width: 100%; }
+.lx-host .lx-download-container.is-icons .lx-download-group .lx-download-row { min-height: 46px; height: auto; }
+.lx-host .lx-finder-path .leef-download-crumb {
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: #d4b8ff;
+  text-decoration: underline;
+  font-size: inherit;
+  cursor: pointer;
+}
+.lx-host .leef-download-folders {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.lx-host .leef-download-folder {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #6a5d8a;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #2c2543;
+  color: #ede7fc;
+  cursor: pointer;
+}
+.lx-host .leef-download-folder .file-symbol { width: 24px; height: 18px; }
+.lx-host .lx-download-container .lx-download-row.leef-revealed-version {
+  outline: 2px solid #bd99ff;
+  outline-offset: -2px;
+  background: #524079;
+}

@@ -1,0 +1,332 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111112"><title>认识 LEEF · 透明智能体图鉴 · V5</title><link rel="icon" type="image/x-icon" href="favicon.ico?v=leef-brand-20261118"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=leef-brand-20261118"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=leef-brand-20261118"><style>:root{color-scheme:dark;--bg:#111112;--muted:#66666c;--text:#e6e5ea;--line:#ffffff12;--lfa-shell-opacity:.80;--lfa-core-blur:3px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;min-height:100vh}button,a,input{-webkit-tap-highlight-color:transparent}button,a{color:inherit}button{font:inherit;cursor:pointer;border:0;background:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #bda5ff;outline-offset:6px}a{text-decoration:none}.topbar{height:88px;margin:0 4.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:1.6px;font-weight:600}.brand svg{width:23px;height:23px;fill:none;stroke:#a78ae7;stroke-width:1.2}.brand-divider{height:16px;width:1px;background:#444;margin:0 11px}.edition{font-size:9px;letter-spacing:2.1px;color:#8e8b93;font-weight:400}.top-right{display:flex;gap:8px;align-items:center;color:#96939c;font-size:11px}.status-dot{height:5px;width:5px;background:#b8a2e4;border-radius:50%;box-shadow:0 0 10px #9673e855}.text-button{font-size:11px;margin-left:32px;color:#b2aeb8}.text-button span{margin-left:9px;color:#65616b}main{max-width:1240px;margin:auto;padding:0 42px}.intro{display:flex;justify-content:space-between;align-items:flex-end;margin:50px 0 15px}.eyebrow{font-size:9px;font-weight:500;letter-spacing:2px;color:#89818e;margin:0 0 14px}h1{font-size:24px;font-weight:400;letter-spacing:1px;line-height:1.6;margin:0}h1 span{color:#716d79;margin-left:12px}.intro-note{font-size:11px;color:#77717d;line-height:1.9;margin:0 0 5px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 20px;padding:8px 0 12px;min-height:560px}.agent-card{position:relative;display:flex;align-items:center;justify-content:center;min-height:183px;border-radius:28px;outline:none;isolation:isolate}.agent-card::before{content:'';position:absolute;inset:15px;background:radial-gradient(ellipse,#8060cb0a,transparent 70%);opacity:0;transition:opacity .5s}.agent-card:hover::before{opacity:1}.agent-art{width:158px;height:158px;transform-style:preserve-3d;position:relative;will-change:transform;animation:float 6s ease-in-out infinite;animation-delay:var(--delay);transition:filter .5s;filter:drop-shadow(0 18px 14px #0002)}.agent-card:nth-child(4n+2) .agent-art{width:151px;height:151px}.agent-card:nth-child(4n+3) .agent-art{width:156px;height:156px}.agent-card:hover .agent-art{filter:drop-shadow(0 10px 24px #7045c52a)}.agent-svg{width:100%;height:100%;overflow:visible}.shell-fill{opacity:var(--lfa-shell-opacity)}.core{filter:blur(var(--lfa-core-blur));transform-origin:64px 64px}.agent-card:hover .core{animation:innerFloat 3s ease-in-out infinite}.agent-label{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;color:#aba0ba;opacity:0;transform:translateY(3px);transition:opacity .3s,transform .3s;letter-spacing:1px}.agent-label small{font-size:8px;color:#645b70;margin-right:9px;letter-spacing:1px}.agent-card:hover .agent-label,.agent-card:focus-visible .agent-label{opacity:1;transform:none}.gallery-caption{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:19px;color:#655e6c;font-size:9px;letter-spacing:1.5px}.gallery-caption>span+span{letter-spacing:.5px}.arrow{margin-left:13px;color:#a496b5}footer{margin:30px 4.5% 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-label{font-size:8px;letter-spacing:1.7px;color:#5d5664}.toolbar{display:flex;align-items:center;border:1px solid #ffffff10;background:#1a181c99;border-radius:40px;padding:4px 9px;backdrop-filter:blur(15px)}.toolbar button{height:35px;padding:0 15px;display:flex;gap:9px;align-items:center;color:#9e96a6;font-size:10px;transition:color .2s}.toolbar button:hover{color:#e4d6f5}.toolbar button>span:first-child{font-size:15px}.toolbar i{width:1px;height:12px;background:#ffffff10}.grid-icon{font-size:17px!important}.checker{background-color:#17141e;background-image:linear-gradient(45deg,#24202d 25%,transparent 25%),linear-gradient(-45deg,#24202d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#24202d 75%),linear-gradient(-45deg,transparent 75%,#24202d 75%);background-size:32px 32px;background-position:0 0,0 16px,16px -16px,-16px 0}.paused .agent-art,.paused .core{animation-play-state:paused!important}.clean .topbar,.clean .intro,.clean .gallery-caption,.clean .footer-label{visibility:hidden}.clean .gallery{min-height:65vh}.clean .toolbar{opacity:.25;transition:opacity .3s}.clean .toolbar:hover{opacity:1}.clean .agent-label{display:none}dialog{border:1px solid #ffffff16;background:#17151b;padding:0;color:var(--text);border-radius:24px;max-width:calc(100vw - 40px);box-shadow:0 40px 120px #0008}dialog::backdrop{background:#08070bc7;backdrop-filter:blur(14px)}#viewer{width:940px;overflow:hidden}.viewer-shell{display:grid;grid-template-columns:1.35fr 1fr;position:relative}.close{position:absolute;right:17px;top:13px;width:36px;height:36px;font-size:26px;font-weight:200;color:#9a90a5;z-index:10}.close:hover{color:white}.viewer-stage{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#2f244130,#11101540 65%)}.viewer-index{position:absolute;left:30px;top:29px;font-size:10px;letter-spacing:2px;color:#7b6b8e}.large-agent{width:350px;height:350px;transition:transform .15s ease-out;filter:drop-shadow(0 28px 25px #0003)}.viewer-nav{position:absolute;bottom:26px;left:29px;right:29px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;color:#655a72}.viewer-nav button{width:35px;height:35px;border:1px solid #ffffff18;border-radius:50%;color:#b5a5c7}.viewer-nav button:hover{background:#ffffff0a}.viewer-detail{padding:72px 42px 40px;border-left:1px solid #ffffff0a}.viewer-detail h2{font-size:30px;margin:0 0 4px;letter-spacing:2px;font-weight:400}.english-name{font-size:10px;color:#83718e;letter-spacing:3px;text-transform:uppercase;margin:6px 0 25px}.agent-description{font-size:12px;line-height:1.9;color:#a298ad;min-height:48px}.material-caption{font-size:8px;letter-spacing:1.5px;color:#706279;margin-top:36px}.swatches{display:flex;gap:5px;align-items:center;margin:15px 0 30px}.swatches>span{height:18px;width:18px;border-radius:50%;background:linear-gradient(135deg,#d4b6ff,#5126a9);border:1px solid #c4a0ff33}.swatches>span:nth-child(2){background:linear-gradient(135deg,#fcd999,#de5798)}.swatches>span:nth-child(3){background:linear-gradient(135deg,#86d5ee,#6335d2)}.swatches p{font-size:9px;margin-left:7px;color:#8e809d}.range-label{display:flex;justify-content:space-between;font-size:10px;color:#a89ab4;margin:20px 0 10px}.range-label output{color:#71637e;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#b49ace;height:3px;cursor:pointer;display:block}.reset-button{display:flex;justify-content:space-between;width:100%;margin-top:26px;padding:12px 0;border-top:1px solid #ffffff10;color:#9c8aa9;font-size:10px}.detail-note{font-size:9px;color:#5e5169;margin:20px 0 0}#about{width:470px;padding:48px}#about h2{font-size:30px;line-height:1.5;font-weight:400;margin:23px 0}#about>p:not(.eyebrow){font-size:12px;line-height:2;color:#a598b1}#about small{display:block;color:#6f617c;font-size:10px;line-height:1.8;margin-top:25px}@keyframes float{0%,100%{transform:translateY(2px) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}@keyframes innerFloat{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(1px,-2px) rotate(3deg)}}@media(min-height:950px){.intro{margin-top:65px}.gallery{min-height:650px}.agent-art{width:180px;height:180px}.agent-card:nth-child(4n+2) .agent-art{width:175px;height:175px}.agent-card:nth-child(4n+3) .agent-art{width:178px;height:178px}}@media(max-width:800px){.topbar{height:72px}.top-right>span{display:none}.text-button{margin-left:0}.edition{font-size:8px;letter-spacing:1.2px}main{padding:0 25px}.intro{margin:35px 0 18px}h1{font-size:19px}h1 span{display:block;margin:0}.intro-note{font-size:9px}.gallery{gap:4px 5px;min-height:490px}.agent-art,.agent-card:nth-child(n) .agent-art{width:128px;height:128px}.agent-card{min-height:155px}.footer-label{display:none}footer{justify-content:center}.viewer-shell{grid-template-columns:1fr 1fr}.viewer-stage{min-height:510px}.large-agent{width:270px;height:270px}.viewer-detail{padding:60px 23px 25px}.swatches p{font-size:8px}.viewer-nav span{font-size:8px}.viewer-nav{left:17px;right:17px}}@media(max-width:540px){.brand{font-size:18px;gap:8px}.brand-divider{margin:0 3px}.edition{font-size:7px;letter-spacing:1px}.text-button{font-size:9px}.intro-note{display:none}.intro{margin-bottom:20px}.gallery{grid-template-columns:repeat(3,1fr);gap:20px 0;min-height:620px}.agent-art,.agent-card:nth-child(n) .agent-art{width:108px;height:108px}.agent-card{min-height:127px}.agent-label{bottom:-3px;font-size:8px;opacity:.65;transform:none}.agent-label small{font-size:7px;margin-right:4px}.gallery-caption{font-size:7px;letter-spacing:1px;gap:12px}.gallery-caption>span+span{font-size:8px;letter-spacing:0}.toolbar button{padding:0 11px;font-size:9px}main{padding:0 15px}.viewer-shell{grid-template-columns:1fr}.viewer-stage{min-height:310px}.large-agent{width:235px;height:235px}.viewer-detail{padding:25px 30px;border-left:0;border-top:1px solid #ffffff0a}.viewer-detail h2{font-size:25px}.viewer-detail .eyebrow{display:none}.english-name{margin:5px 0 13px}.agent-description{min-height:0;margin-bottom:0}.material-caption,.swatches,.detail-note{display:none}.viewer-nav{bottom:10px}.viewer-index{top:20px;left:23px}.range-label{margin-top:18px}.reset-button{margin-top:22px}dialog{max-height:92dvh;overflow:auto}#about{padding:38px 28px}.clean .gallery{min-height:70vh}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Keep the original gallery and material; only the inner-core choices are new. */
+.label-icon-name{font-size:8px;color:#776985;letter-spacing:0}
+.icon-heading{display:flex;justify-content:space-between;margin:25px 0 12px;color:#ac9bbb;font-size:10px}
+.icon-heading>span:last-child{color:#796987}
+.icon-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.icon-option{aspect-ratio:1;min-width:0;padding:7px;border:1px solid #ffffff0a;border-radius:9px;background:#ffffff02;transition:border-color .2s,background .2s}
+.icon-option svg{display:block;width:100%;height:100%}
+.icon-option:hover{border-color:#b89ed955;background:#b89ed911}
+.icon-option[aria-pressed=true]{border-color:#b89ed9aa;background:#b89ed91a}
+.icon-option:focus-visible{outline-offset:2px}
+#viewer{max-height:92dvh;overflow:auto}
+.viewer-detail{padding-top:52px;padding-bottom:28px}
+.viewer-detail .material-caption{margin-top:24px}
+.viewer-detail .swatches{margin-bottom:24px}
+.viewer-stage{min-height:640px}
+@media(max-width:800px){.viewer-stage{min-height:580px}.icon-option{padding:5px}.icon-picker{gap:4px}}
+@media(max-width:540px){.label-icon-name{display:none}.viewer-stage{min-height:280px}.viewer-detail{padding:25px 30px}.icon-heading{margin-top:22px}.icon-picker{gap:6px}.icon-option{padding:9px}.icon-heading>span:last-child{font-size:10px}}
+
+.agent-art>leef-avatar,.large-agent>leef-avatar{display:block;width:100%;height:100%;aspect-ratio:1}.collection-home{font-size:11px;color:#b9a9d0;margin-right:20px}.collection-home:hover{color:#fff}@media(max-width:540px){.collection-home{margin-right:5px;font-size:10px}.top-right>span:not(.status-dot){display:none}}
+
+.open-model{display:inline-flex;align-items:center;gap:12px;padding:9px 16px;margin-top:16px;border:1px solid #7265a0;border-radius:22px;background:#292337;color:#eee9ff;font-size:13px;text-decoration:none}.open-model:hover,.open-model:focus-visible{background:#3c3153;border-color:#ae9ed9}.open-model span{color:#c1abf2}
+
+/* Use the supplied editable brand assets at their natural 340:128 ratio. */
+.leef-site-logo{display:block;width:104px;height:auto;aspect-ratio:340/128;object-fit:contain;flex-shrink:0}
+.v5-logo .leef-site-logo{width:104px;max-width:none}
+.v5-footer .v5-logo .leef-site-logo{width:112px}
+.v4-home-link{display:inline-flex;align-items:center;gap:12px}
+.v4-home-link .leef-site-logo{width:104px;max-width:none}
+.v4-home-link>span{margin-left:0}
+.brand>.leef-site-logo{width:110px;max-width:none;height:auto;aspect-ratio:340/128;object-fit:contain;flex-shrink:0;overflow:visible}
+@media(max-width:700px){.v5-logo .leef-site-logo{width:88px}.v5-logo{gap:8px}.v4-home-link .leef-site-logo{width:96px}.brand>.leef-site-logo{width:96px}}
+@media(max-width:370px){.v5-nav .v5-logo .leef-site-logo{width:74px}.v5-nav .v5-logo{gap:5px}.brand>.leef-site-logo{width:84px}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="#" aria-label="回到图鉴"><img class="leef-site-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMzQwIDEyOCIgd2lkdGg9IjM0MCIgaGVpZ2h0PSIxMjgiIHJvbGU9ImltZyI+PHRpdGxlPkxFRUYgTG9nbyDigJMgTGlnaHQgV29yZG1hcms8L3RpdGxlPjxkZWZzPgogICAgPHBhdGggaWQ9ImxvZ29kLXNoZWxsIiBkPSJNNDQgMjBDNTYgNyA3OSAxMiA4NyAyN0MxMDkgMjUgMTI0IDQ3IDExMSA2NkMxMTkgODUgMTA4IDExMiA4NyAxMTJDNzcgMTE3IDY3IDEwOSA2MiAxMDNDNDUgMTIxIDIxIDExMyAxNiA5NkMxMCA4OCAxMyA3NSAxNSA2OUMtMSA1NCA2IDM0IDI0IDMxQzI4IDI0IDMzIDIxIDQ0IDIwWiIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsb2dvZC1ib2R5IiB4MT0iMjQiIHkxPSIxNSIgeDI9Ijk1IiB5Mj0iMTIyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0QzYyRkYiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNDkzMEVEIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQTE2MUZCIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsb2dvZC1zdGlja2VyIiB4MT0iMjQiIHkxPSI3MCIgeDI9IjgyIiB5Mj0iMjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0VEODNFQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZFQzhCQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ibG9nb2QtbWlzdCIgY3g9Ii4yNiIgY3k9Ii4yIiByPSIuNzUiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRDRERkZGIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIuNTQiIHN0b3AtY29sb3I9IiM5Nzg0RkYiIHN0b3Atb3BhY2l0eT0iLjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNEQkFDRkUiIHN0b3Atb3BhY2l0eT0iLjA0Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsb2dvZC1yaW0iIHgxPSIyMiIgeTE9IjI1IiB4Mj0iMTA1IiB5Mj0iMTE4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNEOERGRkYiIHN0b3Atb3BhY2l0eT0iLjczIi8+PHN0b3Agb2Zmc2V0PSIuNDkiIHN0b3AtY29sb3I9IiNCOEFDRkYiIHN0b3Atb3BhY2l0eT0iLjIxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjBDRUZGIiBzdG9wLW9wYWNpdHk9Ii43Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8dXNlIHhsaW5rOmhyZWY9IiNsb2dvZC1zaGVsbCIgZmlsbD0idXJsKCNsb2dvZC1ib2R5KSIgLz4KICAKICAgIDxwYXRoIGQ9Ik0yMyAzNSAzMSAzMFEzMyAyNyAzNyAyN0g0OVE1MiAyNyA1NSAzMEw2MSAzNUg5NlExMDMgMzUgMTAzIDQzVjc3UTEwMyA4NCA5NiA4NEgyOFEyMSA4NCAyMSA3N1Y0MFEyMSAzNyAyMyAzNVoiIGZpbGw9InVybCgjbG9nb2Qtc3RpY2tlcikiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyIDUyKSByb3RhdGUoLTExIDM1IDI0KSBzY2FsZSguNTkpIi8+CiAgICA8cGF0aCBkPSJNNDUgODFjMTAgNCAyNiA1IDM4IDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRTBGRSIgc3Ryb2tlLW9wYWNpdHk9Ii4zNyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjbG9nb2Qtc2hlbGwiIGZpbGw9InVybCgjbG9nb2QtbWlzdCkiLz4KICAgIDxwYXRoIGQ9Ik0yMiA0NkMyMyAzNyAzNCAzNyA0MCAzMUM0OCAyNSA1NSAxOSA2NCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjFGMEZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjYyIi8+CiAgICA8cGF0aCBkPSJNODEgMTA0Qzk3IDEwNCAxMDQgOTEgMTA1IDg0IiBmaWxsPSJub25lIiBzdHJva2U9IiNFQUMzRkYiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii40OCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjbG9nb2Qtc2hlbGwiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNsb2dvZC1yaW0pIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNNTMgNDZMNDkgNjRNNzAgNDZMNjYgNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkRGOCIgc3Ryb2tlLXdpZHRoPSI2LjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9IiNGNkYyRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MCAzNSkiPgogIDxwYXRoIGQ9Ik0wIDBoMTN2NDRoMjZ2MTJIMHoiLz4KICA8cGF0aCBkPSJNNDkgMGg0MXYxMUg2MnYxMWgyNHYxMUg2MnYxMmgyOHYxMUg0OXoiLz4KICA8cGF0aCBkPSJNMTAxIDBoNDF2MTFoLTI4djExaDI0djExaC0yNHYxMmgyOHYxMWgtNDF6Ii8+CiAgPHBhdGggZD0iTTE1MyAwaDQxdjExaC0yOHYxM2gyNHYxMWgtMjR2MjFoLTEzeiIvPgogIDwvZz48L3N2Zz4K" alt="LEEF"><span class="brand-divider"></span><span class="edition">AGENT COLLECTION</span></a><div class="top-right"><a class="collection-home" href="index.html">返回官网 ↗</a><span class="status-dot"></span><span>12 souls · 18 icons</span><button class="text-button" id="aboutButton">关于这组形象 <span>↗</span></button></div></header>
+<main><div class="intro"><div><p class="eyebrow">MATERIAL STUDY — 002</p><h1>有一点透明。<span>有一点小情绪。</span></h1><a class="open-model" href="leef-3d.html">360° 查看立体智能体 <span aria-hidden="true">↗</span></a></div><p class="intro-note">熟悉的透明小宇宙，装进新的图标。<br>点击形象，更换内芯。</p></div>
+<section class="gallery" aria-label="12 个智能体形象" id="gallery"></section>
+<div class="gallery-caption"><span>FROSTED VIOLET · 18 ICON CORES</span><span>点击任意形象，放大查看 <span class="arrow">↗</span></span></div>
+</main>
+<footer><span class="footer-label">A LITTLE PRESENCE, A LITTLE MAGIC.</span><div class="toolbar" aria-label="展示设置"><button id="motionButton" aria-pressed="true"><span id="motionIcon">Ⅱ</span><span id="motionText">暂停动态</span></button><i></i><button id="backgroundButton" aria-pressed="false"><span class="grid-icon">▦</span><span>透视背景</span></button><i></i><button id="cleanButton" aria-pressed="false"><span>⛶</span><span>纯净展示</span></button></div><span class="footer-label">LEEF / 2026</span></footer>
+<dialog id="viewer" aria-labelledby="viewerName"><div class="viewer-shell"><button class="close" aria-label="关闭详情">×</button><div class="viewer-stage"><div class="viewer-index" id="viewerIndex"></div><div id="largeAgent" class="large-agent"></div><div class="viewer-nav"><button id="prevButton" aria-label="上一个">←</button><span>拖动指针，看看光影</span><button id="nextButton" aria-label="下一个">→</button></div></div><aside class="viewer-detail"><p class="eyebrow">MEET YOUR LITTLE SOUL</p><h2 id="viewerName"></h2><p class="english-name" id="viewerEnglish"></p><p class="agent-description" id="viewerDescription"></p><div class="icon-heading"><span>内芯图标</span><span id="currentIconName"></span></div><div class="icon-picker" id="iconPicker" role="group" aria-label="选择内芯图标"></div><div class="material-caption">MATERIAL / 材质</div><div class="swatches"><span></span><span></span><span></span><p>雾面紫 · 彩色透射 · 柔光</p></div><label class="range-label" for="transparency">外壳透光 <output id="transparencyValue">70%</output></label><input id="transparency" type="range" min="20" max="100" value="70"><label class="range-label" for="frost">朦胧程度 <output id="frostValue">60%</output></label><input id="frost" type="range" min="0" max="100" value="60"><button class="reset-button" id="resetButton">恢复参考材质 <span>↺</span></button><p class="detail-note">每一个形状，都有自己的情绪。</p></aside></div></dialog>
+<dialog id="about"><button class="close" aria-label="关闭说明">×</button><p class="eyebrow">ABOUT THIS COLLECTION</p><h2>十二种形态，<br>同一种柔软。</h2><p>保留原来十二个智能体的花瓣轮廓、紫色外壳、发光表情与内芯配色，内部形状替换为你提供的 Core Flat Icons。</p><p>共重绘 18 个图标。主画面默认展示前 12 个；点击任意智能体，可切换全部 18 个内芯，并调整外壳透光与朦胧程度。</p><small>网页为参考图的视觉重建，并非原始 3D 模型或原始材质文件。</small></dialog>
+<script>/* Reused from the user's LEEF transparent-agent collection. */
+(() => {
+/* Silhouettes redrawn from the user's 3 × 6 Core Flat Icons reference.
+   Geometry follows the icon sheet; every fill comes from the agent's existing palette. */
+const coreIcons = [
+  {name:'耳机',en:'Headphones',draw:([a,b])=>`<path d="M48 9C24 9 10 28 10 51c0 15 7 27 20 34v10h40V85h10c9 0 12-5 12-14V49C92 26 74 9 48 9Z" fill="${a}"/><path d="M51 8v30" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><circle cx="51" cy="47" r="17" fill="${b}"/>`},
+  {name:'日历',en:'Calendar',draw:([a,b])=>`<rect x="8" y="14" width="84" height="80" rx="12" fill="${a}"/><path d="M20 14h60a12 12 0 0 1 12 12v9H8v-9a12 12 0 0 1 12-12Z" fill="${b}"/><path d="M32 9v13M68 9v13" fill="none" stroke="${b}" stroke-width="9" stroke-linecap="round"/>`},
+  {name:'望远镜 · I',en:'Binoculars I',draw:([a,b])=>`<path d="M20 8h10c8 0 13 5 13 13v8h14v-8c0-8 5-13 13-13h10c6 0 10 4 12 11l11 49c4 19-5 29-21 29-13 0-23-9-23-23V55H41v19c0 14-10 23-23 23C2 97-7 87-3 68L8 19C10 12 14 8 20 8Z" transform="translate(7 2) scale(.86)" fill="${b}"/><circle cx="27" cy="76" r="12" fill="${a}"/><circle cx="73" cy="76" r="12" fill="${a}"/>`},
+  {name:'望远镜 · II',en:'Binoculars II',draw:([a,b])=>`<path d="M26 8c10 0 17 6 17 15v11h14V23c0-9 7-15 17-15 8 0 14 5 16 13l11 51H-1l11-51C12 13 18 8 26 8Z" fill="${b}"/><path d="M39 46h22v27H39Z" fill="${b}"/><circle cx="22" cy="76" r="22" fill="${a}"/><circle cx="78" cy="76" r="22" fill="${a}"/>`},
+  {name:'图钉',en:'Pushpin',draw:([a,b])=>`<path d="M38 65 9 94" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M57 8c4-5 10-5 14-1l22 22c5 5 4 10-1 14L70 57l-8 29c-1 6-8 8-12 4L11 51c-5-5-3-11 3-13l28-7Z" fill="${a}"/>`},
+  {name:'编辑',en:'Edit',draw:([a,b])=>`<rect x="5" y="14" width="79" height="80" rx="10" fill="${a}"/><path d="m41 60 37-37 14-14c3-3 6-3 9 0l7 7c3 3 3 6 0 9L57 76l-20 4c-2 0-3-1-3-3Z" transform="translate(-1 -3)" fill="${b}"/>`},
+  {name:'笑脸日历',en:'Happy Calendar',draw:([a,b])=>`<rect x="8" y="19" width="84" height="75" rx="11" fill="${a}"/><path d="M27 15v15M73 15v15" stroke="${b}" stroke-width="13" stroke-linecap="round"/><circle cx="37" cy="49" r="6.5" fill="${b}"/><circle cx="63" cy="49" r="6.5" fill="${b}"/><path d="M31 66c6 18 32 18 38 0" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'切换开关',en:'Toggles',draw:([a,b])=>`<rect x="5" y="7" width="90" height="38" rx="19" fill="${a}"/><rect x="5" y="57" width="90" height="38" rx="19" fill="${a}"/><circle cx="73" cy="26" r="10" fill="${b}"/><circle cx="27" cy="76" r="10" fill="${b}"/>`},
+  {name:'点触',en:'Touch',draw:([a,b])=>`<path d="M25 39a24 24 0 1 1 48 0" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M41 35c0-11 16-11 16 0v27h15c12 0 19 9 19 20v10c0 4-3 6-7 6H44c-6 0-10-3-13-7l-4-7c-5-9 0-17 14-18Z" fill="${a}"/>`},
+  {name:'机器人',en:'Robot',draw:([a,b])=>`<path d="M13 39H9c-6 0-9 5-9 11v7c0 5 5 8 13 7Zm74 0h4c6 0 9 5 9 11v7c0 5-5 8-13 7Z" fill="${b}"/><path d="M25 84v9M75 84v9" fill="none" stroke="${b}" stroke-width="13" stroke-linecap="round"/><rect x="10" y="14" width="80" height="76" rx="19" fill="${a}"/><path d="M20 41h60v24H20Z" fill="${b}"/><path d="M27 78h6M67 78h6" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'折叠地图',en:'Folded Map',draw:([a,b,c])=>`<path d="m6 15 29-7 30 7 27-6c5-1 8 2 8 7v66c0 5-2 7-6 8l-29 7-30-7-27 6c-5 1-8-2-8-7V23c0-4 2-7 6-8Z" fill="${a}"/><path d="m35 8 30 7v82l-30-7Z" fill="${b}"/><path d="m65 15 29-6c3-1 6 2 6 6v66c0 5-2 8-6 9l-29 7Z" fill="${c}"/>`},
+  {name:'水杯',en:'Glass',draw:([a,b])=>`<path d="M15 8h70c4 0 6 2 5 6l-8 68c-1 12-7 17-19 17H37c-12 0-18-5-19-17l-8-68c-1-4 1-6 5-6Z" fill="${a}"/><path d="M23 39h54l-5 41c-1 7-4 9-11 9H39c-7 0-10-2-11-9Z" fill="${b}"/>`},
+  {name:'植物',en:'Plant',draw:([a,b])=>`<path d="M51 78V58c0-20-11-31-19-34M52 68c4-16 13-22 23-26" fill="none" stroke="${a}" stroke-width="8" stroke-linecap="round"/><path d="M5 5C39 3 53 14 43 36 22 53 7 41 5 5ZM94 20c-1 28-15 37-32 27-11-19 0-31 32-27Z" fill="${a}"/><path d="M31 70h40l-4 24c0 4-2 5-6 5H41c-4 0-6-1-6-5Z" fill="${b}"/>`},
+  {name:'对话',en:'Chat',draw:([a,b])=>`<path d="M50 5a45 45 0 1 1-20 85L8 95c-3 1-4 0-3-3l6-20A45 45 0 0 1 50 5Z" fill="${a}"/><path d="M31 40h38M31 61h24" stroke="${b}" stroke-width="8" stroke-linecap="round"/>`},
+  {name:'硬盘',en:'Drive',draw:([a,b])=>`<path d="m18 12-13 42h90L82 12c-1-5-5-7-10-7H28c-5 0-9 2-10 7Z" fill="${b}"/><rect x="5" y="52" width="90" height="41" rx="7" fill="${a}"/><path d="M28 73h18" stroke="${b}" stroke-width="9" stroke-linecap="round"/><circle cx="73" cy="73" r="6.5" fill="${b}"/>`},
+  {name:'图片',en:'Image',draw:([a,b,c])=>`<rect x="8" y="8" width="84" height="84" rx="10" fill="${a}"/><circle cx="65" cy="35" r="11.5" fill="${b}"/><path d="M50 70c15-8 30-7 42-2v14c0 7-4 10-10 10H50Z" fill="${b}"/><path d="M8 51c34-8 54 11 59 41H18c-7 0-10-4-10-10Z" fill="${b}"/><path d="M67 92C62 66 44 50 24 50" fill="none" stroke="${c}" stroke-width="6"/>`},
+  {name:'打字机',en:'Typewriter',draw:([a,b])=>`<path d="M25 8h50c5 0 8 4 8 9v28H17V17c0-5 3-9 8-9Z" fill="${a}"/><path d="M14 45c0-5 5-8 10-8h15v5a11 11 0 0 0 22 0v-5h15c5 0 10 3 10 8v12l10 20v10c0 5-4 9-9 9H13c-5 0-9-4-9-9V77l10-20Z" fill="${b}"/><path d="M9 52h7M84 52h7" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M28 67h7M48 67h7M68 67h7M28 83h46" stroke="${a}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'博物馆',en:'Museum',draw:([a,b])=>`<path d="M13 40h74v40H13Z" fill="${b}"/><path d="M30 40v39M60 40v39" stroke="${a}" stroke-width="12"/><rect x="5" y="79" width="90" height="18" rx="5" fill="${a}"/><path d="m8 33 37-25c3-2 7-2 10 0l37 25c6 4 4 12-3 12H11c-7 0-9-8-3-12Z" fill="${a}"/>`}
+];
+
+// Original inner-core palettes, in the same order as the twelve existing agents.
+const corePalettes = [
+ ['#ed42cf','#ffe6a0','#9e23f3'], ['#b39bff','#f3a14a','#dd3965'],
+ ['#f6be76','#ef4c80','#a845fc'], ['#66dcbd','#527cfc','#c3e56f'],
+ ['#ef5fbc','#906cff','#e77c8d'], ['#75dbb5','#548cff','#dbed5a'],
+ ['#f7999f','#ffe3ad','#f7999f'], ['#397fc9','#396cec','#397fc9'],
+ ['#d2b3ff','#d183f7','#a289ee'], ['#37c6ef','#6466ff','#5edfff'],
+ ['#6fd0d2','#c953dc','#8aafd9'], ['#f891b3','#ba5ae3','#e57abf']
+];
+function coreIconSVG(iconIndex, palette) {
+ return `<svg viewBox="-5 0 110 105" aria-hidden="true">${coreIcons[iconIndex].draw(palette)}</svg>`;
+}
+function agentIconMarkup(agent, index) {
+ const size=index===9?52:65, x=index===9?38:31.5, y=index===9?51:32;
+ return `<g class="lfa-core-icon" data-icon="${agent.icon}" transform="translate(${x} ${y}) scale(${size/100})">${coreIcons[agent.icon].draw(corePalettes[index])}</g>`;
+}
+
+/* Existing silhouettes and expressions with reference icon cores. */
+const agents = [
+  {
+    "name": "灵感",
+    "en": "Spark",
+    "description": "一束暖暖的灵感，正在透明的小脑袋里悄悄发光。",
+    "path": "M44 20C56 7 79 12 87 27C109 25 124 47 111 66C119 85 108 112 87 112C77 117 67 109 62 103C45 121 21 113 16 96C10 88 13 75 15 69C-1 54 6 34 24 31C28 24 33 21 44 20Z",
+    "eyes": "<path d=\"M49 48L44 68M64 49L59 68\"/>",
+    "tilt": -6,
+    "icon": 0
+  },
+  {
+    "name": "甜心",
+    "en": "Sweet Tooth",
+    "description": "把一点点甜，藏进今天的心情。每一段日程，也可以很柔软。",
+    "path": "M42 22C56 9 77 13 87 25C108 26 123 48 113 66C123 88 108 113 89 111C75 117 66 110 60 106C44 121 21 113 16 98C9 88 13 76 15 69C1 53 13 30 31 29Z",
+    "eyes": "<path d=\"M55 41L54 53M69 39L68 51\"/>",
+    "tilt": 5,
+    "icon": 1
+  },
+  {
+    "name": "眨眼",
+    "en": "A Little Wink",
+    "description": "发现了一个好点子。嘘，这是只属于我们的默契。",
+    "path": "M49 23C63 9 87 15 92 33C110 31 124 45 119 61C117 71 109 77 101 79C108 95 97 114 80 115C67 119 58 113 52 106C33 120 10 106 13 87C0 74 2 54 19 45C20 30 34 21 49 23Z",
+    "eyes": "<path d=\"M49 54L44 74M68 57L57 66L67 75\"/>",
+    "tilt": -7,
+    "icon": 2
+  },
+  {
+    "name": "出神",
+    "en": "Daydream",
+    "description": "思绪转了一个圈，又一个圈。正在自己的小宇宙漫游。",
+    "path": "M45 25C58 12 78 16 88 28C108 28 122 47 116 64C112 74 115 81 111 93C106 109 87 108 77 104C64 111 51 107 44 105C24 112 9 100 10 82C1 66 6 47 23 43C25 33 32 27 45 25Z",
+    "eyes": "<g class=\"lfa-spiral\" stroke-width=\"1.6\"><path d=\"M40 74C24 79 24 57 36 59C47 61 43 74 35 71C29 69 33 62 37 65C40 68 35 70 34 67\"/><path d=\"M65 82C49 87 49 65 61 67C72 69 68 82 60 79C54 77 58 70 62 73C65 76 60 78 59 75\"/></g>",
+    "tilt": 1,
+    "icon": 3
+  },
+  {
+    "name": "晕乎",
+    "en": "Dizzy Daisy",
+    "description": "信息有一点多，世界有一点转。让我们慢慢来。",
+    "path": "M43 23C58 7 79 14 88 30C108 26 123 43 115 62C111 70 106 74 102 76C117 91 105 113 86 114C75 118 66 110 61 106C42 122 20 111 18 94C1 90 4 68 14 61C1 43 16 27 33 30Z",
+    "eyes": "<g stroke-width=\"1.6\"><path d=\"M45 62C29 67 29 45 41 47C52 49 48 62 40 59C34 57 38 50 42 53C45 56 40 58 39 55\"/><path d=\"M70 70C54 75 54 53 66 55C77 57 73 70 65 67C59 65 63 58 67 61C70 64 65 66 64 63\"/></g>",
+    "tilt": 6,
+    "icon": 4
+  },
+  {
+    "name": "探头",
+    "en": "Peekaboo",
+    "description": "藏在小小的壳里，偷偷看看外面的世界。你也在看我吗？",
+    "path": "M47 29C63 17 82 23 91 36C109 36 120 53 113 69C120 82 113 101 99 104C89 111 75 106 67 105C54 113 42 108 36 105C17 109 6 98 10 83C1 69 9 49 25 47C28 36 36 30 47 29Z",
+    "eyes": "<path d=\"M35 79L34 84M48 78L47 85\"/>",
+    "tilt": -5,
+    "icon": 5
+  },
+  {
+    "name": "心动",
+    "en": "Supernova",
+    "description": "有一颗小太阳，在胸口“砰”地亮了一下。",
+    "path": "M50 24C65 6 90 10 95 31C114 30 126 46 116 64C112 71 108 77 105 80C119 97 107 117 90 115C74 118 65 109 59 106C40 119 17 119 16 98C13 88 20 79 20 75C3 67 5 43 10 34C20 23 36 31 40 30Z",
+    "eyes": "<path d=\"M43 50L44 69M57 48L57 68\"/>",
+    "tilt": -6,
+    "icon": 6
+  },
+  {
+    "name": "安静",
+    "en": "Soft Silence",
+    "description": "不用一直说话。安安静静地陪着，也很好。",
+    "path": "M44 25C58 12 81 17 87 34C107 35 120 50 112 68C119 86 106 104 90 101C77 116 61 108 54 102C37 112 20 104 21 91C1 89 1 69 13 59C8 40 22 29 37 30Z",
+    "eyes": "<path d=\"M55 45L53 55M69 46L67 56\"/>",
+    "tilt": 4,
+    "icon": 7
+  },
+  {
+    "name": "开心",
+    "en": "Happy Pocket",
+    "description": "一口装下今天的好心情。笑一笑，紫色也会变甜。",
+    "path": "M44 23C59 9 80 17 88 31C109 31 123 48 114 67C123 88 112 111 91 109C78 118 66 111 60 104C43 117 20 112 17 95C4 88 7 72 13 64C1 49 16 31 33 31Z",
+    "eyes": "<path d=\"M48 46L48 56M62 47L62 57\"/>",
+    "tilt": -3,
+    "icon": 8
+  },
+  {
+    "name": "躲猫猫",
+    "en": "Little Hideaway",
+    "description": "缩成一团柔软的小云。今天想被轻轻地发现。",
+    "path": "M39 47C52 32 78 32 87 45C105 42 117 57 114 72C120 80 120 100 111 105C91 109 71 108 64 108C49 109 29 109 15 108C4 105 5 95 10 82C9 61 20 47 39 47Z",
+    "eyes": "<path d=\"M37 77L38 77M51 79L52 79\"/>",
+    "tilt": 0,
+    "icon": 9
+  },
+  {
+    "name": "好奇",
+    "en": "Curious Cloud",
+    "description": "头歪一点，问题再多一点。每一件小事都值得好奇。",
+    "path": "M45 24C58 11 81 15 88 31C109 27 125 44 116 62C113 73 102 77 99 78C111 95 99 117 80 113C66 118 56 108 52 104C32 116 11 104 14 86C0 83 1 63 13 54C17 35 30 29 45 24Z",
+    "eyes": "<path d=\"M63 39Q69 48 70 59M77 36Q84 47 84 57\"/>",
+    "tilt": 4,
+    "icon": 10
+  },
+  {
+    "name": "温柔",
+    "en": "Warm Embrace",
+    "description": "粉红色的温度，刚刚好。给你一个透明的拥抱。",
+    "path": "M45 24C57 10 79 13 87 30C107 30 124 45 114 64C117 83 108 95 92 96C86 116 65 119 52 105C35 119 14 106 16 88C0 81 0 60 14 53C19 36 31 29 45 24Z",
+    "eyes": "<path d=\"M52 36Q46 44 44 54M65 38Q59 46 57 55\"/>",
+    "tilt": 4,
+    "icon": 11
+  }
+];
+
+function agentSVG(index, prefix='card', coreIndex=null) {
+ const a={...agents[index],icon:coreIndex??agents[index].icon},id=`${prefix}-${index}`;
+ return `<svg class="lfa-svg" viewBox="0 0 128 128" role="img" aria-label="${a.name}：半透明蓝紫色花瓣智能体"><defs>
+ <path id="${id}-shape" d="${a.path}"/>
+ <clipPath id="${id}-clip"><use href="#${id}-shape"/></clipPath>
+ <linearGradient id="${id}-base" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#2D2BFF"/><stop offset=".5" stop-color="#4941FF"/><stop offset="1" stop-color="#6358FF"/></linearGradient>
+ <radialGradient id="${id}-haze" cx="45%" cy="80%" r="65%"><stop stop-color="#6358ff" stop-opacity=".20"/><stop offset=".55" stop-color="#5148ff" stop-opacity=".09"/><stop offset="1" stop-color="#8b82ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${id}-rim"><stop offset=".48" stop-color="#5148ff" stop-opacity="0"/><stop offset=".79" stop-color="#918aff" stop-opacity=".10"/><stop offset="1" stop-color="#b2adff" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="${id}-edge" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#c3c6ff" stop-opacity=".73"/><stop offset=".3" stop-color="#9b9aff" stop-opacity=".21"/><stop offset=".65" stop-color="#4941ff" stop-opacity=".1"/><stop offset="1" stop-color="#a29aff" stop-opacity=".37"/></linearGradient>
+ <filter id="${id}-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.15"/></filter>
+ <filter id="${id}-bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="${id}-surface" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter>
+ </defs>
+ <g transform="rotate(${a.tilt} 64 64)">
+ <use href="#${id}-shape" fill="#5148ff" opacity=".15" filter="url(#${id}-soft)"/>
+ <g clip-path="url(#${id}-clip)">
+ <use class="lfa-shell-fill" href="#${id}-shape" fill="url(#${id}-base)"/>
+ <g class="lfa-core" opacity=".83">${agentIconMarkup(a,index)}</g>
+ <use href="#${id}-shape" fill="url(#${id}-haze)"/>
+ <use href="#${id}-shape" fill="none" stroke="#9290ff" stroke-width="7" opacity=".24" filter="url(#${id}-bloom)"/>
+ <use href="#${id}-shape" fill="none" stroke="url(#${id}-edge)" stroke-width="2.5" filter="url(#${id}-soft)"/>
+ <use href="#${id}-shape" fill="none" stroke="url(#${id}-edge)" stroke-width=".6" opacity=".55"/>
+ </g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9e9" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#${id}-bloom)">${a.eyes}</g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}-surface)">${a.eyes}</g>
+ </g></svg>`;
+}
+
+window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
+})();
+
+/* All illustration geometry comes from the existing transparent-agent collection. */
+(() => {
+ 'use strict';
+ const {agents,coreIcons,corePalettes,agentSVG,coreIconSVG}=window.LeefAvatarCatalog;
+ const taskCores={search:2,explain:13,chat:13,versions:1,history:1,relations:10,pin:4,organize:14};
+ let serial=0;
+ const randomVariant=()=>Math.floor(Math.random()*agents.length);
+ const normalize=v=>Math.max(0,Math.min(agents.length-1,Number.isInteger(Number(v))?Number(v):0));
+ const styles=`
+ :host{display:inline-block;aspect-ratio:1/1;line-height:0;vertical-align:middle;flex-shrink:0;contain:style;user-select:none;-webkit-user-select:none}
+ .lfa-frame{display:block;width:100%;height:100%;aspect-ratio:1/1;pointer-events:none}
+ .lfa-svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:none}
+ .lfa-shell-fill{opacity:var(--lfa-shell-opacity,.8)}
+ .lfa-core{filter:blur(var(--lfa-core-blur,3px));transform-origin:64px 64px}
+ :host([state=idle]) .lfa-frame{animation:lfa-breathe 5s ease-in-out infinite}
+ :host([state=working]) .lfa-core{animation:lfa-working 1.3s ease-in-out infinite}
+ :host([paused]) .lfa-frame,:host([paused]) .lfa-core{animation:none!important}
+ @keyframes lfa-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+ @keyframes lfa-working{0%,100%{opacity:.7}50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.lfa-frame,.lfa-core{animation:none!important;transition:none!important}}
+ `;
+ class LeefAvatar extends HTMLElement{
+  static get observedAttributes(){return ['variant','core','task','state','label'];}
+  constructor(){super();this._variant=randomVariant();this._id='lfa-'+(++serial);this._key='';this.attachShadow({mode:'open'});}
+  connectedCallback(){
+   this.classList.add('lfa-avatar');if(!this.hasAttribute('variant'))this.setAttribute('variant',String(this._variant));
+   this.setAttribute('role','img');this._ready=true;this.paint();
+  }
+  attributeChangedCallback(){if(this._ready)this.paint();}
+  get variant(){return this._variant;}
+  get coreIndex(){
+   if(this.hasAttribute('core')){const v=Number(this.getAttribute('core'));if(Number.isInteger(v)&&coreIcons[v])return v;}
+   return taskCores[this.getAttribute('task')]??agents[this._variant].icon;
+  }
+  setTask(task='idle'){if(this.getAttribute('task')!==task)this.setAttribute('task',task);}
+  paint(){
+   this._variant=normalize(this.getAttribute('variant')??this._variant);const core=this.coreIndex,key=this._variant+'/'+core;
+   this.dataset.variant=String(this._variant);this.dataset.core=String(core);this.dataset.coreName=coreIcons[core].name;
+   if(key!==this._key){
+    this._key=key;this.shadowRoot.innerHTML='<style>'+styles+'</style><span class="lfa-frame">'+agentSVG(this._variant,this._id,core).replace('role="img"','aria-hidden="true"').replace(/ aria-label="[^"]*"/,'')+'</span>';
+   }
+   this.setAttribute('aria-label',this.getAttribute('label')||'LEEF · '+agents[this._variant].name+' · '+coreIcons[core].name);
+  }
+ }
+ customElements.define('leef-avatar',LeefAvatar);
+ window.LeefAvatar=Object.freeze({
+  create({variant,core,task='idle',state='static',className='',label='LEEF 智能体'}={}){
+   const n=document.createElement('leef-avatar');if(variant!==undefined)n.setAttribute('variant',String(normalize(variant)));if(core!==undefined)n.setAttribute('core',String(core));n.setAttribute('task',task);n.setAttribute('state',state);n.setAttribute('label',label);n.className=className;return n;
+  },
+  randomVariant,
+  variants:agents.map((a,i)=>({index:i,name:a.name,en:a.en,description:a.description,icon:a.icon})),
+  icons:coreIcons.map((i,index)=>({index,name:i.name,en:i.en})),
+  palettes:corePalettes.map(p=>[...p]),
+  iconSVG:(index,variant=0)=>coreIconSVG(index,corePalettes[normalize(variant)]),
+  taskCores:Object.freeze({...taskCores})
+ });
+})();
+</script><script>(() => {
+const agents=LeefAvatar.variants.map(a=>({...a})),coreIcons=LeefAvatar.icons,corePalettes=LeefAvatar.palettes;
+const coreIconSVG=(index,palette)=>LeefAvatar.iconSVG(index,corePalettes.indexOf(palette));
+const agentSVG=index=>`<leef-avatar variant="${index}" core="${agents[index].icon}" label="LEEF · ${agents[index].name}"></leef-avatar>`;
+const gallery=document.getElementById('gallery');
+gallery.innerHTML=agents.map((a,i)=>`<button class="agent-card" data-index="${i}" aria-label="放大查看${a.name}，内芯图标：${coreIcons[a.icon].name}"><div class="agent-art" style="--delay:-${i*.63}s">${agentSVG(i)}</div><div class="agent-label"><small>${String(i+1).padStart(2,'0')}</small>${a.name}<span class="label-icon-name"> / ${coreIcons[a.icon].name}</span></div></button>`).join('');
+const viewer=document.getElementById('viewer'),large=document.getElementById('largeAgent'),about=document.getElementById('about');
+let current=0,lastFocus=null;
+function resetMaterial(){document.getElementById('transparency').value=70;document.getElementById('frost').value=60;viewer.style.setProperty('--lfa-shell-opacity','.80');viewer.style.setProperty('--lfa-core-blur','3px');document.getElementById('transparencyValue').value='70%';document.getElementById('frostValue').value='60%';}
+function renderIconPicker(){
+ const a=agents[current],palette=corePalettes[current];
+ document.getElementById('currentIconName').textContent=coreIcons[a.icon].name;
+ document.getElementById('iconPicker').innerHTML=coreIcons.map((icon,i)=>`<button class="icon-option" type="button" data-icon="${i}" aria-label="更换为${icon.name}" title="${icon.name}" aria-pressed="${a.icon===i}">${coreIconSVG(i,palette)}</button>`).join('');
+ document.querySelectorAll('.swatches>span').forEach((swatch,i)=>{swatch.style.background=`linear-gradient(135deg,${palette[i]},${palette[(i+1)%palette.length]})`});
+}
+function showAgent(i){current=(i+agents.length)%agents.length;const a=agents[current];large.innerHTML=agentSVG(current,'large');document.getElementById('viewerName').textContent=a.name;document.getElementById('viewerEnglish').textContent=a.en;document.getElementById('viewerDescription').textContent=a.description;document.getElementById('viewerIndex').textContent=`${String(current+1).padStart(2,'0')} / ${agents.length}`;large.style.transform='';resetMaterial();renderIconPicker();}
+document.getElementById('iconPicker').addEventListener('click',e=>{
+ const option=e.target.closest('[data-icon]');if(!option)return;
+ const icon=Number(option.dataset.icon);if(!Number.isInteger(icon)||!coreIcons[icon])return;
+ agents[current].icon=icon;
+ large.innerHTML=agentSVG(current,'large');
+ const card=gallery.querySelector(`[data-index="${current}"]`);
+ card.querySelector('.agent-art').innerHTML=agentSVG(current);
+ card.querySelector('.label-icon-name').textContent=' / '+coreIcons[icon].name;
+ card.setAttribute('aria-label',`放大查看${agents[current].name}，内芯图标：${coreIcons[icon].name}`);
+ renderIconPicker();
+ document.getElementById('iconPicker').querySelector(`[data-icon="${icon}"]`).focus({preventScroll:true});
+});
+gallery.addEventListener('click',e=>{const card=e.target.closest('.agent-card');if(!card)return;lastFocus=card;showAgent(Number(card.dataset.index));viewer.showModal()});
+document.getElementById('prevButton').onclick=()=>showAgent(current-1);
+document.getElementById('nextButton').onclick=()=>showAgent(current+1);
+document.getElementById('resetButton').onclick=resetMaterial;
+document.getElementById('transparency').oninput=e=>{const v=Number(e.target.value);viewer.style.setProperty('--lfa-shell-opacity',String(1.08-v*.004));document.getElementById('transparencyValue').value=v+'%'};
+document.getElementById('frost').oninput=e=>{viewer.style.setProperty('--lfa-core-blur',Number(e.target.value)/20+'px');document.getElementById('frostValue').value=e.target.value+'%'};
+document.getElementById('motionButton').onclick=e=>{const paused=document.body.classList.toggle('paused');e.currentTarget.setAttribute('aria-pressed',String(!paused));document.getElementById('motionIcon').textContent=paused?'▷':'Ⅱ';document.getElementById('motionText').textContent=paused?'继续动态':'暂停动态'};
+document.getElementById('backgroundButton').onclick=e=>{const checked=document.body.classList.toggle('checker');e.currentTarget.setAttribute('aria-pressed',String(checked));viewer.classList.toggle('checker',checked)};
+document.getElementById('cleanButton').onclick=e=>{const clean=document.body.classList.toggle('clean');e.currentTarget.setAttribute('aria-pressed',String(clean));e.currentTarget.querySelector('span:last-child').textContent=clean?'退出纯净':'纯净展示'};
+document.getElementById('aboutButton').onclick=()=>about.showModal();
+document.querySelector('.brand').onclick=e=>{e.preventDefault();document.body.classList.remove('clean');document.getElementById('cleanButton').setAttribute('aria-pressed','false');document.getElementById('cleanButton').querySelector('span:last-child').textContent='纯净展示';window.scrollTo({top:0,behavior:'smooth'})};
+for(const d of [viewer,about]){d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})}
+viewer.addEventListener('close',()=>lastFocus?.focus());
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(viewer.open){if(e.key==='ArrowRight'){e.preventDefault();showAgent(current+1)}if(e.key==='ArrowLeft'){e.preventDefault();showAgent(current-1)}}else if(e.key==='Escape'&&document.body.classList.contains('clean')){document.getElementById('cleanButton').click()}});
+viewer.querySelector('.viewer-stage').addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;large.style.transform=`perspective(800px) rotateY(${x*14}deg) rotateX(${-y*12}deg) translate(${x*7}px,${y*7}px)`;const core=large.querySelector('leef-avatar')?.shadowRoot.querySelector('.lfa-core');if(core)core.style.transform=`translate(${x*3}px,${y*3}px)`});
+viewer.querySelector('.viewer-stage').addEventListener('pointerleave',()=>{large.style.transform='';const core=large.querySelector('leef-avatar')?.shadowRoot.querySelector('.lfa-core');if(core)core.style.transform=''});
+
+})();
+</script></body></html>
