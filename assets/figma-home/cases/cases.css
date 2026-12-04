@@ -1,0 +1,103 @@
+.merge-home #context-cards {
+  min-height: 0;
+  padding: 0;
+  background: linear-gradient(#2523ec, #8075ff 45%, #fff);
+}
+.leef-case-art {
+  position: relative;
+  width: min(100%, 1440px);
+  aspect-ratio: 1440 / 1626;
+  margin-inline: auto;
+  overflow: clip;
+}
+.leef-case-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.leef-case-motion {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.leef-case-hit {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: clamp(5px, 1vw, 14px);
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.leef-case-hit:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #4a3fff;
+}
+@media (hover: hover) {
+  .leef-case-hit:hover { box-shadow: 0 0 0 2px #eeeaffdf; }
+}
+@media (max-width: 850px) {
+  .leef-case-hit-detail { display: none; }
+}
+.leef-case-dialog {
+  width: min(530px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px clamp(14px, 4vw, 24px) 22px;
+  color: #201948;
+  background: #f5f2ff;
+}
+.leef-case-dialog[open] { animation: leef-case-open .27s ease-in-out both; }
+@keyframes leef-case-open {
+  from { opacity: 0; transform: translateY(7px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leef-case-dialog[open] { animation: none; }
+}
+.leef-case-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.leef-case-dialog-header h2 { margin: 0; font-size: clamp(18px, 4vw, 23px); }
+.leef-case-dialog-header .figma-info-close { position: static; float: none; margin: 0; }
+.leef-case-status { margin: 8px 0; font-size: 14px; }
+.leef-case-status:empty { display: none; }
+.leef-case-player {
+  position: relative;
+  width: min(100%, max(230px, 64dvh), 432px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 20px;
+  background: black;
+}
+.leef-case-panel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.leef-case-panel-controls button, .leef-case-related button, .leef-case-feedback {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ded5ff;
+  border-radius: 12px;
+  background: #fff;
+  color: #382a85;
+  cursor: pointer;
+}
+.leef-case-related { display: grid; gap: 8px; padding: 0; list-style: none; }
+.leef-case-related button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.leef-case-feedback { display: block; margin: 12px auto 0; }
+.leef-case-dialog [hidden] { display: none; }
