@@ -1,43 +1,23 @@
-# 桌面与 ESP 的 USB 联调草案
+# Windows 工作台与 ESP-Iris
 
-`pre-event-baseline`。以下是待台架确认的 v1 帧约定，与硬件工作线的 `action_id` 和串口 ACK 对齐。接线、端口和实际波特率以领用实板后确认的配置为准。
+以 Windows 包中 `leef_avatar 1.0.0` 的实际链路为基线。原赛前自定义 JSONL 串口方案留在 Git 提交 `61f1f5c`。若现场仅有 S3-DevKitC，应按硬件分支 `acc785e` 的独立 S3 验证路径执行。接入时复用 Mosaico、ESP-Iris USB 及 LEEF 的专用 RPC。
 
-## 串口格式
+## 包内协议
 
-首轮 USB 串口设为 115200、8N1、无流控。每帧为一行 UTF-8 JSON，以 LF 结束，接收方可剥去 LF 前的单个 CR。单帧最多 256 字节，含行尾。接收方可分段接收或连续处理多帧。超长行丢弃至下一个 LF，启动文本、无法解析的帧、未知版本或类型直接丢弃。桌面只打开操作者选定的端口。
+| 边界 | 源码与契约 |
+| --- | --- |
+| 浏览器 → Windows 宿主 | `frontend/assets/aipc-desktop/hardware-link.js:19–20,40–70,85–98`。V64 桌面模式轮询本地 `POST /__leef_hardware`，请求含浏览器 `client`、按键 `ack`、三项 `view`、可选 `stats` 及前台状态。浏览器接收 `status`、视图、`sequence` 和按键列表。 |
+| 宿主 → 设备辅助进程 | `frontend/desktop/hardware_link.py:25–38,69–108`。宿主校验请求和视图范围，调用包内 `mosaico.py leef-screen-link`。两进程通过标准输入输出通信，输入为十六进制编码的一行包，返回为 JSON。 |
+| Iris RPC 与板端 | `leef-mosaico/projects/leef_avatar/tools/desktop_link.py:19–45` 和 `main/main.c:21–65`。本机网关转发 LEEF 服务 `0x4C45` 方法 `10`。协议 v1 请求为 15 字节小端结构 `<BBBBIIBBB>`，含视图、会话、已收按键序号和三项统计。响应为 8 字节小端 `<BBBBI>` 加最多 8 个按键码。 |
+| USB 设备通道 | `projects/leef_avatar/sdkconfig.defaults:17–29,43–47,67–73` 为 Iris TinyUSB CDC，配置两个 CDC 接口。随包 Iris 工具使用 pySerial 打开匹配端口，115200 为主机 CDC 设置，传输采用 Iris v2 二进制帧。Windows 以接口枚举识别动态分配的 COM 号。调试、下载接口和应用数据端口以实板枚举核对。 |
+| 屏幕与按键 | `components/app_hello/app_hello.c:73–126` 维护当前会话和按键队列。按键码 `4/5/6/7` 分别为右键 Files 短按、左键 Action 短按、左长按、右长按，网页映射为 `S/A/A 长按/S 长按`。浏览器的 ACK 向板端确认已消费的按键序号。固件当前检测按键释放，长按阈值 550 ms，最多各返回一批 8 个排队事件。实物键位和阈值以本次台架记录为准。 |
 
-`session_id` 和 `action_id` 由桌面分别随机生成，均为 32 位小写十六进制字符串。`event_id` 由 ESP 生成，一个会话内从 1 递增，最大为 2147483647。重传沿用完整原帧。`task_id` 使用样本清单的 ID。`title` 最多 24 个可打印 ASCII 字符，供设备在未确认中文字库时呈现。串口载荷使用 ID、短标题和计数。资源详情留在桌面。
+Windows 工作台 HTTP 端口与 Iris 网关是不同进程的入口。包内 managed gateway 默认绑定 `127.0.0.1` 并动态分配端口。桌面入口不传设备 ID，辅助进程按平台规则自动选择，多板候选存在时需验证拒绝或明确指定设备。现场先接一台已经确认的板。辅助进程连续失败三次会清理旧会话并重新接入，拔插、焦点切换和按住按键期间的结果要实测。固件还编译了 TCP 通道，采证时确认 Gateway 实际选择的是 USB。
 
-## 帧与顺序
+## 受控恢复的接入点
 
-| 方向 | `type` | `v`、`type` 以外的字段 | 含义 |
-| --- | --- | --- | --- |
-| ESP → 桌面 | `boot` | 无 | ESP 已重新启动，旧授权作废 |
-| 桌面 → ESP | `hello` | `session_id` | 协商当次连接 |
-| ESP → 桌面 | `ready` | `session_id` | 连接已同步 |
-| 桌面 → ESP | `preview` | `session_id`、`action_id`、`task_id`、`title` | 当前唯一有效的预览 |
-| ESP → 桌面 | `armed` | `session_id`、`action_id` | ESP 已接收并显示预览 |
-| 桌面 → ESP | `disarm` | `session_id`、`action_id` | 作废匹配的预览 |
-| ESP → 桌面 | `event` | `session_id`、`action_id`、`event_id`、`gesture` | `confirm` 左键短按或 `cancel` 右键短按 |
-| 桌面 → ESP | `ack` | `session_id`、`action_id`、`event_id`、`status`、`opened`、`missing`、`errors` | 对应事件的终态及逐项结果计数 |
+包内 RPC 负责板屏及键盘式导航。保留按键序号 ACK 来同步输入，桌面宿主另管单次恢复授权及逐项结果。首次接入沿用已识别的实体按键事件，经实物确认一键确认、另一键取消。固件还允许程序化事件进入同一按键队列，序号本身无法证明输入来自实体键。开放真实资源前须验证恢复入口能区分实体输入或阻止程序化输入进入授权链。长按、重复或过期事件的打开次数为 0。断连和重启需要新会话、新预览与一次新的按键边沿。
 
-1. 桌面打开指定串口时生成新会话并发送 `hello`，每秒可重发同一帧，收到匹配的 `ready` 后停止。ESP 每次开机发 `boot`，复位时清除原会话。收到新会话的 `hello` 后，ESP 清空预览和重试队列，重置事件编号并回应 `ready`。重复的同一会话 `hello` 只重发 `ready`。桌面收到 `boot`、连接丢失或 I/O 错误时，立即撤销待确认动作，并在端口可用时用新的 `session_id` 重新握手。
-2. 操作者核对资源后，桌面生成新 `action_id`，发送 `preview` 并等待 `armed`。ESP 仅在匹配会话接收预览，更新当前标题并回 `armed`。至少观察到两键均已释放后，才接受新预览之后发生的首次短按。切换任务或修改勾选项时，桌面及时清除旧预览，并对仍可达的 ESP 发送 `disarm`。若 2 秒内未收到匹配的 `armed`，桌面撤销该预览，提示操作者重新批准并生成新 ID。重复收到同一 `preview` 时，ESP 可补发 `armed`，保留当次按键和重传状态。ESP 收到匹配的 `disarm` 或不同 ID 的新预览时，清除旧预览及其待重传事件，忽略较晚收到的旧 ACK。
-3. 桌面收到 `event` 后先核对会话和已经 `armed` 的动作。除精确重传外，事件号须大于本会话最后一次接受的事件号，允许跳号。被拒事件不推进此编号。接受后先在内存消费当次预览，再执行恢复或取消。取消时打开次数为 0。桌面缓存终态 ACK，对于完整一致的事件重传只回相同 ACK。事件号重用但内容不同、乱序、新事件针对已消费令牌，或者当前会话中引用旧预览时，返回 `stale`。旧会话和无效帧丢弃。
-4. ESP 发送事件后进入等待状态。首轮每 2 秒可重发一模一样的事件，最多 3 次重发。桌面处理尚未结束时合并同一事件，结束后回应终态。ESP 只接受与等待事件的三个 ID 均相同的 ACK。耗尽重试显示「结果未确认」，重新操作前由操作者先看桌面结果。拔插、端口切换、复位或进程重启后，恢复须重新选任务、批准预览并按键。
+固件侧先用现有 1.0.0 核对板号、接口、运行版本和按键。在专用测试板上验证 `.irisfw` 更新前，核对目标芯片、闪存布局、Recovery 版本和支持的 Iris 更新路径。该包声明要求最低 Recovery 0.2.0。更新会写入应用与分区表，从硬件工作线安排。交付闭环优先使用现有固件，不将更新列为开机动作。
 
-`status` 可为 `opened`（所有已选项获系统受理）、`partial`（部分成功）、`failed`（全部失败或授权失效）、`cancelled` 或 `stale`。每项失败分类和打开状态保留在桌面。计数是非负整数。取消、旧事件、授权失效的计数均为 0。
-
-## 正常会话示例
-
-```jsonl
-{"v":1,"type":"boot"}
-{"v":1,"type":"hello","session_id":"00000000000000000000000000000001"}
-{"v":1,"type":"ready","session_id":"00000000000000000000000000000001"}
-{"v":1,"type":"preview","session_id":"00000000000000000000000000000001","action_id":"00000000000000000000000000000002","task_id":"sign-day","title":"Sign F2 DAY"}
-{"v":1,"type":"armed","session_id":"00000000000000000000000000000001","action_id":"00000000000000000000000000000002"}
-{"v":1,"type":"event","session_id":"00000000000000000000000000000001","action_id":"00000000000000000000000000000002","event_id":1,"gesture":"confirm"}
-{"v":1,"type":"ack","session_id":"00000000000000000000000000000001","action_id":"00000000000000000000000000000002","event_id":1,"status":"opened","opened":2,"missing":0,"errors":0}
-```
-
-现场联调时，两边共同记录板卡和固件版本、串口配置、各方向的原始帧及右键取消结果。如现场硬件提供的输入方式有变化，用两边都能复测的帧例更新协议。
+[乐鑫 ESP-Mosaico 用户指南](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s31/esp-mosaico/user_guide.html) · [ESP-Mosaico BSP](https://github.com/esp-mosaico/esp-mosaico-bsp) · [Mosaico 固件更新说明](https://mosaico.ai/en/faq)
