@@ -1,0 +1,2284 @@
+{
+  "latest_A": {
+    "volume_mm3": 113.15210089982645,
+    "face_count": 128,
+    "closed_positive": true,
+    "components": 1,
+    "bounds_mm": [
+      [
+        -1.8650000095367432,
+        -5.485000133514404,
+        0.0
+      ],
+      [
+        1.8650000095367432,
+        5.614999771118164,
+        5.599999904632568
+      ]
+    ],
+    "L": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21278667,
+        "0.25": 0.42558551,
+        "0.30": 0.63838638,
+        "0.35": 0.85118725,
+        "0.40": 1.0639861
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02512325
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00944395
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02512371
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78614732
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26739589
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56732014
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.52225172
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.27821999
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78614732
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26739589
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56732068
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.25446332
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.42784975
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89102461
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.83557387
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.43949886
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.25444291
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.42782935
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89100492
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56524492
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53490012
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10611688
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.04445364
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.54702075
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56524492
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53490019
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10611802
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.26878079,
+            "rear_overlap_mm3": 3.10245498
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08152682
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17634145
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21278464,
+            "rear_overlap_mm3": 2.0888525
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08461761
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15678848,
+            "rear_overlap_mm3": 3.10245605
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08152777
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17634454
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34567116,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    },
+    "R": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21278667,
+        "0.25": 0.42558551,
+        "0.30": 0.63838638,
+        "0.35": 0.85118725,
+        "0.40": 1.0639861
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02512371
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00944395
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02512325
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78614732
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26739589
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56732068
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.52225172
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.27821999
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78614732
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26739589
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56732014
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.25444291
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.42782935
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89100492
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.83557387
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.43949886
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.25446332
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.42784975
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89102461
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56524492
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53490019
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10611802
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.04445364
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.54702075
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56524492
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53490012
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10611688
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15678848,
+            "rear_overlap_mm3": 3.10245605
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08152777
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17634454
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21278464,
+            "rear_overlap_mm3": 2.0888525
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08461761
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.26878079,
+            "rear_overlap_mm3": 3.10245498
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08152681
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17634145
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34567116,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    },
+    "coupon": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21279924,
+        "0.25": 0.42560052,
+        "0.30": 0.63839976,
+        "0.35": 0.85120103,
+        "0.40": 1.06400028
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02512672
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00944722
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.951e-05
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.785e-05
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.02514507
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78608529
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26738059
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56732841
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.52220448
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.27824342
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.78612179
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.26741757
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.56736556
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.2543862
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.42781915
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89101764
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.83552666
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.43952247
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.25442371
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.4278574
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.89105587
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56518848
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53489004
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10613069
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.04440646
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.54704448
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.56522318
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.53492578
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.10616613
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.268799,
+            "rear_overlap_mm3": 3.1023849
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08150274
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17634168
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21279924,
+            "rear_overlap_mm3": 2.08880545
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08464195
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15679962,
+            "rear_overlap_mm3": 3.10242263
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.08154289
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.17638064
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34568553,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 1.015e-05,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    }
+  },
+  "optimized_A": {
+    "volume_mm3": 110.771868851355,
+    "face_count": 144,
+    "closed_positive": true,
+    "components": 1,
+    "bounds_mm": [
+      [
+        -1.8250000476837158,
+        -5.485000133514404,
+        0.0
+      ],
+      [
+        1.8250000476837158,
+        5.574999809265137,
+        5.599999904632568
+      ]
+    ],
+    "L": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21278667,
+        "0.25": 0.42558551,
+        "0.30": 0.63838638,
+        "0.35": 0.85118725,
+        "0.40": 1.0639861
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.717e-05
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00319337
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 8.59e-06
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 8.59e-06
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00319364
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29237383
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09520219
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19574852
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19717164
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09573688
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29237383
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09520219
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19574891
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.26878079,
+            "rear_overlap_mm3": 1.78056643
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58799468
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19756475
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21278464,
+            "rear_overlap_mm3": 1.19957245
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.59133259
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15678848,
+            "rear_overlap_mm3": 1.78056643
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58799468
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19756616
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34567116,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    },
+    "R": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21278667,
+        "0.25": 0.42558551,
+        "0.30": 0.63838638,
+        "0.35": 0.85118725,
+        "0.40": 1.0639861
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.576e-05
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00319365
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 8.59e-06
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 8.59e-06
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00319337
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29237383
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09520219
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19574889
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19717164
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0957369
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29237383
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09520219
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19574852
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15678848,
+            "rear_overlap_mm3": 1.78056643
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58799468
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19756614
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21278464,
+            "rear_overlap_mm3": 1.19957245
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.59133248
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.26878079,
+            "rear_overlap_mm3": 1.78056643
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58799468
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19756478
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34567116,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    },
+    "coupon": {
+      "nominal_intersections_mm3": [
+        0.0,
+        0.0
+      ],
+      "insertion_plus_y_max_overlap_mm3": 0.0,
+      "separation_mm_to_overlap_mm3": {
+        "0.00": 0.0,
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.21279924,
+        "0.25": 0.42560052,
+        "0.30": 0.63839976,
+        "0.35": 0.85120103,
+        "0.40": 1.06400028
+      },
+      "tolerance_offsets_mm": {
+        "0.050": [
+          {
+            "x": -0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": -0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.05,
+            "z": 0.05,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.100": [
+          {
+            "x": -0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": -0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.1,
+            "z": 0.1,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.125": [
+          {
+            "x": -0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": -0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.125,
+            "z": 0.125,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          }
+        ],
+        "0.140": [
+          {
+            "x": -0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 7.8e-07
+          },
+          {
+            "x": -0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": -0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00319429
+          },
+          {
+            "x": 0,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 2.34e-06
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0.14,
+            "z": -0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.736e-05
+          },
+          {
+            "x": 0.14,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.579e-05
+          },
+          {
+            "x": 0.14,
+            "z": 0.14,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.00321023
+          }
+        ],
+        "0.150": [
+          {
+            "x": -0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29231081
+          },
+          {
+            "x": -0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09518393
+          },
+          {
+            "x": -0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19575112
+          },
+          {
+            "x": 0,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19712687
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09575762
+          },
+          {
+            "x": 0.15,
+            "z": -0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.29234276
+          },
+          {
+            "x": 0.15,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.09521589
+          },
+          {
+            "x": 0.15,
+            "z": 0.15,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.19578332
+          }
+        ],
+        "0.200": [
+          {
+            "x": -0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.268799,
+            "rear_overlap_mm3": 1.78050684
+          },
+          {
+            "x": -0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58798018
+          },
+          {
+            "x": -0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19757318
+          },
+          {
+            "x": 0,
+            "z": -0.2,
+            "front_overlap_mm3": 0.21279924,
+            "rear_overlap_mm3": 1.19952614
+          },
+          {
+            "x": 0,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.0
+          },
+          {
+            "x": 0,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.59135458
+          },
+          {
+            "x": 0.2,
+            "z": -0.2,
+            "front_overlap_mm3": 0.15679962,
+            "rear_overlap_mm3": 1.78054323
+          },
+          {
+            "x": 0.2,
+            "z": 0,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 0.58801751
+          },
+          {
+            "x": 0.2,
+            "z": 0.2,
+            "front_overlap_mm3": 0.0,
+            "rear_overlap_mm3": 1.19761044
+          }
+        ]
+      },
+      "prescribed_deflection_mm_to_max_path_overlap_mm3": {
+        "0.70": {
+          "front": 0.34568553,
+          "rear": 0.0
+        },
+        "0.76": {
+          "front": 1.015e-05,
+          "rear": 0.0
+        },
+        "0.80": {
+          "front": 0.0,
+          "rear": 0.0
+        },
+        "1.20": {
+          "front": 0.0,
+          "rear": 0.0
+        }
+      }
+    }
+  },
+  "unchanged_distal_vertex_max_error_mm": 0.0,
+  "note": "Independent rigid mesh intersections at inferred 17 mm shell height. Offsets are imposed, not actual manufacturing tolerances. Closing deformations are prescribed, not FEA. Testing 1.2 mm does not establish achievable displacement or material recovery."
+}
