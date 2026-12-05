@@ -49,10 +49,8 @@
   margin: 0;
 }
 
-#case-story-title .case-504-title-art {
-  display: block;
-  width: 98.69%;
-  height: auto;
+#case-story-title > span {
+  font: 750 4.45cqw/1.22 var(--leef-display);
 }
 
 #context-cards[data-node-id="504:5885"] .case-reflow-feature {
@@ -88,6 +86,8 @@
     top: 32%;
     height: 56%;
   }
+
+  #case-story-title > span { font-size: clamp(24px, 5.6cqw, 43px); }
 
   #context-cards[data-node-id="504:5885"] .case-reflow-feature.case-understand,
   #context-cards[data-node-id="504:5885"] .case-reflow-feature.case-restore {

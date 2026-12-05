@@ -111,7 +111,7 @@
 .case-reflow-inner { max-width: 1440px; margin: 0 auto; padding: 0 clamp(22px,7.2vw,104px); }
 .case-reflow-hero { position: relative; isolation: isolate; padding: 6px 0 clamp(60px,7vw,104px); }
 .case-reflow-wordmark { position: absolute; width: min(72%,840px); right: -4%; top: -38px; opacity: .7; z-index: -1; }
-.case-reflow-hero h2 { margin: 0; font: 750 clamp(40px,5vw,76px)/1.22 var(--leef-display,serif); letter-spacing: .015em; color: #fff; }
+.case-reflow-hero h2 { margin: 0; font: 750 clamp(40px,5vw,76px)/1.22 var(--leef-display,sans-serif); letter-spacing: .015em; color: #fff; }
 .case-reflow-hero > p { max-width: 550px; margin: 22px 0 0; color: #f0eeff; font-size: clamp(16px,1.5vw,21px); line-height: 1.75; }
 .case-reflow-feature { margin: 0 0 clamp(76px,9vw,130px); }
 .case-reflow-feature:last-child { margin-bottom: 0; }

@@ -11,9 +11,10 @@
 .leef-why > .v5-eyebrow { position: relative; z-index: 1; margin: 0; text-align: center; color: var(--leef-copy); }
 .leef-why-heading { position: relative; z-index: 3; margin: 0; height: min(172px, 11.944vw); }
 .leef-why-heading img { position: absolute; display: block; height: auto; }
-.why-heading-text { left: 25.07%; top: 27.33%; width: 17.743%; }
+.why-heading-text, .why-heading-question { position: absolute; color: #5543f5; font-family: var(--leef-display); font-weight: 750; line-height: 1; white-space: nowrap; }
+.why-heading-text { left: 25.07%; top: 27.33%; font-size: min(50px, 3.47vw); }
 .why-heading-brand { left: 45.90%; top: 54.65%; width: 20.90%; }
-.why-heading-question { left: 70.97%; top: 55.23%; width: 1.5972%; }
+.why-heading-question { left: 70.97%; top: 55.23%; font-size: min(47px, 3.26vw); }
 .leef-why-wordmark { position: absolute; z-index: -1; top: min(787px,54.653vw); left: 1.6%; width: 58.5%; }
 .leef-scenes {
   position: relative;
@@ -212,9 +213,9 @@
 @media (max-width: 700px) {
   .merge-home .leef-why { min-height: 0; padding-top: 0; }
   .leef-why-heading { height: 110px; }
-  .why-heading-text { left: 15%; top: 15%; width: 36%; }
+  .why-heading-text { left: 15%; top: 15%; font-size: clamp(23px, 6.1vw, 43px); }
   .why-heading-brand { left: 42%; top: 49%; width: 42%; }
-  .why-heading-question { left: 89%; top: 50%; width: 3.5%; }
+  .why-heading-question { left: 89%; top: 50%; font-size: clamp(22px, 5.8vw, 41px); }
   .leef-why-wordmark { top: 70%; }
   .leef-scenes[data-wheel-3d] { perspective: 650px; }
   .leef-scenes { margin-top: 18px; aspect-ratio: auto; height: calc(65px + 57vw); }

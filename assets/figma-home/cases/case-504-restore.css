@@ -183,10 +183,29 @@
   z-index: 5;
 }
 .case-restore-bubble {
+  position: absolute;
   top: 23.25%;
   left: 47.05%;
   width: 21.47%;
   z-index: 6;
+  margin: 0;
+  padding: .6cqw .7cqw;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #4434fd, #b35dfa);
+  color: #fff;
+  font: 500 clamp(9px, 1.01cqw, 15px)/1.35 var(--leef-display);
+  text-align: center;
+  pointer-events: none;
+}
+.case-restore-bubble::after {
+  content: "";
+  position: absolute;
+  top: -.4cqw;
+  right: 8%;
+  width: 1cqw;
+  height: 1cqw;
+  background: #a158fa;
+  transform: rotate(45deg);
 }
 .case-restore-window-previews,
 .case-restore-window-results {

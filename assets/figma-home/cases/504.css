@@ -9,7 +9,7 @@
 .leef-cases-504 .case-reflow-hero,.leef-cases-504 .case-reflow-feature {position:absolute;left:0;width:100%;margin:0;padding:0;isolation:auto;}
 .leef-cases-504 .case-reflow-hero {top:0;height:calc(407 * var(--u));}
 .leef-cases-504 .case-reflow-wordmark {position:absolute;left:calc(570 * var(--u));top:calc(40 * var(--u));width:calc(810 * var(--u));height:auto;opacity:.13;z-index:0;}
-.leef-cases-504 .case-reflow-hero h2 {position:absolute;left:calc(104 * var(--u));top:calc(211 * var(--u));font-size:calc(76 * var(--u));line-height:1.3;max-width:none;margin:0;font-family:var(--leef-display,serif);color:#fff;}
+.leef-cases-504 .case-reflow-hero h2 {position:absolute;left:calc(104 * var(--u));top:calc(211 * var(--u));font-size:calc(76 * var(--u));line-height:1.3;max-width:none;margin:0;font-family:var(--leef-display,sans-serif);color:#fff;}
 .leef-cases-504 .case-understand {top:calc(480 * var(--u));height:calc(1122 * var(--u));}
 .leef-cases-504 .case-restore {top:calc(1735 * var(--u));height:calc(1378 * var(--u));}
 .leef-cases-504 .case-sort {top:calc(3272 * var(--u));height:calc(1375 * var(--u));color:#2d255d;}
