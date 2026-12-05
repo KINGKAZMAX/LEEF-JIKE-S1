@@ -6,8 +6,8 @@
 }
 #experience[data-node-id="514:38613"] .experience-background-agent {
   position: absolute; z-index: -1; pointer-events: none;
-  top: clamp(46px,5vw,72px); left: calc(50% + 3px); width: min(46.25vw,666px);
-  opacity: 1;
+  top: clamp(22px,3vw,42px); right: max(5%,calc((100% - 1440px)/2 + 72px));
+  width: min(20vw,280px);
 }
 .merge-home #experience[data-node-id="514:38613"] .figma-experience-heading {
   opacity: 1; animation: none;
@@ -25,9 +25,7 @@
   width: clamp(66px,6.46vw,93px); animation: leef-sweet-float 10s ease-in-out infinite;
 }
 .merge-home #experience .experience-workbench-toolbar {
-  position: sticky;
-  top: calc(var(--v5-nav-height, 74px) + 12px);
-  z-index: 12;
+  position: relative;
   display: flex;
   align-items: flex-start;
   flex-wrap: wrap;
@@ -84,7 +82,7 @@ html[data-figma-514-workbench], html[data-figma-514-workbench] body { background
 html[data-figma-514-workbench] { scrollbar-width: none; }
 html[data-figma-514-workbench] body { margin: 0; padding: 0; }
 html[data-figma-514-workbench] .v4-prototype-main {
-  width: 100%; max-width: 1440px; padding: 0 clamp(18px,2.99vw,43px) 0 clamp(24px,7.735vw,111.38px);
+  width: 100%; max-width: 1440px; padding: 0 clamp(18px,2.99vw,43px);
 }
 html[data-figma-514-workbench] .v4-guide[data-demo-guide] {
   display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: flex-start; gap: 10px;
@@ -104,7 +102,10 @@ html[data-figma-514-workbench] .v4-workbench {
 }
 html[data-figma-514-workbench] .v4-object-label { display: none; }
 html[data-figma-514-workbench] .v4-computer-tools { display: none; }
-html[data-figma-514-workbench] .figma-laptop { padding-bottom: 11%; }
+/* The exported laptop frame is wider than its display. Reserve its full width inside the column. */
+html[data-figma-514-workbench] .figma-laptop {
+  width: 79.9%; margin-inline: 9.5% auto; padding-bottom: 11%;
+}
 html[data-figma-514-workbench] .figma-laptop::before {
   inset: 0 auto auto -11.9%; margin-top: -3.12%; width: 125.12%;
   aspect-ratio: 1171 / 782; background-image: url("experience-520-art-1.png?v=76");
@@ -112,35 +113,46 @@ html[data-figma-514-workbench] .figma-laptop::before {
 html[data-figma-514-workbench] #v4-hardware { width: 100%; max-width: 310px; margin: clamp(26px,6.59vw,95px) auto 0; }
 html[data-figma-514-workbench] .v4-handheld {
   width: 92.9%; max-width: 288px; aspect-ratio: 288 / 449; padding: 0;
-  background: none; border: 0; border-radius: 0; box-shadow: none; isolation: isolate;
+  background: linear-gradient(145deg, #f5eafd, #e6d5f4 54%, #d0b8e4);
+  border: 1px solid #b59cca; border-radius: 13% / 8.3%;
+  box-shadow: inset 2px 2px 0 #fcf5ff, inset -4px -5px 0 #c4acd9, 0 9px 20px #30204428;
+  isolation: isolate;
 }
 html[data-figma-514-workbench] .v4-handheld::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: -6.25%; top: -3%; width: 118.0556%; height: 111.58%;
-  background: url("experience-520-art-0.png?v=76") center / 100% 100% no-repeat;
+  content: ""; position: absolute; inset: 3px; width: auto; z-index: -1; pointer-events: none;
+  border: 1px solid #c9b2dd; border-radius: inherit;
 }
 html[data-figma-514-workbench] .v4-device-screen {
   position: absolute; left: 5.5556%; top: 3.7862%; width: 88.8889%; height: auto;
-  aspect-ratio: 1; border: 0; border-radius: 7%; background: #000; box-shadow: none;
+  aspect-ratio: 1; border: 1px solid #34253e; border-radius: 7%; background: #09070b;
+  box-shadow: 0 0 0 1px #f7ebfc;
 }
 html[data-figma-514-workbench] .v4-physical-keys {
   position: absolute; inset: 0; display: block; padding: 0; pointer-events: none;
 }
 html[data-figma-514-workbench] .v4-physical-key {
   position: absolute; left: 19.1%; top: 66.55%; width: 28.47%; height: auto; aspect-ratio: 1;
-  pointer-events: auto; border: 0; border-radius: 13%; background: #c2aaff; box-shadow: 0 4px 5px #9078a43d;
+  pointer-events: auto; border: 1px solid #a489d9; border-radius: 13%;
+  background: linear-gradient(155deg, #cdb4ff, #b69bf2);
+  box-shadow: inset 0 1px 0 #ebdfff, 0 3px 5px #75599e45;
 }
-html[data-figma-514-workbench] .v4-space-key { left: 54.17%; top: 66.1%; width: 29.17%; }
-html[data-figma-514-workbench] .v4-space-key { background: #e1c9ff; }
+html[data-figma-514-workbench] .v4-space-key {
+  left: 54.17%; top: 66.1%; width: 29.17%; border-color: #c5a5e0;
+  background: linear-gradient(155deg, #ead5ff, #d6bcef);
+}
 html[data-figma-514-workbench] .v4-device-brand {
   position: absolute; left: 0; right: 0; top: 90.42%; margin: 0; line-height: 1.1;
   font-size: clamp(14px,1.46vw,21px);
 }
 html[data-figma-514-workbench] .v4-side-wheel {
   left: -8.333%; top: 14.434%; width: 15.278%; height: 11.136%;
-  background: url("experience-520-art-2.png?v=76") center / 100% 100% no-repeat;
+  background: none;
 }
-html[data-figma-514-workbench] .v4-side-wheel::before,
+html[data-figma-514-workbench] .v4-side-wheel::before {
+  content: ""; position: absolute; inset: 12% 46% 12% 33%;
+  border: 1px solid #85689f; border-radius: 999px;
+  background: linear-gradient(90deg, #9377b3, #bea5d8);
+}
 html[data-figma-514-workbench] .v4-side-wheel > :is(span,b) { display: none; }
 html[data-figma-514-workbench] .v4-side-wheel:active { filter: brightness(.85); }
 html[data-figma-514-workbench] .v4-device-dock { display: none; }
@@ -163,9 +175,8 @@ html[data-full-workbench] .v4-guide[data-demo-guide] { margin-top: 0; }
   .merge-home #experience[data-node-id="514:38613"] { min-height: 0; }
   .merge-home #experience[data-node-id="514:38613"] .figma-experience-heading { margin-left: 8%; width: 80%; height: 185px; }
   #experience[data-node-id="514:38613"] .figma-experience-agent { left: 58%; top: 88px; width: 68px; }
-  #experience[data-node-id="514:38613"] .experience-background-agent { width: 62%; left: 40%; }
+  #experience[data-node-id="514:38613"] .experience-background-agent { top: 10px; right: 2%; width: min(37vw,160px); }
   .merge-home #experience .experience-workbench-toolbar {
-    top: 76px;
     width: calc(100% - 36px);
     max-width: 520px;
     margin: 12px auto 25px;
@@ -203,7 +214,6 @@ html[data-figma-514-workbench] .v4-guide[data-demo-guide] .leef-guide-subchoices
   color: white; background: #3426d9; border-color: #3426d9;
 }
 @media (max-width: 760px) {
-  .merge-home #experience .experience-workbench-toolbar { position: relative; top: auto; align-items: flex-start; }
   .experience-workbench-toolbar > .leef-guide-group { min-width: 0 !important; }
   .experience-workbench-toolbar > button[data-guide="work"], .experience-workbench-toolbar > button[data-reset-example] { min-width: 0; }
 }
