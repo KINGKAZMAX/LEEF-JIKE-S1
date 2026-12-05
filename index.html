@@ -1229,15 +1229,20 @@ body.merge-home{background:#f7f7fa;color:#242331;isolation:isolate;padding-botto
 
 <link rel="stylesheet" href="assets/figma-home/experience-514.css?v=v84-stable-workbench">
 <link rel="stylesheet" href="assets/leef-type.css">
+<link rel="stylesheet" href="assets/figma-home/home-agents.css?v=20261206">
+<script src="assets/figma-home/home-agents.js?v=20261206" defer></script>
 </head>
 <body class="v5-home v4-page merge-home"><div class="motion-dial" aria-hidden="true"><span class="dial-inner"></span><span class="dial-arc"></span></div>
 <a class="skip-link" href="#background">跳到产品介绍</a>
-<header class="v5-nav"><div class="v5-nav-inner"><a class="v5-logo" href="#home" aria-label="LEEF 首页"><span class="figma-nav-icon" aria-hidden="true"><img class="" src="assets/figma-home/nav-avatar.png" alt="" fetchpriority="high"></span><img class="figma-nav-wordmark" src="assets/figma-home/nav-wordmark.svg" alt="LEEF"></a><nav id="v5-menu" aria-label="主导航"><a href="#background">为什么 LEEF</a><a href="#features">功能</a><a href="#hardware">硬件</a><a href="#appearance">形象</a><a href="#principle">工作原理</a></nav><div class="v5-nav-actions"><a class="v5-button v5-small" href="#experience">开始使用 <span aria-hidden="true">↗</span></a><button class="v5-menu-toggle" aria-expanded="false" aria-controls="v5-menu" aria-label="打开导航目录"><span></span><span></span></button></div></div></header>
+<header class="v5-nav"><div class="v5-nav-inner"><a class="v5-logo" href="#home" aria-label="LEEF 首页"><span class="figma-nav-icon" aria-hidden="true"><img src="assets/figma-home/nav-avatar.png" width="167" height="63" alt="" fetchpriority="high"></span><img class="figma-nav-wordmark" src="assets/figma-home/nav-wordmark.svg" alt="LEEF"></a><nav id="v5-menu" aria-label="主导航"><a href="#background">为什么 LEEF</a><a href="#features">功能</a><a href="#hardware">硬件</a><a href="#appearance">形象</a><a href="#principle">工作原理</a></nav><div class="v5-nav-actions"><a class="v5-button v5-small" href="#experience">开始使用 <span aria-hidden="true">↗</span></a><button class="v5-menu-toggle" aria-expanded="false" aria-controls="v5-menu" aria-label="打开导航目录"><span></span><span></span></button></div></div></header>
 <main id="home">
 <section class="merge-hero figma-hero" aria-labelledby="hero-title" data-node-id="514:38551">
  <div class="hero-copy">
   <img class="figma-hero-letters" src="assets/figma-home/hero-lettering.svg" alt="" fetchpriority="high">
-  <img class="figma-hero-character" src="assets/figma-home/hero-agent.png?v=76" alt="" fetchpriority="high">
+  <div class="figma-hero-character leef-agent-hero" aria-hidden="true">
+   <img src="assets/figma-home/hero-agent.png?v=76" width="1410" height="1410" alt="" fetchpriority="high">
+   <span class="leef-agent-eyes"><i></i><i></i></span>
+  </div>
   <leef-avatar id="v5-hero-agent" class="hero-alien figma-hero-custom" variant="8" task="idle" state="idle" label="LEEF 文件情境智能体" hidden></leef-avatar>
   <img class="figma-hero-accent" src="assets/figma-home/hero-accent.png" alt="" fetchpriority="high">
   <img class="figma-hero-wordmark" src="assets/figma-home/hero-wordmark.svg" alt="" fetchpriority="high">
@@ -1253,7 +1258,12 @@ body.merge-home{background:#f7f7fa;color:#242331;isolation:isolate;padding-botto
  <div class="figma-experience-heading">
   <h2>一起来试试</h2>
   <span class="figma-wordmark-parts" aria-hidden="true"><img class="" src="assets/figma-home/experience-letter-l.svg" alt="" loading="lazy"><img class="" src="assets/figma-home/experience-letter-e1.svg" alt="" loading="lazy"><img class="" src="assets/figma-home/experience-letter-e2.svg" alt="" loading="lazy"><img class="" src="assets/figma-home/experience-letter-f.svg" alt="" loading="lazy"></span>
-  <img class="figma-experience-agent" src="assets/figma-home/experience-514-agent-1.png?v=76" alt="" loading="lazy">
+  <button type="button" class="figma-experience-agent leef-agent-interactive" aria-label="LEEF 小角色，可拖动，用方向键移动，按 Escape 复位，按下眨眼" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape">
+   <span class="leef-agent-art" aria-hidden="true">
+    <img src="assets/figma-home/experience-514-agent-1.png?v=76" width="372" height="372" alt="" loading="lazy" draggable="false">
+    <span class="leef-agent-eyes"><i></i><i></i></span>
+   </span>
+  </button>
  </div>
  <div class="experience-workbench-toolbar" data-home-workbench-guide role="group" aria-label="电脑工作台工具栏">
   <div class="leef-guide-group"><button type="button" data-guide="file" aria-pressed="false">01 智能理解文件</button><div class="leef-guide-subchoices" role="group" aria-label="智能理解文件的子功能"><button type="button" data-guide="file-content" aria-pressed="false">A 文件内容</button><button type="button" data-guide="file-history" aria-pressed="false">B 历史记录</button></div></div>
@@ -1263,7 +1273,7 @@ body.merge-home{background:#f7f7fa;color:#242331;isolation:isolate;padding-botto
  </div>
  <dialog id="prototype-mirror" class="prototype-mirror" aria-label="LEEF 完整原型">
   <div class="prototype-expanded-bar"><strong>LEEF · 完整原型</strong><button type="button" id="close-complete-prototype">返回首页演示</button></div>
-  <iframe id="prototype-live-frame" title="LEEF 电脑与硬件交互原型" src="prototype.html?embed=1&amp;v=figma-514&amp;toolbar=home&amp;rev=83" allow="microphone; clipboard-write"></iframe>
+  <iframe id="prototype-live-frame" title="LEEF 电脑与硬件交互原型" src="prototype.html?embed=1&amp;v=figma-514&amp;toolbar=home&amp;rev=84" allow="microphone; clipboard-write"></iframe>
  </dialog>
  <div class="hero-links stage-links"><a class="button" href="prototype.html?embed=1&amp;v=figma-514&amp;full=1&amp;rev=82" id="open-complete-prototype">体验完整原型</a></div>
  <aside class="leef-windows-status" id="windows-download" aria-labelledby="windows-download-title">
@@ -2380,7 +2390,7 @@ body.merge-home{background:#f7f7fa;color:#242331;isolation:isolate;padding-botto
     <div id="leef-organize-companion" class="hardware-feedback-overlay" hidden><p id="leef-organize-prompt">从 Safari 下载三张照片并确认放入第三空间，或打开 Dock 文件夹开始整理。</p></div>
    </div>
    <div class="v5-hardware-demo" data-node-id="81:1627"><div class="hardware-landing">
-          <iframe id="hardware-live-frame" src="hardware-3d.html?v=81-docking&amp;journey=1&amp;layout=81-1864" title="LEEF 桌边硬件交互样机" allow="clipboard-write"></iframe>
+          <iframe id="hardware-live-frame" src="hardware-3d.html?v=81-docking&amp;journey=1&amp;layout=81-1864&amp;voice=1" title="LEEF 桌边硬件交互样机" allow="microphone; clipboard-write"></iframe>
         </div><a class="v5-text-link" href="hardware-3d.html">打开全屏样机</a></div>
   </div>
  </div>
@@ -2995,5 +3005,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
 <script src="assets/figma-home/cases/tour-restore.js?v=83" defer></script>
 <script src="assets/figma-home/cases/tour-sort.js?v=83" defer></script>
 <script src="assets/figma-home/cases/case-tours.js?v=v84-landing" defer></script>
+<link rel="stylesheet" href="assets/voice/conversation.css">
+<script src="assets/voice/conversation.js" defer></script>
 <script src="assets/figma-home/landing-tour.js?v=20261206" defer></script>
 </body></html>

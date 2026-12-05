@@ -1,0 +1,129 @@
+/* The source image contains both the avatar and wordmark. Crop it at its natural ratio. */
+.merge-home .figma-nav-icon img {
+  width: auto;
+  height: 100%;
+  max-width: none;
+}
+
+.figma-hero .leef-agent-hero {
+  position: absolute;
+  aspect-ratio: 1;
+  pointer-events: none;
+  --leef-eye-y: 40.6%;
+  --leef-eye-left: 37.15%;
+  --leef-eye-right: 47.65%;
+}
+
+.leef-agent-hero > img,
+.leef-agent-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.leef-agent-eyes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: leef-agent-blink 5.8s 1s infinite;
+}
+
+.leef-agent-eyes > i {
+  position: absolute;
+  top: var(--leef-eye-y);
+  left: var(--leef-eye-left);
+  width: 11%;
+  height: 18%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse closest-side, var(--leef-eye-color-left) 0 68%, transparent 100%);
+}
+
+.leef-agent-eyes > i + i {
+  left: var(--leef-eye-right);
+  background: radial-gradient(ellipse closest-side, var(--leef-eye-color-right) 0 68%, transparent 100%);
+}
+
+/* Sample the neighboring face texture so the closed lids retain the original gradients. */
+.leef-agent-hero .leef-agent-eyes > i { background: none; }
+
+.leef-agent-hero .leef-agent-eyes > i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("hero-agent.png?v=76") 41.5% 38.5% / 1450% 555.56% no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 0 68%, transparent 100%);
+}
+
+.leef-agent-hero .leef-agent-eyes > i + i::before { background-position-x: 55%; }
+
+.leef-agent-eyes > i::after {
+  content: '';
+  position: absolute;
+  left: 27%;
+  top: 46%;
+  width: 46%;
+  height: 8%;
+  border-radius: 999px;
+  background: #fff5e9;
+  box-shadow: 0 0 0.38em #fff2eae0;
+  font-size: clamp(3px, 2.2vw, 14px);
+}
+
+#experience[data-node-id="514:38613"] .leef-agent-interactive {
+  width: clamp(76px, 7.35vw, 106px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  animation: none;
+  translate: var(--leef-agent-x, 0px) var(--leef-agent-y, 0px);
+  --leef-eye-y: 35.6%;
+  --leef-eye-left: 43.8%;
+  --leef-eye-right: 54.5%;
+  --leef-eye-color-left: #ca8f86;
+  --leef-eye-color-right: #c68e8a;
+}
+
+.leef-agent-interactive:active { cursor: grabbing; }
+.leef-agent-interactive:focus-visible { outline: 2px solid #4b36e0; outline-offset: 3px; }
+
+.leef-agent-interactive .leef-agent-art {
+  position: relative;
+  display: block;
+  pointer-events: none;
+  animation: leef-sweet-float 10s ease-in-out infinite;
+}
+
+.leef-agent-interactive .leef-agent-eyes { animation-delay: 0.3s; }
+.leef-agent-interactive .leef-agent-eyes > i { width: 16%; height: 20%; }
+.leef-agent-interactive .leef-agent-eyes > i::after { font-size: 3px; }
+
+.leef-agent-interactive[data-blink] .leef-agent-eyes {
+  animation: leef-agent-blink-once 260ms both;
+}
+
+@keyframes leef-agent-blink {
+  0%, 80%, 86%, 100% { opacity: 0; }
+  82%, 84% { opacity: 1; }
+}
+
+@keyframes leef-agent-blink-once {
+  0%, 100% { opacity: 0; }
+  35%, 65% { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  #experience[data-node-id="514:38613"] .leef-agent-interactive { width: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leef-agent-eyes,
+  .leef-agent-interactive .leef-agent-art { animation: none; }
+  .leef-agent-interactive[data-blink] .leef-agent-eyes { opacity: 1; }
+}
