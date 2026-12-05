@@ -1,0 +1,356 @@
+/* 02 智能恢复工作情境 — Figma 504:6176 and composed sibling artwork */
+.case-reflow-feature.case-restore-504 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 1378;
+  container-type: inline-size;
+  color: #fff;
+  isolation: isolate;
+}
+.case-restore-504 .case-reflow-heading {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 17.36%;
+  width: 65.28%;
+  max-width: none;
+  margin: 0;
+  text-align: center;
+}
+.case-restore-504 .case-reflow-heading .case-feature-name {
+  margin: 0 0 .35cqw;
+  font-size: 2.222cqw;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #d8d4ff;
+}
+.case-restore-504 .case-reflow-heading h3 {
+  margin: 0 0 .14cqw;
+  font-size: 3.333cqw;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+.case-restore-504 .case-reflow-heading > p:last-child {
+  max-width: none;
+  opacity: 1;
+  font-size: 1.389cqw;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.case-restore-scene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+.case-restore-scene > img {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.case-restore-backdrop {
+  top: 15.63%;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+}
+/* User-provided 841 × 643 composite; its bare shell is aligned at y=80. */
+.case-restore-device {
+  position: absolute;
+  top: 26.2%;
+  left: .139%;
+  width: 58.403%;
+  aspect-ratio: 841 / 643;
+  z-index: 3;
+  pointer-events: none;
+}
+.case-restore-device > img {
+  position: absolute;
+  display: block;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.case-restore-composite { top: 0; z-index: 2; }
+.case-restore-device .case-restore-hardware {
+  top: 12.442%;
+  z-index: 1;
+  visibility: hidden;
+}
+.case-restore-504 .case-live-screen.case-restore-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60.880%;
+  max-width: none;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 7%;
+  background: #000;
+  box-shadow: none;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.case-restore-504[data-restore-interacting] .case-restore-composite {
+  visibility: hidden;
+}
+.case-restore-504[data-restore-interacting] .case-restore-device .case-restore-hardware {
+  visibility: visible;
+}
+.case-restore-504[data-restore-interacting] .case-live-screen.case-restore-screen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.case-restore-image-screen-hit,
+.case-restore-hardware-key {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.case-restore-image-screen-hit {
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(19.6% 33.4%,47.4% 17.4%,65.1% 43.4%,36.3% 59.4%);
+}
+.case-restore-504[data-restore-interacting] .case-restore-image-screen-hit {
+  display: none;
+}
+.case-restore-hardware-key {
+  z-index: 5;
+  top: 56.76%;
+  left: 41.617%;
+  width: 18.55%;
+  height: 18%;
+  clip-path: polygon(0 32%,59% 0,100% 56%,38% 100%);
+  border-radius: 12%;
+  transition: background .15s;
+}
+.case-restore-image-screen-hit:hover,
+.case-restore-image-screen-hit:focus-visible,
+.case-restore-hardware-key:hover:not(:disabled),
+.case-restore-hardware-key:focus-visible { background: #ffffff25; }
+.case-restore-hardware-key:active:not(:disabled) { background: #5839b921; }
+.case-restore-hardware-key:disabled { cursor: default; }
+.case-restore-image-screen-hit span,
+.case-restore-hardware-key span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.case-restore-504[data-restore-interacting] .case-restore-window-previews { opacity: 0; }
+.case-restore-file {
+  position: absolute;
+  top: 33.74%;
+  left: 46.39%;
+  width: 16.384%;
+  padding: 0;
+  border: 0;
+  border-radius: .9cqw;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+  pointer-events: auto;
+}
+.case-restore-file img { display: block; width: 100%; transition: transform .25s ease; }
+.case-restore-file:hover img { transform: translateY(-.35cqw); }
+.case-restore-agent {
+  top: 27.86%;
+  left: 53.89%;
+  width: 10.287%;
+  z-index: 5;
+}
+.case-restore-cursor {
+  top: 48.22%;
+  left: 58.89%;
+  width: 3.38%;
+  z-index: 5;
+}
+.case-restore-bubble {
+  top: 23.25%;
+  left: 47.05%;
+  width: 21.47%;
+  z-index: 6;
+}
+.case-restore-window-previews,
+.case-restore-window-results {
+  position: absolute;
+  inset: 0;
+  transition: opacity .22s ease;
+  pointer-events: none;
+}
+.case-restore-window-previews { z-index: 2; }
+.case-restore-window-results { z-index: 4; }
+.case-restore-504 [data-restored] .case-restore-window-previews { opacity: 0; }
+.case-restore-window { position: absolute; }
+.case-restore-window > img { display: block; width: 100%; }
+.case-restore-window .case-restore-window-icon {
+  position: absolute;
+  width: 11.1%;
+  bottom: -.4cqw;
+  right: 8%;
+}
+.case-restore-window-fig {
+  left: 76.75%;
+  top: 23.66%;
+  width: 17.86%;
+}
+.case-restore-window-chat {
+  left: 75.94%;
+  top: 36.81%;
+  width: 17.11%;
+}
+.case-restore-window-web {
+  left: 76.05%;
+  top: 49.94%;
+  width: 16.42%;
+}
+.case-restore-chat-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .55cqw;
+  aspect-ratio: 246 / 170;
+  padding: 1cqw;
+  transform: rotate(4deg);
+  overflow: hidden;
+  border-radius: .85cqw;
+  border: .4cqw solid #aa8ce9;
+  box-shadow: 0 0 1cqw #9e76ff;
+  background: #232323;
+  color: #f3f2f4;
+}
+.case-restore-chat-result small { font-size: .72cqw; color: #c5c5c5; }
+.case-restore-chat-result b { font-size: .85cqw; }
+.case-restore-chat-result p { margin: 0; font-size: .68cqw; }
+.case-restore-chat-images { display: grid; grid-template-columns: repeat(3,1fr); gap: .2cqw; }
+.case-restore-chat-images img { display: block; width: 100%; aspect-ratio: 1.28; object-fit: cover; border-radius: .2cqw; }
+.case-restore-window-results [data-restore-resource]:not([hidden]) {
+  animation: case-restore-window-in .48s cubic-bezier(.2,.82,.2,1) both;
+}
+@keyframes case-restore-window-in {
+  from { opacity: 0; translate: 1.5cqw 1.5cqw; scale: .9; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+.case-restore-504 .case-desktop-feedback {
+  position: absolute;
+  top: 24.8%;
+  bottom: auto;
+  left: 56.2%;
+  width: 18%;
+  visibility: hidden;
+  background: #8c51f5;
+  color: #fff;
+  font-size: 1.1cqw;
+  padding: .8cqw 1cqw;
+  box-shadow: 0 .25cqw .6cqw #1f113a24;
+  border-radius: 3cqw;
+}
+.case-restore-504 [data-restored] .case-restore-bubble { visibility: hidden; }
+.case-restore-504 [data-restored] .case-desktop-feedback { visibility: visible; }
+.case-restore-feedback-link {
+  position: absolute;
+  left: 47.1%;
+  top: 29.1%;
+  width: 18%;
+  pointer-events: auto;
+  z-index: 6;
+  border: 0;
+  background: #fff;
+  color: #45328e;
+  border-radius: 3cqw;
+  padding: .7cqw 1cqw;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.1cqw;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.case-restore-feedback-link:hover { background: #efe8ff; }
+.case-restore-dock {
+  left: 2.708%;
+  top: 57.95%;
+  width: 94.514%;
+  z-index: 5;
+}
+.case-restore-steps {
+  position: absolute;
+  z-index: 7;
+  top: 76.85%;
+  left: 17.986%;
+  width: 64.444%;
+  height: 23.149%;
+  border-radius: 1.8cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 3.68cqw 3.33cqw 1.45cqw;
+  background: rgba(255, 255, 255, .262745);
+}
+.case-restore-steps .case-preview-tile { width: 14.792cqw; flex: none; gap: .625cqw; }
+.case-restore-steps .case-preview-tile img { width: 100%; border-radius: 1.25cqw; }
+.case-restore-steps .case-preview-tile span { color: #f2efff; font-size: 1.0417cqw; font-weight: 400; line-height: 1.5; }
+@media (max-width: 700px) {
+  .case-reflow-feature.case-restore-504 {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding-top: 0;
+  }
+  .case-restore-504 .case-reflow-heading {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 0 4cqw;
+  }
+  .case-restore-504 .case-reflow-heading .case-feature-name { font-size: clamp(17px,4cqw,26px); }
+  .case-restore-504 .case-reflow-heading h3 { font-size: clamp(23px,5.8cqw,38px); line-height: 1.45; }
+  .case-restore-504 .case-reflow-heading > p:last-child { font-size: clamp(13px,3.15cqw,18px); line-height: 1.65; }
+  .case-restore-504 .case-reflow-heading br { display: none; }
+  .case-restore-scene {
+    position: relative;
+    inset: auto;
+    margin-top: -10cqw;
+    margin-bottom: -19cqw;
+    aspect-ratio: 1440 / 1378;
+    width: 100%;
+  }
+  .case-restore-feedback-link { min-height: 23px; font-size: 8px; width: 38%; left: 42%; }
+  .case-restore-504 .case-desktop-feedback { font-size: 9px; width: 35%; left: 61%; }
+  .case-restore-steps {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 8cqw);
+    height: auto;
+    margin: 0 4cqw;
+    padding: 4cqw;
+    border-radius: 3cqw;
+  }
+  .case-restore-steps .case-preview-tile { width: 25%; gap: 1.2cqw; }
+  .case-restore-steps .case-preview-tile img { border-radius: 2cqw; }
+  .case-restore-steps .case-preview-tile span { font-size: clamp(9px,2.55cqw,14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-restore-504 *,
+  .case-restore-504 *::before,
+  .case-restore-504 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

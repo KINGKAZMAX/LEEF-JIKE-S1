@@ -45,12 +45,16 @@ button:focus-visible{outline:2px solid #755491;outline-offset:2px}
   html[data-journey-viewer] .fallback-device { width: min(292px, 68vw, 52svh); }
 }
 html[data-journey-active], html[data-journey-active] .viewer { background: transparent; }
+html[data-journey-viewer], html[data-journey-viewer] .viewer {background:transparent;}
+html[data-journey-viewer] .top {visibility:hidden;}
+html[data-journey-viewer] .fallback-keys button,html[data-journey-viewer] .fallback-keys span {border-radius:12%;background:#c1a7f5;width:42px;height:42px;}
+html[data-journey-viewer] .fallback-keys button:nth-child(2) {background:#dec6f8;}
 html[data-journey-active] :is(.top,.controls,.status) { visibility: hidden; }
 html[data-journey-active] .fallback-device {
   position: relative;
   isolation: isolate;
   transform-style: preserve-3d;
-  transform: perspective(760px) rotateY(var(--journey-y,0deg)) rotateX(var(--journey-x,0deg));
+  transform: translateY(calc(-1 * var(--journey-lift,0px))) perspective(760px) rotateY(var(--journey-y,0deg)) rotateX(var(--journey-x,0deg));
 }
 html[data-journey-active] .fallback-device::after {
   content: "LEEF";
@@ -145,19 +149,42 @@ const controls = document.querySelector('.controls');
 const explodeButton = document.querySelector('#explode');
 
 let journey = null;
+let journeyDockSeparate = false;
+let dockPreviewRevision = 0;
 let drawJourney = () => {};
+const clampJourney = value => Math.max(0, Math.min(1, value));
+const smoothJourney = value => value * value * (3 - 2 * value);
+function journeyPose(progress) {
+  // Lift, then turn once horizontally and sweep up and back (180° total),
+  // then lower in the original upright seated orientation.
+  const p = clampJourney(progress);
+  const turn = smoothJourney(clampJourney((p - .16) / .60));
+  const lift = p < .16 ? smoothJourney(p / .16) :
+    p > .76 ? 1 - smoothJourney((p - .76) / .24) : 1;
+  return { yaw: 2 * Math.PI * turn, pitch: Math.PI / 2 * Math.sin(Math.PI * turn), lift: 34 * lift };
+}
 const journeyViewer = window.parent !== window && new URLSearchParams(location.search).get('journey') === '1';
 if (journeyViewer) {
   document.documentElement.setAttribute('data-journey-viewer', '');
   window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'leef-hardware-journey') return;
+    if (event.origin !== location.origin || event.source !== window.parent) return;
+    if (event.data?.type === 'leef-hardware-dock-request') {
+      ++dockPreviewRevision;
+      drawJourney();
+      return;
+    }
+    if (event.data?.type !== 'leef-hardware-journey') return;
     const progress = Number(event.data.progress);
     if (!Number.isFinite(progress)) return;
-    journey = event.data.active ? Math.max(0, Math.min(1, progress)) : null;
+    journey = event.data.active ? clampJourney(progress) : null;
+    journeyDockSeparate = journey !== null && event.data.separateDock === true;
     const root = document.documentElement;
+    const pose = journeyPose(journey ?? 0);
     root.toggleAttribute('data-journey-active', journey !== null);
-    root.style.setProperty('--journey-y', (journey ?? 0) * 720 + 'deg');
-    root.style.setProperty('--journey-x', (journey ?? 0) * 360 + 'deg');
+    root.toggleAttribute('data-separate-dock', journeyDockSeparate);
+    root.style.setProperty('--journey-y', pose.yaw * 180 / Math.PI + 'deg');
+    root.style.setProperty('--journey-x', pose.pitch * 180 / Math.PI + 'deg');
+    root.style.setProperty('--journey-lift', pose.lift + 'px');
     drawJourney();
   });
 }
@@ -280,8 +307,11 @@ function startViewer() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(33, 1, 1, 1200);
   const group = new THREE.Group();
+  const dockBase = new THREE.Group();
   const handheld = new THREE.Group();
-  group.add(handheld);
+  dockBase.name = 'Fixed charging dock';
+  handheld.name = 'Detachable LEEF hardware';
+  group.add(dockBase, handheld);
   scene.add(group);
   scene.add(new THREE.HemisphereLight(0xfff6ff, 0xa990b8, 2.05));
   for (const [color, strength, position] of [
@@ -339,8 +369,8 @@ function startViewer() {
   const half = Math.PI / 2;
   handheld.position.set(0, 61.8, -11.9);
   handheld.rotation.x = -.20944;
-  stl('Dock', group, dock, [0, 1.5, 0], [-half, 0, 0], [0, -7, 0]);
-  stl('Bottom_Pad', group, rubber, [0, 0, 0], [-half, 0, 0], [0, -19, 0]);
+  stl('Dock', dockBase, dock, [0, 1.5, 0], [-half, 0, 0], [0, -7, 0]);
+  stl('Bottom_Pad', dockBase, rubber, [0, 0, 0], [-half, 0, 0], [0, -19, 0]);
   stl('Front_Shell', handheld, shell, [0, 0, 8.9], [Math.PI, 0, 0], [12, 3, 23]);
   stl('Back_Shell', handheld, rear, [0, 0, -8.7], [0, 0, Math.PI], [-15, 7, -23]);
   const side = stl('Side_Button', handheld, rubber, [-31.65, 26.7, 2.4], [0, 0, 0], [-23, 0, 0]);
@@ -554,16 +584,78 @@ function startViewer() {
     const scale=512/(Math.min(width,height)*.29);
     return {x:record.point.x+(event.clientX-record.x)*scale,y:record.point.y+(event.clientY-record.y)*scale};
   }
-  const focal = new THREE.Vector3(0, 55, -4);
-  const rotatedFocal = new THREE.Vector3();
-  const turnAxis = new THREE.Vector3(1, 0, 0);
+  // Center the assembled view slightly lower so the full dock stays visible.
+  const focal = new THREE.Vector3(0, journeyViewer ? 49.5 : 55, -4);
+  const parkedFit = journeyViewer ? 1.03 : 1;
+  const seat = new THREE.Vector3(0, 61.8, -11.9);
+  const seatPitch = -.20944;
+  const viewFocus = new THREE.Vector3();
   let width = 1;
   let height = 1;
   let frame = 0;
+  let wasFlying = false;
+  let dockPreviewKey = '';
+
+  function orientCamera(view, center, yaw, pitch, distance) {
+    const pitchCos = Math.cos(pitch);
+    view.position.set(
+      center.x + Math.sin(yaw) * pitchCos * distance,
+      center.y + Math.sin(pitch) * distance,
+      center.z + Math.cos(yaw) * pitchCos * distance
+    );
+    view.lookAt(center);
+  }
+
+  // Render the actual dock mesh once at the final seat view, using the same
+  // lighting and framing as the live viewer. The parent keeps this image fixed
+  // in the landing slot while only the handheld iframe travels across the page.
+  function publishDockPreview(framingZoom) {
+    if (!journeyViewer || width < 2 || height < 2) return;
+    const key = width + 'x' + height + ':' + dockPreviewRevision;
+    if (key === dockPreviewKey) return;
+    dockPreviewKey = key;
+    const view = camera.clone();
+    orientCamera(view, focal, ...presets.home, parkedFit * Math.max(244, 192 / camera.aspect) / framingZoom);
+    const previousHandheld = handheld.visible;
+    const previousDock = dockBase.visible;
+    const previousShadow = shadow.visible;
+    const dockPositions = parts.filter(({part}) => part.parent === dockBase)
+      .map(({part,assembled}) => ({part,assembled,previous:part.position.clone()}));
+    try {
+      for (const {part,assembled} of dockPositions) part.position.copy(assembled);
+      handheld.visible = false;
+      dockBase.visible = true;
+      shadow.visible = true;
+      renderer.render(scene, view);
+      const dataUrl = renderer.domElement.toDataURL('image/png');
+      if (dataUrl.length > 4096 && dataUrl.startsWith('data:image/png;base64,')) {
+        window.parent.postMessage({type:'leef-hardware-dock-preview', dataUrl}, location.origin);
+      }
+    } catch (error) {
+      // Keep the base stationary inside the live canvas if a preview is unsupported.
+      console.warn('Dock preview unavailable', error);
+    } finally {
+      handheld.visible = previousHandheld;
+      dockBase.visible = previousDock;
+      shadow.visible = previousShadow;
+      for (const {part,previous} of dockPositions) part.position.copy(previous);
+    }
+  }
 
   function draw() {
     frame = 0;
     let moving = false;
+    const flying = journey !== null;
+    if (flying && !wasFlying) {
+      // Re-entering the guided flight starts and ends at the same seated view,
+      // even if the visitor had previously inspected or exploded the model.
+      Object.assign(target, {yaw:presets.home[0],pitch:presets.home[1],zoom:1,explosion:0});
+      Object.assign(current, target);
+      explodeButton.setAttribute('aria-pressed','false');
+      explodeButton.textContent = '零件展开';
+      selectView('home');
+    }
+    wasFlying = flying;
     for (const key of Object.keys(current)) {
       const delta = target[key] - current[key];
       if (!reduceMotion.matches && Math.abs(delta) > .001) {
@@ -574,24 +666,27 @@ function startViewer() {
       }
     }
     const framingZoom = journeyViewer && width >= 400 ? 1.12 : 1;
-    const distance = Math.max(244, 192 / camera.aspect) / (current.zoom * framingZoom) * (1 + current.explosion * .23);
-    const flying = journey !== null;
-    const yaw = flying ? presets.home[0] + journey * Math.PI * 4 : current.yaw;
-    const pitch = flying ? presets.home[1] : current.pitch;
-    group.rotation.x = flying ? journey * Math.PI * 2 : 0;
-    rotatedFocal.copy(focal).applyAxisAngle(turnAxis, group.rotation.x);
-    group.position.copy(focal).sub(rotatedFocal);
-    shadow.visible = !flying;
-    const pitchCos = Math.cos(pitch);
-    camera.position.set(
-      focal.x + Math.sin(yaw) * pitchCos * distance,
-      focal.y + Math.sin(pitch) * distance,
-      focal.z + Math.cos(yaw) * pitchCos * distance
-    );
-    camera.lookAt(focal);
+    const pose = journeyPose(journey ?? 0);
+    const distance = parkedFit * Math.max(244, 192 / camera.aspect) / (current.zoom * framingZoom) * (1 + current.explosion * .23);
+    // The dock group and camera direction never spin. Only the detached unit
+    // turns around its own center; the final pose is exactly its original seat.
+    handheld.position.copy(seat);
+    handheld.position.y += flying ? pose.lift : 0;
+    handheld.rotation.set(seatPitch + (flying ? pose.pitch : 0), flying ? pose.yaw : 0, 0, 'YXZ');
+    dockBase.visible = !flying || !journeyDockSeparate;
+    shadow.visible = !flying || !journeyDockSeparate;
+    viewFocus.copy(focal);
+    if (flying) viewFocus.y += pose.lift * (journeyDockSeparate ? .8 : .45);
+    // Allow the lifted hardware's full silhouette to fit even while edge-on.
+    // The framing correction vanishes as the unit descends to its exact seat.
+    const liftZoom = journeyDockSeparate ? (camera.aspect < .85 ? .27 : .15) : .30;
+    const flightDistance = flying ? distance * (1 + pose.lift/34 * liftZoom) : distance;
+    orientCamera(camera, viewFocus, flying ? presets.home[0] : current.yaw,
+      flying ? presets.home[1] : current.pitch, flightDistance);
     for (const { part, assembled, offset } of parts) {
       part.position.copy(assembled).addScaledVector(offset, current.explosion);
     }
+    publishDockPreview(framingZoom);
     renderer.render(scene, camera);
     if (moving) invalidate();
   }

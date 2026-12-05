@@ -57,6 +57,11 @@ html[data-figma-81-workbench] .v4-object-label { color: #172179; }
 html[data-figma-81-workbench] .v4-computer-tools button:hover { background: #4235e1; }
 html[data-figma-81-workbench] .v4-computer-tools { margin-top: clamp(18px, 2.1vw, 30px); }
 html[data-figma-81-workbench] .v4-disclosure { margin-top: 20px; color: #3e4aa5; }
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-workbench {background:transparent;box-shadow:none;border:0;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) #v4-hardware .v4-object-label {visibility:hidden;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-physical-key {border-radius:13%;background:#c2aaff;box-shadow:0 4px 5px #9078a43d;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-space-key {background:#e1c9ff;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-key-labels {visibility:hidden;}
 @media (min-width: 761px) {
   html[data-figma-81-workbench]:not([data-prototype-expanded]) .lx-file-picker,
   html[data-figma-81-workbench]:not([data-prototype-expanded]) .lx-compact-actions { display: none !important; }
