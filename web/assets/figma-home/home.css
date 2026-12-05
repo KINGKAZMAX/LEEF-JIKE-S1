@@ -5,7 +5,7 @@ body.merge-home {
   --leef-lavender: #8075ff;
   --leef-line: #e4e1ff;
   --leef-paper: #f7f6ff;
-  --leef-display: "FZYaSongS-H-GB", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --leef-display: var(--leef-sans, sans-serif);
   --v5-text: var(--leef-ink);
   --v5-muted: var(--leef-copy);
   --v5-line: var(--leef-line);
