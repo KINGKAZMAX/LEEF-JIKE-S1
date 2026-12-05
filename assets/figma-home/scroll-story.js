@@ -36,7 +36,10 @@
     }
     if (running && runningSince === null) {
       runningSince = performance.now();
-      timer = setTimeout(() => show(active + 1, 1), remaining);
+      timer = setTimeout(() => {
+        if (active === scenes.length - 1) viewport.dispatchEvent(new Event('leef:scene-cycle'));
+        show(active + 1, 1);
+      }, remaining);
     }
   }
 

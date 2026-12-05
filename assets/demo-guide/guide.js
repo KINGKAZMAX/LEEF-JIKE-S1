@@ -331,11 +331,22 @@
       if (active) finish(active, '');
       status.hidden = true;
     });
-    stopButton.addEventListener('click', () => { if (active) finish(active, '演示已停止，可以继续手动操作。'); });
+    function stop() {
+      if (active) finish(active, '演示已停止，可以继续手动操作。');
+    }
+
+    stopButton.addEventListener('click', stop);
     document.addEventListener('pointerdown', interrupt, true);
     document.addEventListener('keydown', interrupt, true);
     document.addEventListener('scroll', followTarget, true);
     addEventListener('resize', followTarget);
+    return {
+      play(name) {
+        const control = controls.find(button => button.dataset.guide === name);
+        if (control) return play(control);
+      },
+      stop
+    };
   }
 
   window.LeefDemoGuide = { mount };
