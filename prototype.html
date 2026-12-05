@@ -1141,10 +1141,10 @@ body.v4-page.prototype-page{background:#fff}
 <script src="assets/hardware-context/context.js?v=case-421"></script>
 <link rel="stylesheet" href="assets/prototype-mirror/mirror.css">
 <link rel="stylesheet" href="assets/figma-home/workbench.css?v=514-38613">
-<link rel="stylesheet" href="assets/figma-home/experience-514.css?v=v84-workbench">
+<link rel="stylesheet" href="assets/figma-home/experience-514.css?v=v84-stable-workbench">
 <script>{const params=new URLSearchParams(location.search);if(params.get('embed')==='1')document.documentElement.setAttribute('data-embedded-workbench','');if(params.get('toolbar')==='home'&&window.parent!==window)document.documentElement.setAttribute('data-home-workbench-guide','');}</script>
 <link rel="stylesheet" href="assets/demo-guide/guide.css">
-<script src="assets/demo-guide/guide.js?v=82"></script>
+<script src="assets/demo-guide/guide.js?v=v84-stable-workbench"></script>
 <link rel="stylesheet" href="assets/hardware-idle/idle.css?v=voice-motion">
 <script src="assets/screen-speech/bubble.js?v=61"></script>
 <script src="assets/hardware-idle/idle.js?v=screen-speech-61"></script>
@@ -1841,7 +1841,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
       const downloaded=f.location==='downloads';this.model.location=downloaded?'downloads':'desktop';
       const files=downloaded?this.model.downloads:this.model.files;
       this.organize('task',files.filter(n=>n.type!=='FOLDER'&&n.taskKey===f.taskKey&&n.informationStatus!=='unknown').map(n=>n.id));
-      if(this.compact||matchMedia('(max-width:760px)').matches)this.$('.lx-preview').scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!document.documentElement.hasAttribute('data-home-workbench-guide')&&(this.compact||matchMedia('(max-width:760px)').matches))this.$('.lx-preview').scrollIntoView({block:'nearest',behavior:'instant'});
     }
 
     badge(status) { return el('span','lx-evidence-badge '+(status==='待确认'?'pending':status==='用户确认'?'confirmed':'record'),status+' · 示例'); }
@@ -1911,7 +1911,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
     }
     clearTimers() { (this.timers||[]).forEach(clearTimeout);this.timers=[]; }
     finishAnimation() {
-      if(!this.model.plan)return;this.clearTimers();this.phase='preview';this.canvas.dataset.phase='preview';this.mode='floating';this.agentPoint={x:1250,y:170};this.renderAgent();this.renderPreview();this.renderReadable();if(matchMedia('(max-width:760px)').matches)this.$('.lx-preview').scrollIntoView({block:'start',behavior:'instant'});
+      if(!this.model.plan)return;this.clearTimers();this.phase='preview';this.canvas.dataset.phase='preview';this.mode='floating';this.agentPoint={x:1250,y:170};this.renderAgent();this.renderPreview();this.renderReadable();if(!document.documentElement.hasAttribute('data-home-workbench-guide')&&matchMedia('(max-width:760px)').matches)this.$('.lx-preview').scrollIntoView({block:'start',behavior:'instant'});
       this.objects.forEach(n=>{n.classList.remove('lx-absorbing');n.style.animationDelay='';});
     }
     renderPreview() {
@@ -1981,7 +1981,21 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
     }
     listen(){super.listen();this.$$('[data-finder-view]').forEach(b=>b.addEventListener('click',()=>{this.finderView=b.dataset.finderView;this.downloadRenderKey='';this.renderFinder();}));this.$('.lx-download-overview').addEventListener('click',()=>this.overviewDownloads());this.$('.lx-download-banner').addEventListener('click',()=>this.openDownloads(this.model.downloads.find(f=>f.id.startsWith('download-'))?.id));this.$('[data-agent-action="overview"]').addEventListener('click',e=>{if(this.model.location==='downloads'&&!this.model.selection.size){e.stopImmediatePropagation();this.closeMenu();this.overviewDownloads();this.openContext();}},{capture:true});}
     openWindow(name){if(name!=='finder'){this.cardVisible=false;this.$('.lx-binding-card').hidden=true;}if(['browser','settings','notes'].includes(name)&&this.mode==='bound'){this.mode='idle';this.agentPoint=this.idlePoint();this.model.locked=false;this.model.changed('recall-for-window');}super.openWindow(name);}
-    openDownloads(id){this.downloadFolder=null;this.revealedDownload=null;if(this.compact){window.open('prototype.html?open=downloads','_blank');return;}this.model.filter='download';this.model.location='downloads';this.model.selection.clear();this.finderView='icons';this.openWindow('finder');this.renderFinder();if(id){requestAnimationFrame(()=>{const row=this.$('[data-download-id="'+id+'"]');if(row?.closest('details'))row.closest('details').open=true;row?.scrollIntoView({block:'center',behavior:'instant'});row?.classList.add('lx-new-download');});}}
+    openDownloads(id){this.downloadFolder=null;this.revealedDownload=null;if(this.compact){window.open('prototype.html?open=downloads','_blank');return;}this.model.filter='download';this.model.location='downloads';this.model.selection.clear();this.finderView='icons';this.openWindow('finder');this.renderFinder();if(id){requestAnimationFrame(()=>{const row=this.$('[data-download-id="'+id+'"]');if(row?.closest('details'))row.closest('details').open=true;if(row)this.scrollDownloadRow(row,'center');row?.classList.add('lx-new-download');});}}
+    scrollDownloadRow(row, block) {
+      if(!document.documentElement.hasAttribute('data-home-workbench-guide')){
+        row.scrollIntoView({block,inline:'nearest',behavior:'instant'});
+        return;
+      }
+      const grid=this.$('.lx-finder-grid');
+      const area=grid.getBoundingClientRect();
+      const item=row.getBoundingClientRect();
+      const scale=area.height/grid.offsetHeight;
+      if(!scale)return;
+      if(block==='center')grid.scrollTop+=(item.top+item.height/2-area.top-area.height/2)/scale;
+      else if(item.top<area.top)grid.scrollTop+=(item.top-area.top)/scale;
+      else if(item.bottom>area.bottom)grid.scrollTop+=(item.bottom-area.bottom)/scale;
+    }
     revealDownload(version){
       const matches=this.model.downloads.filter(item=>version.id ? item.id===version.id :
         item.name===version.name&&JSON.stringify(item.folderPath||[])===JSON.stringify(version.folderPath||[]));
@@ -1998,7 +2012,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
       for(let parent=row.parentElement;parent&&parent!==this.canvas;parent=parent.parentElement){
         if(parent.tagName==='DETAILS')parent.open=true;
       }
-      row.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      this.scrollDownloadRow(row,'nearest');
       this.$('.lx-finder-grid').onpointermove=()=>{this.ignoreDownloadHover=false;};
       return true;
     }
@@ -2464,6 +2478,12 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
   return true;
  }
  const workbench = demo.host.closest('.v4-workbench');
+ const fixedWorkbench=()=>document.documentElement.hasAttribute('data-home-workbench-guide');
+ if(fixedWorkbench()){
+  const statusSlot=el('div','v4-home-status-slot');
+  workbench.before(statusSlot);
+  statusSlot.append($('#demo-guide-status'));
+ }
  function fileFrom(target){
   const row=target.closest('[data-file], [data-download-id]');
   if(!row)return;
@@ -2611,7 +2631,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
   count.textContent=String(model.thirdSpace.length);
   host.querySelector('[data-v4-action="undo"]').hidden=!undoIds;
   $('#v4-auto-buffer').checked=model.thirdSpaceAuto;
-  const mobileQuote=demo.host.querySelector('.v4-mobile-quote');
+  const mobileQuote=workbench.parentElement.querySelector('.v4-mobile-quote');
   if(mobileQuote){
    mobileQuote.hidden=!demo.cardVisible;
    const summary=mobileQuote.firstElementChild;
@@ -2735,10 +2755,11 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  quoteChat.type='button';
  quoteChat.addEventListener('click',()=>{
   demo.openChat();
-  demo.$('.lx-chat-form input').focus();
+  demo.$('.lx-chat-form input').focus({preventScroll:fixedWorkbench()});
  });
  quote.append(el('p'),quoteChat);
- demo.shell.after(quote);
+ if(fixedWorkbench())workbench.after(quote);
+ else demo.shell.after(quote);
  toolbar.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.v4Action;if(a==='resume-example'){
    for(const name of ['finder','browser','work-session'])if(demo.$('[data-win="'+name+'"]'))demo.closeWindow(name);
    demo.hover('fig');showFunctionOne(model.get('fig'));scrollToWorkbench();

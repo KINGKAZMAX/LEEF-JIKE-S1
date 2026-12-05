@@ -11,6 +11,7 @@
     const stopButton = status.querySelector('[data-stop-guide]');
     const controls = [...guide.querySelectorAll('[data-guide]')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const fixedWorkbench = document.documentElement.hasAttribute('data-home-workbench-guide');
     let active;
     let highlight;
     let cursorTarget;
@@ -47,14 +48,16 @@
 
     async function moveTo(node, signal) {
       signal.throwIfAborted();
-      const rect = node.getBoundingClientRect();
-      const frame = window.frameElement?.getBoundingClientRect();
-      const parentHeight = frame ? window.parent.innerHeight : innerHeight;
-      const viewportTop = frame ? Math.max(0, 72 - frame.top) : 0;
-      const viewportBottom = frame ? Math.min(innerHeight, parentHeight - frame.top) : innerHeight;
-      const center = rect.top + rect.height / 2;
-      if (center < viewportTop + 18 || center > viewportBottom - 18) {
-        node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      if (!fixedWorkbench) {
+        const rect = node.getBoundingClientRect();
+        const frame = window.frameElement?.getBoundingClientRect();
+        const parentHeight = frame ? window.parent.innerHeight : innerHeight;
+        const viewportTop = frame ? Math.max(0, 72 - frame.top) : 0;
+        const viewportBottom = frame ? Math.min(innerHeight, parentHeight - frame.top) : innerHeight;
+        const center = rect.top + rect.height / 2;
+        if (center < viewportTop + 18 || center > viewportBottom - 18) {
+          node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+        }
       }
       cursorTarget = node;
       position(node);
