@@ -151,6 +151,18 @@ body.merge-home {
   min-height: 44px; padding: 0 12px; color: var(--leef-copy); border: 0;
   border-radius: 8px; background: none; text-decoration: underline; text-underline-offset: .25em;
 }
+.leef-windows-status {
+  width: min(calc(100% - 40px), 36rem);
+  margin: 22px auto 0;
+  padding: 14px 18px;
+  border: 1px solid var(--leef-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--leef-ink);
+  text-align: center;
+}
+.leef-windows-status h3 { margin: 0 0 4px; font-size: 16px; }
+.leef-windows-status p { margin: 0; color: var(--leef-copy); font-size: 14px; }
 .figma-problem h2 span, .merge-home .v5-hardware h2 span { display: block; }
 .figma-problem h2 span + span, .merge-home .v5-hardware h2 span + span { margin-top: .29em; }
 .merge-home .v5-hardware .v5-heading { margin-bottom: clamp(38px, 3.7vw, 53px); }
@@ -237,8 +249,9 @@ html:has(.figma-info-dialog[open]) { overflow: hidden; }
   .figma-problem-desktop { top: 54%; left: 52%; width: 45%; }
   .figma-problem-arrow { left: 40%; top: 58%; width: 14%; }
   .figma-problem-wordmark { width: 80%; top: 81%; }
-  .merge-home .v5-feature-grid { grid-template-columns: 1fr; gap: 50px; }
+  .merge-home .v5-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 50px; }
   .figma-feature { width: min(100%, 430px); margin: 0 auto; }
+  .figma-feature-art { width: 100%; height: auto; }
   .merge-home .v5-features { background: linear-gradient(#fff 0%,#8075ff 15%,#2523ec 38%); }
   .merge-home .v5-hardware .v5-hardware-layout { grid-template-columns: 1fr; }
   .merge-home .leef-organize-companion #leef-organize-companion { height: min(350px, 90vw); }
@@ -251,4 +264,13 @@ html:has(.figma-info-dialog[open]) { overflow: hidden; }
   .figma-experience-agent { left: 63%; top: 0; width: min(33%, 140px); }
   .figma-closing-agent { width: 29%; top: 29%; left: -2%; }
   .merge-home .figma-closing-copy h2 { font-size: clamp(24px,5.2vw,36px); }
+}
+
+@media (max-width: 370px) {
+  .merge-home .v5-nav .v5-logo { gap: 5px; }
+  .merge-home .v5-nav .v5-logo > .figma-nav-icon { width: 36px; height: 36px; }
+  .figma-nav-icon img { width: 97px; height: 36px; }
+  .merge-home .v5-nav .figma-nav-wordmark { width: 70px; }
+  .merge-home .v5-nav-actions { gap: 8px; }
+  .merge-home .v5-nav-actions .v5-button span[aria-hidden="true"] { display: none; }
 }
