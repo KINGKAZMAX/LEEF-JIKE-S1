@@ -1741,16 +1741,20 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
     }
     openWindow(name) {
       const w=this.$(`[data-win="${name}"]`);if(!w)return;
+      const wasHidden=w.hidden;
       w.hidden=false;w.setAttribute('aria-hidden','false');w.style.zIndex=++this.z;
       if(name==='work-session')this.$('[data-app="Figma"]')?.classList.toggle('running',Boolean(w.dataset.designId));
       const alias={finder:'Finder',browser:'Safari',notes:'Notes',settings:'Settings',context:'leef',chat:'leef'}[name];
       this.$(`[data-app="${alias}"]`)?.classList.add('running');
       if(name==='finder')this.renderFinder();if(name==='context')this.renderContext();if(name==='settings')this.renderSettings();
+      if(wasHidden)this.desktopMotion?.restoreWindow(w);
     }
     closeWindow(name,minimize=false) {
-      const w=this.$(`[data-win="${name}"]`);w.hidden=true;w.setAttribute('aria-hidden','true');
-      if(name==='work-session')this.$('[data-app="Figma"]')?.classList.toggle('running',minimize&&Boolean(w.dataset.designId));
+      const w=this.$(`[data-win="${name}"]`);
       const alias={finder:'Finder',browser:'Safari',notes:'Notes',settings:'Settings',context:'leef',chat:'leef'}[name];
+      this.desktopMotion?.closeWindow(w,minimize?(name==='work-session'?'Figma':alias):undefined);
+      w.hidden=true;w.setAttribute('aria-hidden','true');
+      if(name==='work-session')this.$('[data-app="Figma"]')?.classList.toggle('running',minimize&&Boolean(w.dataset.designId));
       this.$(`[data-app="${alias}"]`)?.classList.toggle('running',minimize);
     }
     renderObjects() {
@@ -2824,4 +2828,6 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
 })();
 
 
-</script></body></html>
+</script>
+<script src="assets/figma-home/desktop-interactions.js?v=20261206" defer></script>
+</body></html>
