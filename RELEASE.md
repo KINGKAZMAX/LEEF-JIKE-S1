@@ -4,7 +4,7 @@
 
 - 来源为 2026 年 12 月 5 日收到的 `LEEF-V84-Website.zip`，SHA-256 为 `6f4784862e3839bd804c176d13b2cfce3233cdae83280bea1f985fe743f27f37`。归档共 544 个文件，含 29 个 HTML、6 段 MP4 和 1 个 GLB。导入提交 `9713080` 保留逐字节一致的基线。此次更新从 `main` 的 `47d7229` 起步，旧版工作记录仍可在 `codex/leef-s1-web` 查阅。
 - `index.html` 为官网。体验区提供嵌入原型和 `prototype.html?embed=1&v=figma-514&full=1&rev=82` 完整原型。硬件展示链接至 `hardware-3d.html`。实体设备、真实文件恢复的验证属于桌面端。网页提供样例文件及可操作的模拟样机。
-- 归档首页、原型、3D 和此前 Cloudflare 公开站的核心页面逐字节一致。归档另外包含 27 个文件。本分支包含后续布局、交互和下载状态变更，当前 Cloudflare 站仍提供此前验收的版本。[现有 Cloudflare 站点](https://aileep.xinlise.workers.dev/)
+- 归档首页、原型、3D 和此前 Cloudflare 公开站的核心页面逐字节一致。归档另外包含 27 个文件。当前 Cloudflare 站已发布本分支的布局和交互更新。[LEEF 官网](https://aileep.xinlise.workers.dev/)
 
 ## Windows x64 下载
 
@@ -25,3 +25,9 @@
 ## 发布范围
 
 部署从核准的静态目录生成，包含已审查的网页及其实际依赖。仓库发布记录、原 ZIP、桌面运行时、固件与内部参考资料留在各自交付位置。Cloudflare 切换时使用已授权项目，核对 HTTPS、主要路径、手机网络和实际扫码，再更新展板入口。
+
+### 2026 年 12 月 5 日上线
+
+- Cloudflare Workers 项目 `aileep` 的正式流量已切至 `a7cbaff8-2928-4295-b3be-3b0c7e1ba5a8`。上一正式版本为 `314e1e21-856b-4f47-a868-1cd90a720c0d`。本次发布更新既有公开目录并加入中文字体样式，上传 20 个变更资源。
+- Chromium 和 WebKit 覆盖 320–1920 px 的首页、完整原型、3D 和图鉴。工作台演示期间，电脑和样机的位置保持稳定。在 iPhone 视口的 WebKit 中实测播放和跳转影片，3D 模型通过视角切换和展开测试。
+- 复用已审查的公开资源清单准备发布目录，将静态资源及 `_headers` 放在目录下的 `assets/`。从仓库根目录运行 `python3 cloudflare/prepare_media.py "$stage"`，根据该批 MP4 文件生成 Workers 配置和字节范围所需的文件大小。使用生成的 `wrangler.json` 上传版本并指定正式流量。
