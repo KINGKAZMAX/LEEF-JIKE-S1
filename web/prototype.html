@@ -1144,7 +1144,7 @@ body.v4-page.prototype-page{background:#fff}
 <link rel="stylesheet" href="assets/figma-home/experience-514.css?v=v84-stable-workbench">
 <script>{const params=new URLSearchParams(location.search);if(params.get('embed')==='1')document.documentElement.setAttribute('data-embedded-workbench','');if(params.get('toolbar')==='home'&&window.parent!==window)document.documentElement.setAttribute('data-home-workbench-guide','');}</script>
 <link rel="stylesheet" href="assets/demo-guide/guide.css">
-<script src="assets/demo-guide/guide.js?v=v84-stable-workbench"></script>
+<script src="assets/demo-guide/guide.js?v=v84-landing"></script>
 <link rel="stylesheet" href="assets/hardware-idle/idle.css?v=voice-motion">
 <script src="assets/screen-speech/bubble.js?v=61"></script>
 <script src="assets/hardware-idle/idle.js?v=screen-speech-61"></script>
@@ -2816,7 +2816,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  });
  new MutationObserver(()=>renderHardware()).observe(demo.canvas,{attributes:true,attributeFilter:['data-phase']});
  window.LEEF.v4={showOrganizeEntries,renderHardware,appearance,functionOne,showFunctionOne,organizer,applyFileAction};
- LeefDemoGuide.mount({
+ window.LEEF.v4.guide=LeefDemoGuide.mount({
   demo, model, scrollToWorkbench, functionOne, showFunctionOne, organizer,
   onPlaybackChange: playing => playing ? standby.hold('guide') : standby.release('guide')
  });

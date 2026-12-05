@@ -72,6 +72,7 @@
       await wait(650,signal);
       while (!signal.aborted) {
         await scripts[spec.name]({point,click,wait:ms=>wait(ms,signal),until},api);
+        spec.root.dispatchEvent(new Event('leef:case-cycle'));
         await wait(1200,signal);
       }
     } catch (error) {
@@ -126,7 +127,7 @@
     const interrupt = event => {
       if(!event.isTrusted || control.contains(event.target))return;
       // Real clicks, touch, or keyboard/hover on a control take priority.
-      if(event.type==='pointerover' && !event.target.closest('button,.case-live-screen'))return;
+      if(event.type==='pointerover' && (document.documentElement.hasAttribute('data-landing-playing') || !event.target.closest('button,.case-live-screen')))return;
       if(event.type==='wheel' && !event.target.closest('.case-live-screen,.case-understand-support-gallery'))return;
       spec.until=performance.now()+9000;
       if(active?.spec===spec)stop();
