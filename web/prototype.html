@@ -1147,7 +1147,9 @@ body.v4-page.prototype-page{background:#fff}
 <script src="assets/demo-guide/guide.js?v=v84-landing"></script>
 <link rel="stylesheet" href="assets/hardware-idle/idle.css?v=voice-motion">
 <script src="assets/screen-speech/bubble.js?v=61"></script>
-<script src="assets/hardware-idle/idle.js?v=screen-speech-61"></script>
+<script src="assets/hardware-idle/idle.js?v=live-voice"></script>
+<link rel="stylesheet" href="assets/voice/conversation.css">
+<script src="assets/voice/conversation.js" defer></script>
 <link rel="stylesheet" href="assets/function-one/player.css">
 <style>
 .v4-device-screen > .leef-idle-screen { display: block; }
@@ -2415,13 +2417,13 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  appearance.files=appearance.files||{};appearance.types=appearance.types||{};
  let undoIds=null;
  host.innerHTML=`<span class="v4-object-label">方案硬件 · 细节与暂存都在手边</span>
- <div class="v4-handheld"><button type="button" id="v4-talk-key" class="v4-side-wheel" aria-label="左侧语音键：点击演示语音整理，长按使用麦克风" aria-pressed="false"><span aria-hidden="true"></span><b aria-hidden="true">●</b></button>
+ <div class="v4-handheld"><button type="button" id="v4-talk-key" class="v4-side-wheel" aria-label="与 LEEF 语音对话" aria-haspopup="dialog"><span aria-hidden="true"></span><b aria-hidden="true">●</b></button>
  <div class="v4-device-screen" role="region" aria-label="硬件屏幕"></div>
  <div class="v4-physical-keys"><button id="v4-ai-key" class="v4-physical-key v4-ai-key" aria-label="样机 AI 左键（A）" aria-pressed="false"><span>AI</span></button><button id="v4-space-key" class="v4-physical-key v4-space-key" aria-label="样机右键（S）"><span aria-hidden="true">▦</span><b class="v4-space-count">0</b></button></div><div class="v4-key-labels"><span>AI 键</span><span>第三空间键</span></div><div class="v4-device-brand">LEEF</div></div><div class="v4-device-dock" aria-hidden="true"></div>
  <p id="v4-feedback" class="v4-feedback" role="status" aria-live="polite"></p>
  <div class="v4-device-actions"><button type="button" data-v4-action="cancel-restore" hidden>取消恢复</button><button data-v4-action="undo" hidden>撤销这次整理</button></div>
  <label class="v4-auto-buffer"><input type="checkbox" id="v4-auto-buffer" checked>新下载先放第三空间</label>
- <p class="v4-key-hint">点击左侧语音键可演示语音整理，长按可使用麦克风。<br>在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。</p>`;
+ <p class="v4-key-hint">按左侧语音键，和 LEEF 对话。<br>在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。</p>`;
  const feedback=$('#v4-feedback');
  const cancelRestore=host.querySelector('[data-v4-action="cancel-restore"]');
  const scrollToWorkbench=()=>{
@@ -2438,10 +2440,10 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  const standby = LeefIdle.mount({
   screen: deviceScreen,
   getCount: () => model.thirdSpace.length,
-  openAssistant: () => startVoiceOrganizing()
+  openAssistant: trigger => window.LeefVoice.open(trigger)
  });
  const voiceHint = () => host.querySelector('.v4-key-hint');
- const readyVoiceHint = '点击左侧语音键可演示语音整理，长按可使用麦克风。';
+ const readyVoiceHint = '按左侧语音键，和 LEEF 对话。';
  let voiceResult = false;
  data.groupRules.format = { name:'文件格式', key:'type', basis:'依据：文件格式' };
  const voice = LeefIdle.mountVoice(deviceScreen,(phase,message)=>{
@@ -2516,7 +2518,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
     standby.hold('organize');
    }else{
     left.setAttribute('aria-label','样机 AI 左键（A）');
-    host.querySelector('.v4-key-hint').textContent='点击左侧语音键可演示语音整理，长按可使用麦克风。在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。';
+    host.querySelector('.v4-key-hint').textContent='按左侧语音键，和 LEEF 对话。在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。';
     standby.release('organize');
     renderHardware();
    }
@@ -2550,7 +2552,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
    const key=$('#v4-ai-key');
    const shortAction=id&&!frame?.modal&&functionOne.shortAction;
    key.setAttribute('aria-label',shortAction?'样机左键：按一下执行屏幕操作':id?'样机左键：长按执行屏幕操作':'样机 AI 左键（A）');
-   host.querySelector('.v4-key-hint').innerHTML=frame?.modal?'点击屏幕上的「确定」返回。':choosingResources?'勾选样例资源，再确认或取消恢复。':shortAction?'滑动屏幕浏览详情。<br>按一下样机左键，或按 A 键执行当前操作。':id?'直接滑动屏幕切换卡片和详情。<br>长按正面左键执行当前文件操作。':'点击左侧语音键可演示语音整理，长按可使用麦克风。<br>在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。';
+   host.querySelector('.v4-key-hint').innerHTML=frame?.modal?'点击屏幕上的「确定」返回。':choosingResources?'勾选样例资源，再确认或取消恢复。':shortAction?'滑动屏幕浏览详情。<br>按一下样机左键，或按 A 键执行当前操作。':id?'直接滑动屏幕切换卡片和详情。<br>长按正面左键执行当前文件操作。':'按左侧语音键，和 LEEF 对话。<br>在电脑上打开 Dock 文件夹或从 Safari 下载照片，即可开始整理。';
   },
   onAction: applyFileAction
  });
@@ -2663,38 +2665,6 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
    onBatchStaged:files=>beginOrganize('A',files)
   });
  }
- let recognition=null;
- function stopListening(){recognition?.abort();}
- function mic(){
-  if(recognition)return;
-  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Speech){announce('这个浏览器不支持语音识别，可以点按侧键播放语音整理演示。');return;}
-  const session=new Speech();
-  recognition=session;
-  session.lang='zh-CN';
-  session.interimResults=false;
-  session.continuous=false;
-  const finish=()=>{
-   if(recognition!==session)return;
-   recognition=null;
-   standby.release('voice');
-   $('#v4-talk-key').setAttribute('aria-pressed','false');
-  };
-  session.onstart=()=>{
-   standby.hold('voice');
-   $('#v4-talk-key').setAttribute('aria-pressed','true');
-   announce('麦克风已开启，请说出整理指令。');
-  };
-  session.onend=finish;
-  session.onerror=event=>{
-   finish();
-   if(event.error!=='aborted')announce('未能识别语音，可以点按侧键播放整理演示。');
-  };
-  session.onresult=event=>{
-   if(recognition===session)startVoiceOrganizing(event.results[0][0].transcript);
-  };
-  try{session.start();}catch{finish();announce('麦克风未能启动。');}
- }
  cancelRestore.addEventListener('click',async()=>{
   if(await functionOne.nav(27))functionOne.layer.focus({preventScroll:true});
  });
@@ -2719,18 +2689,16 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
   if(event.key.toLowerCase()==='a')functionOne.keyboard(event);
  });
  organizer.bindDeviceKey($('#v4-space-key'),83,showVoiceResult);
- // A tap plays the example. A deliberate hold opens live microphone input.
- const talkKey=$('#v4-talk-key');let talkTimer=null,talkHeld=false;
- function beginTalkHold(){clearTimeout(talkTimer);talkHeld=false;talkKey.classList.add('is-holding');talkTimer=setTimeout(()=>{talkHeld=true;talkKey.classList.remove('is-holding');mic();},600);}
- function cancelTalkHold(){clearTimeout(talkTimer);talkKey.classList.remove('is-holding');}
- talkKey.addEventListener('pointerdown',e=>{if(e.button===0)beginTalkHold();});
- talkKey.addEventListener('pointerup',cancelTalkHold);
- talkKey.addEventListener('pointerleave',cancelTalkHold);
- talkKey.addEventListener('pointercancel',()=>{cancelTalkHold();talkHeld=false;});
- talkKey.addEventListener('keydown',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)beginTalkHold();}});
- talkKey.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();cancelTalkHold();if(!talkHeld)startVoiceOrganizing();}});
- talkKey.addEventListener('blur',cancelTalkHold);
- talkKey.addEventListener('click',()=>{if(talkHeld){talkHeld=false;return;}if(!recognition)startVoiceOrganizing();});
+ window.addEventListener('leef:voice-example',event=>{
+  if(event.detail==='organize')startVoiceOrganizing();
+  if(event.detail==='recover')window.LEEF.v4.guide.play('work');
+  if(event.detail==='file')showFunctionOne(model.get());
+ });
+ const talkKey=$('#v4-talk-key');
+ talkKey.addEventListener('click',event=>{
+  if(event.isTrusted)window.LeefVoice.open(talkKey);
+  else startVoiceOrganizing(); // The guided walkthrough uses the original sample.
+ });
  const toolbar=el('div','v4-computer-tools');toolbar.innerHTML='<button data-v4-action="resume-example">体验恢复工作情境</button><button data-v4-action="downloads-window">打开下载窗口</button><button data-v4-action="pinterest">打开图片下载演示</button><button data-v4-action="single-download">再下载 1 份</button><span>演示文件，不读取你的电脑</span>';
  demo.shell.after(el('div','v4-monitor-stand'));demo.host.append(toolbar);
  const embeddedDesign = new URLSearchParams(location.search).get('v');
@@ -2779,7 +2747,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  };
 
  const originalChat=demo.openChat.bind(demo);demo.openChat=function(){standby.wake();originalChat();};
- const chatMic=el('button','lx-chat-mic','◉ 语音');chatMic.type='button';chatMic.setAttribute('aria-label','开始语音指令');demo.$('.lx-chat-form').prepend(chatMic);chatMic.addEventListener('click',mic);
+ const chatMic=el('button','lx-chat-mic','◉ 语音');chatMic.type='button';chatMic.setAttribute('aria-label','开始语音指令');demo.$('.lx-chat-form').prepend(chatMic);chatMic.addEventListener('click',event=>{if(event.isTrusted)window.LeefVoice.open(chatMic);});
  const openWindow=demo.openWindow.bind(demo);
  demo.openWindow=function(name){
   if(name==='figma'){
@@ -2811,7 +2779,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
    }else undoIds=null;
   }
   if(e.detail==='undo'&&undoIds){model.thirdSpace=[...new Set([...model.thirdSpace,...undoIds])];undoIds=null;announce('这批整理已撤销，文件都回到暂存清单。');}
-  if(e.detail==='reset'){voiceResult=false;voice.stop();if(organizer.key)organizer.close();leaveFunctionOne();stopListening();standby.release('voice');standby.sleep();hardware.reset();undoIds=null;announce('演示已还原，可以重新开始。');}
+  if(e.detail==='reset'){voiceResult=false;voice.stop();if(organizer.key)organizer.close();leaveFunctionOne();standby.sleep();hardware.reset();undoIds=null;announce('演示已还原，可以重新开始。');}
   persist();renderHardware();
  });
  new MutationObserver(()=>renderHardware()).observe(demo.canvas,{attributes:true,attributeFilter:['data-phase']});

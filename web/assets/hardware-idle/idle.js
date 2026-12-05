@@ -273,7 +273,8 @@
     const button = document.createElement('button');
     button.className = 'leef-idle-talk';
     button.type = 'button';
-    button.setAttribute('aria-label', '播放 LEEF 语音整理演示');
+    button.setAttribute('aria-label', '与 LEEF 语音对话');
+    button.setAttribute('aria-haspopup', 'dialog');
     const context = canvas.getContext('2d');
     layer.append(canvas, button);
     screen.append(layer);
@@ -291,8 +292,11 @@
       onFrame: elapsed => paint(context, elapsed, getCount())
     });
     layer.addEventListener('click', event => {
+      if (button.contains(event.target)) {
+        if (event.isTrusted) openAssistant(button);
+        return;
+      }
       standby.wake();
-      if (button.contains(event.target)) openAssistant();
     });
     return standby;
   }

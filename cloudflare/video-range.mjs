@@ -1,7 +1,12 @@
+import { handleVoice } from "./voice.mjs";
+
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/voice/")) return handleVoice(request, env, url);
+
     const asset = await env.ASSETS.fetch(request);
-    const length = Number(asset.headers.get("Content-Length") ?? env.VIDEO_BYTES[new URL(request.url).pathname]);
+    const length = Number(asset.headers.get("Content-Length") ?? env.VIDEO_BYTES?.[url.pathname]);
     if (asset.status !== 200 || !Number.isSafeInteger(length) || length < 1 || asset.headers.has("Content-Encoding")) {
       return asset;
     }

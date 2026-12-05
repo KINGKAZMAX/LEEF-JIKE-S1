@@ -15,7 +15,23 @@
       "/assets/figma-home/cases/figma-motion.mp4",
       "/assets/figma-home/cases/figma-motion-2x.mp4",
       "/assets/figma-home/cases/504/video-1.mp4",
-      "/assets/figma-home/cases/504/video-2.mp4"
+      "/assets/figma-home/cases/504/video-2.mp4",
+      "/api/voice/*"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "VOICE_RATE_LIMITER",
+      "namespace_id": "718020260",
+      "simple": {
+        "limit": 24,
+        "period": 60
+      }
+    }
+  ],
+  "secrets": {
+    "required": [
+      "ABC_AI_API_KEY"
     ]
   }
 }

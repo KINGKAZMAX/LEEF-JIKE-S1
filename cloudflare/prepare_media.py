@@ -13,7 +13,9 @@ if __name__ == "__main__":
     videos = {
         route: (release / "assets" / route.lstrip("/")).stat().st_size
         for route in config["assets"]["run_worker_first"]
+        if route.endswith(".mp4")
     }
-    config["vars"] = {"VIDEO_BYTES": videos}
-    shutil.copy2(source / "video-range.mjs", release / "video-range.mjs")
+    config.setdefault("vars", {})["VIDEO_BYTES"] = videos
+    for module in ("video-range.mjs", "voice.mjs"):
+        shutil.copy2(source / module, release / module)
     (release / "wrangler.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
