@@ -181,7 +181,8 @@ html[data-full-workbench] .v4-guide[data-demo-guide] { margin-top: 0; }
   html[data-figma-514-workbench] .v4-prototype-main { padding-inline: 18px; }
   html[data-figma-514-workbench] .v4-guide[data-demo-guide] :is(button,a) { font-size: 12px; padding: 8px 12px; }
   html[data-figma-514-workbench] .v4-workbench { grid-template-columns: 1fr; gap: 20px; }
-  html[data-figma-514-workbench] #v4-hardware { margin-top: 0; }
+  html[data-figma-514-workbench] .figma-laptop { width: min(100%, 78vw); margin-inline: auto; }
+  html[data-figma-514-workbench] #v4-hardware { max-width: min(310px, 86vw); margin-top: 0; }
 }
 
 /* V82 · optional task demos underneath the original main capabilities. */

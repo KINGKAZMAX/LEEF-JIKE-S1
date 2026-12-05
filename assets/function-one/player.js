@@ -48,6 +48,7 @@
   };
   const dialogBox = [46, 132.5, 420, 247];
   const confirm = { name:'确定', rect:[66, 308.5, 380, 53], trigger:'ON_CLICK' };
+  const restoreResources = ['交互方案_v3.fig', 'ChatGPT 对话', '相关网页'];
   const sampleSummary = '这份 Figma 文件包含白色机器人的外形与交互设计，共有 5 个画布、250 张 PNG 图片、2 个交互原型和 4 个外部链接。';
   const sampleLatest = {
     id:'figv4', name:'交互方案_v4.fig', saved:'刚刚保存11月20日20:12', type:'FIG',
@@ -630,6 +631,9 @@
       layer.setAttribute('aria-label',modal?frame.name:'可滑动的 LEEF 文件情境和文件属性');
       if(modal)layer.setAttribute('aria-modal','true');else layer.removeAttribute('aria-modal');
       layer.dataset.frame=id||'';
+      const focusedHit=controls.contains(document.activeElement) ? document.activeElement.dataset.hit : undefined;
+      const restoreMask=Number(frame?.name.match(/^恢复前确认 · ([0-7])$/)?.[1]);
+      let restoreFocus;
       controls.replaceChildren();
       if(id) {
         canvas.setAttribute('role','img');
@@ -639,16 +643,22 @@
           const button=document.createElement('button');
           button.type='button';button.dataset.hit=hit.name;
           if(hit.name==='完成')button.dataset.done='';
-          button.setAttribute('aria-label',hit.name);
+          const resourceIndex=restoreResources.indexOf(hit.name);
+          const isResource=Number.isInteger(restoreMask)&&resourceIndex>=0;
+          button.setAttribute('aria-label',isResource&&resourceIndex===0 ? controller.file.name : hit.name);
+          if(isResource)button.setAttribute('aria-pressed',String(Boolean(restoreMask & (1 << resourceIndex))));
           Object.assign(button.style,{left:x/size*100+'%',top:y/size*100+'%',width:w/size*100+'%',height:h/size*100+'%'});
           button.addEventListener('click',()=>controller.tap(x+w/2,y+h/2));
           controls.append(button);
+          if(hit.name===focusedHit)restoreFocus=button;
         }
       }
       if(modal)controls.firstElementChild?.focus({preventScroll:true});
       else if(previousModal){
         if(id)(focusBeforeDialog?.isConnected ? focusBeforeDialog : layer).focus({preventScroll:true});
         focusBeforeDialog=undefined;
+      }else if(focusedHit&&id){
+        (restoreFocus||layer).focus({preventScroll:true});
       }
       onState(id,frame);
     }});

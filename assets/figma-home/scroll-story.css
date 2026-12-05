@@ -225,6 +225,7 @@
   .leef-scene-canvas > div > p { display: none; }
   .leef-scene-controls { margin-top: 12px; }
   .merge-home #features .v5-heading h2 { color: #fff; }
+  .restore-art .restore-group { right: 0; width: auto; }
   .merge-home #hardware .leef-organize-companion:not(:has(#leef-organize-prompt[hidden])) { display: none; }
   .hardware-landing { height: min(560px,135vw); }
 }
