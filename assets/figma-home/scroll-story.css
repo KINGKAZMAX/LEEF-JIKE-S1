@@ -3,13 +3,18 @@
   isolation: isolate;
   width: min(100%,1440px);
   margin: auto;
-  padding: clamp(36px, 5.8vw, 84px) 0 0;
-  min-height: min(950px, 72vw);
+  padding: 0;
+  min-height: min(1037px, 72.015vw);
   overflow: clip;
   background: white;
 }
 .leef-why > .v5-eyebrow { position: relative; z-index: 1; margin: 0; text-align: center; color: var(--leef-copy); }
-.leef-why-wordmark { position: absolute; z-index: -1; top: 68.74%; left: 1.6%; width: 58.5%; }
+.leef-why-heading { position: relative; z-index: 3; margin: 0; height: min(172px, 11.944vw); }
+.leef-why-heading img { position: absolute; display: block; height: auto; }
+.why-heading-text { left: 25.07%; top: 27.33%; width: 17.743%; }
+.why-heading-brand { left: 45.90%; top: 54.65%; width: 20.90%; }
+.why-heading-question { left: 70.97%; top: 55.23%; width: 1.5972%; }
+.leef-why-wordmark { position: absolute; z-index: -1; top: min(787px,54.653vw); left: 1.6%; width: 58.5%; }
 .leef-scenes {
   position: relative;
   isolation: isolate;
@@ -20,6 +25,11 @@
 .leef-scene { position: absolute; inset: 0; transform-origin: center 170%; }
 .leef-scene[data-active] { z-index: 2; }
 .leef-scene[data-leaving] { z-index: 1; }
+/* The live scene planes rotate around a shared vertical axis. GSAP supplies
+   their X/Z coordinates and yaw; the old keyframes remain as a no-JS fallback. */
+.leef-scenes[data-wheel-3d] { perspective: 1400px; perspective-origin: 50% 50%; }
+.leef-scenes[data-wheel-3d] .leef-scene { transform-origin: 50% 50%; backface-visibility: hidden; }
+.leef-scenes[data-wheel-3d] .leef-scene[data-orbiting] { will-change: transform, opacity; }
 .leef-scene[data-entering="next"] { animation: leef-wheel-enter .78s cubic-bezier(.2,.68,.32,1) both; --way: 1; }
 .leef-scene[data-entering="previous"] { animation: leef-wheel-enter .78s cubic-bezier(.2,.68,.32,1) both; --way: -1; }
 .leef-scene[data-leaving="next"] { animation: leef-wheel-leave .78s cubic-bezier(.2,.68,.32,1) both; --way: -1; }
@@ -145,13 +155,42 @@
 .merge-home #features .v5-heading h2 { margin-top: clamp(30px, 3.2vw,46px); line-height: 1.4; }
 .merge-home #features .figma-feature > h3 { margin-bottom: 22px; }
 .merge-home #features .figma-feature-art { background: transparent; }
-.merge-home #features .restore-art { isolation: isolate; overflow: visible; }
-.restore-art > img { position: absolute; height: auto; width: 36%; }
-.restore-id { left: 33%; top: -13%; transform: rotate(3.74deg); }
-.restore-ps { left: 2%; top: 12%; transform: rotate(-18.52deg); }
-.restore-ai { left: 60%; top: 12%; transform: rotate(26.99deg); }
-.restore-art .restore-agent { left: 37%; top: 43%; width: 30%; transform: rotate(12.64deg); }
+/* Figma 424:21996. Keep the illustration layers in their original order. */
+.merge-home #features .restore-art {
+  aspect-ratio: 386 / 248;
+  isolation: isolate;
+  overflow: visible;
+}
+.restore-art img { position: absolute; height: auto; }
+.restore-art .restore-id { left: 37.67%; top: -1.94%; width: 36.27%; transform: rotate(3.74deg); }
+.restore-art .restore-group {
+  position: absolute;
+  left: 2.59%;
+  top: 18.46%;
+  width: 103.63%;
+  height: 84.68%;
+  overflow: clip;
+}
+.restore-group .restore-halo { left: 3.75%; top: .1%; width: 96.33%; height: 100%; }
+.restore-group .restore-line { left: 18.2%; top: 89.15%; width: 67.43%; height: .48%; }
+.restore-group .restore-ps { left: 3.65%; top: 3.15%; width: 35%; transform: rotate(-18.52deg); }
+.restore-group .restore-ai { left: 63.04%; top: 5.78%; width: 35%; transform: rotate(26.99deg); }
+.restore-art .restore-file { left: 36.86%; top: 42.77%; width: 30.05%; transform: rotate(12.64deg); }
+.restore-art .restore-leef { left: 69.95%; top: 49.51%; width: 27.46%; }
 .hardware-landing { position: relative; height: clamp(470px,43vw,620px); }
+/* The charging dock stays in the landing slot; only the detached unit flies. */
+.hardware-dock-waiting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+.hardware-landing[data-in-flight][data-dock-ready] .hardware-dock-waiting { display: block; }
+
 .merge-home .hardware-landing #hardware-live-frame { height: 100%; background: white; }
 .merge-home .hardware-landing[data-in-flight] #hardware-live-frame {
   position: fixed;
@@ -171,7 +210,13 @@
 .merge-home #hardware .v5-heading { margin-bottom: clamp(44px, 5.7vw,82px); }
 .merge-home #hardware .leef-organize-companion:not(:has(#leef-organize-prompt[hidden])) { visibility: hidden; }
 @media (max-width: 700px) {
-  .merge-home .leef-why { min-height: 0; padding-top: 45px; }
+  .merge-home .leef-why { min-height: 0; padding-top: 0; }
+  .leef-why-heading { height: 110px; }
+  .why-heading-text { left: 15%; top: 15%; width: 36%; }
+  .why-heading-brand { left: 42%; top: 49%; width: 42%; }
+  .why-heading-question { left: 89%; top: 50%; width: 3.5%; }
+  .leef-why-wordmark { top: 70%; }
+  .leef-scenes[data-wheel-3d] { perspective: 650px; }
   .leef-scenes { margin-top: 18px; aspect-ratio: auto; height: calc(65px + 57vw); }
   .leef-scene-mobile { inset: 4px 18px auto; width: auto; height: auto; overflow: visible; text-align: center; clip-path: none; }
   .leef-scene-mobile h3 { font-size: 21px; }

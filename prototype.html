@@ -1137,10 +1137,11 @@ body.v4-page.prototype-page{background:#fff}
 <link rel="stylesheet" href="assets/hardware-context/context.css?v=dock-figma">
 <script src="assets/hardware-context/context.js?v=case-421"></script>
 <link rel="stylesheet" href="assets/prototype-mirror/mirror.css">
-<link rel="stylesheet" href="assets/figma-home/workbench.css">
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.setAttribute('data-embedded-workbench','');</script>
+<link rel="stylesheet" href="assets/figma-home/workbench.css?v=514-38613">
+<link rel="stylesheet" href="assets/figma-home/experience-514.css?v=82">
+<script>{const params=new URLSearchParams(location.search);if(params.get('embed')==='1')document.documentElement.setAttribute('data-embedded-workbench','');if(params.get('toolbar')==='home'&&window.parent!==window)document.documentElement.setAttribute('data-home-workbench-guide','');}</script>
 <link rel="stylesheet" href="assets/demo-guide/guide.css">
-<script src="assets/demo-guide/guide.js?v=current-flows"></script>
+<script src="assets/demo-guide/guide.js?v=82"></script>
 <link rel="stylesheet" href="assets/hardware-idle/idle.css?v=voice-motion">
 <script src="assets/screen-speech/bubble.js?v=61"></script>
 <script src="assets/hardware-idle/idle.js?v=screen-speech-61"></script>
@@ -1637,6 +1638,11 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
     point(event) { const r = this.canvas.getBoundingClientRect(); return { x: (event.clientX-r.left)/this.scale, y: (event.clientY-r.top)/this.scale }; }
     ids() { if(!this.compact)return this.model.files.map(f=>f.id);const ids=[...data.compactIds];if(!ids.includes(this.model.current))ids[2]=this.model.current;return ids; }
     position(id, index = 0) {
+      const design = new URLSearchParams(location.search);
+      if (!this.compact && design.get('v') === 'figma-514' && design.get('full') !== '1') {
+        const slot = {fig:[.12,.27],paper:[.36,.47],visual:[.67,.27]}[id];
+        if (slot) return {x:slot[0]*this.width,y:slot[1]*this.height};
+      }
       if(id.startsWith('download-')){const slots=[[70,150],[70,300],[1280,350],[780,490]],p=slots[(Number(id.split('-').pop())-1)%slots.length];return{x:p[0],y:p[1]};}
       const value = (this.compact ? data.compactPositions : data.positions)[id];
       return value ? { x:value[0], y:value[1] } : { x: 80 + (index % 7)*190, y: 780 - Math.floor(index/7)*120 };
@@ -2398,6 +2404,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  const scrollToWorkbench=()=>{
   const behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
   const root=document.documentElement;
+  if(root.hasAttribute('data-figma-514-workbench'))return;
   if((root.hasAttribute('data-figma-112-workbench')||root.hasAttribute('data-figma-81-workbench'))&&!root.hasAttribute('data-prototype-expanded')&&window.frameElement){
    window.frameElement.scrollIntoView({block:'start',behavior});
    return;
@@ -2687,10 +2694,17 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  const toolbar=el('div','v4-computer-tools');toolbar.innerHTML='<button data-v4-action="resume-example">体验恢复工作情境</button><button data-v4-action="downloads-window">打开下载窗口</button><button data-v4-action="pinterest">打开图片下载演示</button><button data-v4-action="single-download">再下载 1 份</button><span>演示文件，不读取你的电脑</span>';
  demo.shell.after(el('div','v4-monitor-stand'));demo.host.append(toolbar);
  const embeddedDesign = new URLSearchParams(location.search).get('v');
- if(['figma-home','figma-112','figma-81'].includes(embeddedDesign)&&document.documentElement.hasAttribute('data-embedded-workbench')){
+ if(['figma-home','figma-112','figma-81','figma-514'].includes(embeddedDesign)&&document.documentElement.hasAttribute('data-embedded-workbench')){
   if(embeddedDesign==='figma-112'){
    document.documentElement.setAttribute('data-figma-112-workbench','');
    workbench.before(toolbar);
+  }else if(embeddedDesign==='figma-514'){
+   const root=document.documentElement;
+   root.setAttribute('data-figma-514-workbench','');
+   root.toggleAttribute('data-full-workbench',new URLSearchParams(location.search).get('full')==='1');
+   const guide=document.querySelector('[data-demo-guide]');
+   guide.innerHTML='<div class="leef-guide-group"><button type="button" data-guide="file" aria-pressed="false">01 智能理解文件</button><div class="leef-guide-subchoices" role="group" aria-label="智能理解文件的子功能"><button type="button" data-guide="file-content" aria-pressed="false">A 文件内容</button><button type="button" data-guide="file-history" aria-pressed="false">B 历史记录</button></div></div><button type="button" data-guide="work" aria-pressed="false">02 智能恢复工作情境</button><div class="leef-guide-group"><button type="button" data-guide="organize-auto" aria-pressed="false">03 智能整理文件</button><div class="leef-guide-subchoices" role="group" aria-label="智能整理文件的子功能"><button type="button" data-guide="organize-download" aria-pressed="false">A 浏览器下载</button><button type="button" data-guide="organize-desktop" aria-pressed="false">B 桌面文件夹整理</button></div></div><button type="button" class="v4-reset-example" data-reset-example>还原示例</button>';
+   host.querySelector('.v4-key-hint').textContent='悬停文件，查看工作情境；按左键恢复工作或确认整理，右键暂存。';
   }else if(embeddedDesign==='figma-81'){
    document.documentElement.setAttribute('data-figma-81-workbench','');
   }
@@ -2754,7 +2768,7 @@ window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
  new MutationObserver(()=>renderHardware()).observe(demo.canvas,{attributes:true,attributeFilter:['data-phase']});
  window.LEEF.v4={showOrganizeEntries,renderHardware,appearance,functionOne,showFunctionOne,organizer,applyFileAction};
  LeefDemoGuide.mount({
-  demo, model, scrollToWorkbench, functionOne, showFunctionOne,
+  demo, model, scrollToWorkbench, functionOne, showFunctionOne, organizer,
   onPlaybackChange: playing => playing ? standby.hold('guide') : standby.release('guide')
  });
  model.changed('v4-ready');renderHardware();

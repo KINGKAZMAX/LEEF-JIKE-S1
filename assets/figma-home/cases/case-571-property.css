@@ -1,0 +1,128 @@
+/* Figma 571:47284 — the alternate file-properties auxiliary panel. */
+#context-cards .case-understand-support[data-case-aux-view][hidden] {
+  display: none !important;
+}
+.case-504-understand .case-571-property-support {
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 1.80556cqw;
+}
+.case-504-understand .case-571-property-support .case-support-label {
+  font-weight: 500;
+}
+.case-504-understand .case-571-property-support .case-support-copy > p:last-child {
+  max-width: 39.58333cqw;
+}
+.case-504-understand .case-571-property-support .case-understand-support-gallery {
+  left: 52.63889%;
+}
+.case-504-understand .case-571-property-support .case-understand-support-track {
+  width: calc(57.53286cqw + max(18px, 1.66667cqw));
+}
+.case-504-understand .case-571-property-support .case-571-property-tile {
+  top: 5.61542cqw;
+  width: 16.71849cqw;
+  gap: 1.36175cqw;
+}
+.case-504-understand .case-571-property-support .case-571-property-location { left: .70259cqw; }
+.case-504-understand .case-571-property-support .case-571-property-preview { left: 20.40719cqw; }
+.case-504-understand .case-571-property-support .case-571-property-tags { left: 40.11179cqw; gap: 1.01453cqw; }
+.case-504-understand .case-571-property-support .case-571-property-card {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 240.7462 / 140.5286;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 8.0232% / 13.74425%;
+  background: #1b1b29;
+  color: #faf8ff;
+  text-align: left;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-property-field {
+  position: absolute;
+  display: block;
+  left: 3.95276%;
+  right: 1.8%;
+  overflow: hidden;
+  font-family: "Noto Sans SC", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-path-label,
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-source-label {
+  color: #c7c3d9;
+  font-size: 6.97674cqw;
+  font-weight: 400;
+}
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-path-value,
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-source-value {
+  font-size: 4.65116cqw;
+  font-weight: 700;
+}
+.case-504-understand .case-571-property-support .case-571-path-label { top: 7.96867%; }
+.case-504-understand .case-571-property-support .case-571-path-value { top: 25.499%; }
+.case-504-understand .case-571-property-support .case-571-source-label { top: 50.198%; }
+.case-504-understand .case-571-property-support .case-571-source-value { top: 65.339%; }
+.case-504-understand .case-571-property-support .case-571-property-tags .case-571-property-field {
+  left: 5.34845%;
+  right: 4%;
+}
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-tag-title,
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-tag-value,
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-note-value {
+  color: #faf8ff;
+  font-size: 6.97674cqw;
+  font-weight: 700;
+}
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-tag-label,
+.case-504-understand .case-571-property-support .case-571-property-card > .case-571-note-label {
+  color: #c7c3d9;
+  font-size: 3.72093cqw;
+  font-weight: 400;
+}
+.case-504-understand .case-571-property-support .case-571-tag-title { top: 8.366%; }
+.case-504-understand .case-571-property-support .case-571-tag-label { top: 26.294%; }
+.case-504-understand .case-571-property-support .case-571-tag-value { top: 37.847%; }
+.case-504-understand .case-571-property-support .case-571-note-label { top: 52.987%; }
+.case-504-understand .case-571-property-support .case-571-note-value { top: 64.142%; }
+.case-504-understand .case-571-property-support .case-571-property-preview .case-571-property-card > img {
+  position: absolute;
+  left: 9.76813%;
+  top: 5.17873%;
+  width: 78.54462%;
+  height: 87.716%;
+  object-fit: contain;
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+.case-504-understand .case-571-property-support .case-571-property-tile:hover .case-571-property-card,
+.case-504-understand .case-571-property-support .case-571-property-tile:focus-visible .case-571-property-card {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px #23145440;
+}
+.case-504-understand .case-571-property-support .case-571-property-caption {
+  font-size: 1.04167cqw;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f2efff;
+}
+.case-504-understand .case-571-property-support .case-571-property-location .case-571-property-caption { transform: translateX(.10486cqw); }
+.case-504-understand .case-571-property-support .case-571-property-preview .case-571-property-caption { transform: translateX(.46972cqw); }
+.case-504-understand .case-571-property-support .case-571-property-tags .case-571-property-caption { transform: translateX(-2.0125cqw); }
+@media (max-width: 767px) {
+  .case-504-understand .case-571-property-support .case-support-copy > p:last-child { max-width: none; }
+  .case-504-understand .case-571-property-support .case-understand-support-gallery { left: auto; }
+  .case-504-understand .case-571-property-support .case-understand-support-track { width: max-content; }
+  .case-504-understand .case-571-property-support .case-571-property-tile { position: relative; inset: auto; width: 208px; flex: 0 0 208px; gap: 8px; }
+  .case-504-understand .case-571-property-support .case-571-property-tile .case-571-property-caption { font-size: 14px; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-504-understand .case-571-property-support .case-571-property-card { transition: none; }
+}

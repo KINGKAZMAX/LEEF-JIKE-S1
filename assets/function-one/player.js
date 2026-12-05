@@ -652,7 +652,44 @@
       }
       onState(id,frame);
     }});
-    function point(event){const r=layer.getBoundingClientRect();return {x:(event.clientX-r.left)*size/r.width,y:(event.clientY-r.top)*size/r.height};}
+    function point(event) {
+      const r = layer.getBoundingClientRect();
+      // Invert the hardware LCD's projective plane, not its bounding box.
+      if (screen.hasAttribute('data-case-projective')) {
+        const plane = screen.closest('.case-restore-device, .case-understand-hardware');
+        const transform = getComputedStyle(screen).transform;
+        if (plane && transform !== 'none') {
+          const bounds = plane.getBoundingClientRect();
+          const scale = plane.clientWidth / bounds.width;
+          if (Number.isFinite(scale) && scale > 0) {
+            const matrix = new DOMMatrixReadOnly(transform);
+            const local = matrix.inverse().transformPoint(new DOMPoint(
+              (event.clientX - bounds.left) * scale, (event.clientY - bounds.top) * scale, 0, 1));
+            if (local.w) return {
+              x: local.x / local.w * size / layer.offsetWidth,
+              y: local.y / local.w * size / layer.offsetHeight
+            };
+          }
+        }
+      }
+      if (screen.hasAttribute('data-case-rotated')) {
+        const transform = getComputedStyle(screen).transform;
+        if (transform !== 'none') {
+          const width = layer.offsetWidth;
+          const height = layer.offsetHeight;
+          const matrix = new DOMMatrixReadOnly(transform);
+          const corners = [
+            new DOMPoint(0, 0), new DOMPoint(width, 0),
+            new DOMPoint(0, height), new DOMPoint(width, height)
+          ].map(point => matrix.transformPoint(point));
+          const left = r.left - Math.min(...corners.map(point => point.x));
+          const top = r.top - Math.min(...corners.map(point => point.y));
+          const point = matrix.inverse().transformPoint(new DOMPoint(event.clientX - left, event.clientY - top));
+          return {x: point.x * size / width, y: point.y * size / height};
+        }
+      }
+      return {x: (event.clientX - r.left) * size / r.width, y: (event.clientY - r.top) * size / r.height};
+    }
     let pointer;
     layer.addEventListener('pointerdown',event=>{
       if(!event.isPrimary||event.button!==0||!controller.start(point(event)))return;
