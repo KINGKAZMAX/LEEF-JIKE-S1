@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 340 128" width="340" height="128" role="img"><title>LEEF Logo</title><defs>
+    <path id="logo-shell" d="M44 20C56 7 79 12 87 27C109 25 124 47 111 66C119 85 108 112 87 112C77 117 67 109 62 103C45 121 21 113 16 96C10 88 13 75 15 69C-1 54 6 34 24 31C28 24 33 21 44 20Z"/>
+    <linearGradient id="logo-body" x1="24" y1="15" x2="95" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C62FF"/><stop offset=".5" stop-color="#4930ED"/><stop offset="1" stop-color="#A161FB"/>
+    </linearGradient>
+    <linearGradient id="logo-sticker" x1="24" y1="70" x2="82" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ED83EC"/><stop offset="1" stop-color="#FEC8BA"/>
+    </linearGradient>
+    <radialGradient id="logo-mist" cx=".26" cy=".2" r=".75">
+      <stop stop-color="#D4DFFF" stop-opacity=".4"/><stop offset=".54" stop-color="#9784FF" stop-opacity=".1"/><stop offset="1" stop-color="#DBACFE" stop-opacity=".04"/>
+    </radialGradient>
+    <linearGradient id="logo-rim" x1="22" y1="25" x2="105" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8DFFF" stop-opacity=".73"/><stop offset=".49" stop-color="#B8ACFF" stop-opacity=".21"/><stop offset="1" stop-color="#F0CEFF" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#logo-shell" fill="url(#logo-body)" />
+  
+    <path d="M23 35 31 30Q33 27 37 27H49Q52 27 55 30L61 35H96Q103 35 103 43V77Q103 84 96 84H28Q21 84 21 77V40Q21 37 23 35Z" fill="url(#logo-sticker)" transform="translate(22 52) rotate(-11 35 24) scale(.59)"/>
+    <path d="M45 81c10 4 26 5 38 1" fill="none" stroke="#FFE0FE" stroke-opacity=".37" stroke-width="2.3" stroke-linecap="round"/>
+    <use xlink:href="#logo-shell" fill="url(#logo-mist)"/>
+    <path d="M22 46C23 37 34 37 40 31C48 25 55 19 64 20" fill="none" stroke="#F1F0FF" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+    <path d="M81 104C97 104 104 91 105 84" fill="none" stroke="#EAC3FF" stroke-width="2.7" stroke-linecap="round" opacity=".48"/>
+    <use xlink:href="#logo-shell" fill="none" stroke="url(#logo-rim)" stroke-width="3"/>
+  <path d="M53 46L49 64M70 46L66 64" fill="none" stroke="#FFFDF8" stroke-width="6.8" stroke-linecap="round"/><g fill="#1B1830" transform="translate(140 35)">
+  <path d="M0 0h13v44h26v12H0z"/>
+  <path d="M49 0h41v11H62v11h24v11H62v12h28v11H49z"/>
+  <path d="M101 0h41v11h-28v11h24v11h-24v12h28v11h-41z"/>
+  <path d="M153 0h41v11h-28v13h24v11h-24v21h-13z"/>
+  </g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lfa-svg" viewBox="0 0 128 128" role="img" aria-label="好奇：半透明蓝紫色花瓣智能体"><style>.lfa-shell-fill{opacity:.8}.lfa-core{filter:blur(3px)}</style><defs>
+ <path id="asset-10-10-shape" d="M45 24C58 11 81 15 88 31C109 27 125 44 116 62C113 73 102 77 99 78C111 95 99 117 80 113C66 118 56 108 52 104C32 116 11 104 14 86C0 83 1 63 13 54C17 35 30 29 45 24Z"/>
+ <clipPath id="asset-10-10-clip"><use href="#asset-10-10-shape"/></clipPath>
+ <linearGradient id="asset-10-10-base" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#2D2BFF"/><stop offset=".5" stop-color="#4941FF"/><stop offset="1" stop-color="#6358FF"/></linearGradient>
+ <radialGradient id="asset-10-10-haze" cx="45%" cy="80%" r="65%"><stop stop-color="#6358ff" stop-opacity=".20"/><stop offset=".55" stop-color="#5148ff" stop-opacity=".09"/><stop offset="1" stop-color="#8b82ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="asset-10-10-rim"><stop offset=".48" stop-color="#5148ff" stop-opacity="0"/><stop offset=".79" stop-color="#918aff" stop-opacity=".10"/><stop offset="1" stop-color="#b2adff" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="asset-10-10-edge" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#c3c6ff" stop-opacity=".73"/><stop offset=".3" stop-color="#9b9aff" stop-opacity=".21"/><stop offset=".65" stop-color="#4941ff" stop-opacity=".1"/><stop offset="1" stop-color="#a29aff" stop-opacity=".37"/></linearGradient>
+ <filter id="asset-10-10-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.15"/></filter>
+ <filter id="asset-10-10-bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="asset-10-10-surface" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter>
+ </defs>
+ <g transform="rotate(4 64 64)">
+ <use href="#asset-10-10-shape" fill="#5148ff" opacity=".15" filter="url(#asset-10-10-soft)"/>
+ <g clip-path="url(#asset-10-10-clip)">
+ <use class="lfa-shell-fill" href="#asset-10-10-shape" fill="url(#asset-10-10-base)"/>
+ <g class="lfa-core" opacity=".83"><g class="core-icon" data-icon="10" transform="translate(31.5 32) scale(0.65)"><path d="m6 15 29-7 30 7 27-6c5-1 8 2 8 7v66c0 5-2 7-6 8l-29 7-30-7-27 6c-5 1-8-2-8-7V23c0-4 2-7 6-8Z" fill="#6fd0d2"/><path d="m35 8 30 7v82l-30-7Z" fill="#c953dc"/><path d="m65 15 29-6c3-1 6 2 6 6v66c0 5-2 8-6 9l-29 7Z" fill="#8aafd9"/></g></g>
+ <use href="#asset-10-10-shape" fill="url(#asset-10-10-haze)"/>
+ <use href="#asset-10-10-shape" fill="none" stroke="#9290ff" stroke-width="7" opacity=".24" filter="url(#asset-10-10-bloom)"/>
+ <use href="#asset-10-10-shape" fill="none" stroke="url(#asset-10-10-edge)" stroke-width="2.5" filter="url(#asset-10-10-soft)"/>
+ <use href="#asset-10-10-shape" fill="none" stroke="url(#asset-10-10-edge)" stroke-width=".6" opacity=".55"/>
+ </g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9e9" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#asset-10-10-bloom)"><path d="M63 39Q69 48 70 59M77 36Q84 47 84 57"/></g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#asset-10-10-surface)"><path d="M63 39Q69 48 70 59M77 36Q84 47 84 57"/></g>
+ </g></svg>
