@@ -223,8 +223,8 @@ Windows 桌面端说明见 [`desktop/`](desktop/)：[接入说明](desktop/READM
 
 | 文件 | 大小 | 下载 |
 | --- | --- | --- |
-| 研究与赛前汇报 PDF | 130 MB | [LEEF-研究与赛前汇报.pdf](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-研究与赛前汇报.pdf) |
-| 路演循环视频 | 45 MB | [LEEF-路演循环.mp4](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-路演循环.mp4) |
+| 研究与赛前汇报 PDF | 130 MB | [LEEF-Research-Briefing.pdf](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-Research-Briefing.pdf) |
+| 路演循环视频 | 45 MB | [LEEF-Roadshow-Loop.mp4](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-Roadshow-Loop.mp4) |
 | Windows x64 桌面包 | 113 MB | [LEEF-Windows-x64-20261205.zip](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-Windows-x64-20261205.zip) |
 | V84 网站完整包 | 121 MB | [LEEF-V84-Website.zip](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-V84-Website.zip) |
 
