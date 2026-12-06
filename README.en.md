@@ -2,7 +2,7 @@
 
 <img src="docs/readme/cover.png" alt="LEEF cover" width="100%" />
 
-# LEEF
+# LEEF — Desktop File Intelligent Assistant (LEEF-桌面文件智能管理助手)
 
 **Point at a file, pick up where you left off.**
 
@@ -11,6 +11,10 @@ A desk-side file assistant · Tongji University Jike Hackathon S1 (2026)
 [中文](README.md)
 
 </div>
+
+<p align="center"><img src="docs/readme/demo-pitch.gif" width="80%" /></p>
+
+**[Live Demo](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [Full demo video (MP4)](docs/media/LEEF-Web全功能演示.mp4)
 
 ## Overview
 

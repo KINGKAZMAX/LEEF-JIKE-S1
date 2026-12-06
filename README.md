@@ -2,7 +2,7 @@
 
 <img src="docs/readme/cover.png" alt="LEEF cover" width="100%" />
 
-# LEEF
+# LEEF-桌面文件智能管理助手
 
 **指向文件，接上上次工作。**
 
@@ -13,7 +13,7 @@
 [![Web](https://img.shields.io/badge/web-static%20HTML-555)](#快速开始)
 [![License](https://img.shields.io/badge/license-TBD-lightgrey)](#license)
 
-[English](README.en.md) · [路演脚本](pitch/DEMO.md) · [赛程与规则](docs/competition/official-rules.md)
+**[在线体验 Live Demo](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [演示视频](docs/media/LEEF-Web全功能演示.mp4) · [English](README.en.md) · [路演脚本](pitch/DEMO.md) · [赛程与规则](docs/competition/official-rules.md)
 
 </div>
 
@@ -22,6 +22,7 @@
 ## 目录
 
 - [简介](#简介)
+- [演示](#演示)
 - [核心功能](#核心功能)
 - [截图](#截图)
 - [系统架构](#系统架构)
@@ -32,6 +33,18 @@
 - [验收状态与路线图](#验收状态与路线图)
 - [致谢](#致谢)
 - [License](#license)
+
+## 演示
+
+<p align="center">
+  <img src="docs/readme/demo-pitch.gif" alt="LEEF 产品演示" width="80%" />
+</p>
+
+<p align="center">
+  <a href="docs/media/LEEF-Web全功能演示.mp4"><b>▶ 观看完整 Web 全功能演示视频（6 分钟，MP4）</b></a> ·
+  <a href="pitch/video/9aa5567f39f198c54323e5d4fdea56bb.mp4">路演短片（52 秒）</a> ·
+  <a href="https://kingkazmax.github.io/LEEF-JIKE-S1/">在线体验网站</a>
+</p>
 
 ## 简介
 
@@ -60,6 +73,36 @@ LEEF 是一台桌边工作情境记忆终端，对应济客松 S1 第二方向�
 > 以上为桌面端设计契约（见 `codex/leef-s1-desktop` 分支 `desktop/README.md`）。Windows 实机启动、ESP 联动、在线前情提取和按键后的资源恢复均**待台架验收**。
 
 ## 截图
+
+### 一起来试试：指向文件，桌边小屏同步工作情境
+
+<p align="center">
+  <img src="docs/readme/frames/f1.jpg" width="49%" alt="试用：指向文件" />
+  <img src="docs/readme/frames/f2.jpg" width="49%" alt="试用：打开文件夹" />
+</p>
+
+### 上次做到哪了？内容、任务和历史记录随手可查
+
+<p align="center">
+  <img src="docs/readme/frames/f3.jpg" width="49%" alt="上次做到哪了" />
+  <img src="docs/readme/frames/f4.jpg" width="49%" alt="工作情境与文件属性" />
+</p>
+
+### 智能整理桌面文件，一块小屏就在手边
+
+<p align="center">
+  <img src="docs/readme/frames/f5.jpg" width="49%" alt="智能整理" />
+  <img src="docs/readme/frames/f6.jpg" width="49%" alt="待整理文件小屏" />
+</p>
+
+### 可选的 LEEF 形象与真实桌面场景
+
+<p align="center">
+  <img src="docs/readme/frames/f7.jpg" width="49%" alt="形象选择" />
+  <img src="docs/readme/frames/f8.jpg" width="49%" alt="真实桌面场景" />
+</p>
+
+### 网站、交互原型、硬件 3D 与 A1 展板
 
 <p align="center">
   <img src="docs/readme/screenshot-home.png" alt="Web 首页" width="49%" />
