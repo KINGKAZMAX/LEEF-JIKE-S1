@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="__LEEF_SCREEN_MODE__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEEF · StackChan 触屏</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#f7f3fa, #19151f);
+    --ink: light-dark(#251c2e, #f3eafb);
+    --muted: light-dark(#63556f, #c4b6d0);
+    --accent: light-dark(#603484, #d9baf6);
+    --line: light-dark(#decfe9, #4e405d);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+  }
+  main { width: min(94%, 604px); margin: auto; padding: clamp(22px, 4vw, 46px) 0; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -.05em; }
+  p { margin: 0; color: var(--muted); }
+  .lcd { aspect-ratio: 4 / 3; overflow: hidden; margin-top: 22px; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: pointer; }
+  canvas:focus-visible { outline: 2px solid #d0aef2; outline-offset: -3px; }
+  a, summary { color: var(--accent); text-underline-offset: 3px; }
+  summary { cursor: pointer; }
+  nav { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+  details { flex: 1 0 100%; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(126px,1fr)); gap: 12px; margin-top: 8px; }
+  .gallery a { display: grid; gap: 4px; text-align: center; text-decoration: none; }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 4/3; background: #000; border-radius: 8px; }
+  #connection { margin-top: 10px; font-size: 13px; }
+  #connection:empty { display: none; }
+  [hidden] { display: none; }
+  html[data-mode=hardware] .preview-only { display: none; }
+  html[data-mode=preview] .hardware-only { display: none; }
+</style>
+<main>
+  <header>
+    <h1>LEEF</h1>
+    <p class="preview-only">StackChan K151 · 示例对话与原厂提示音</p>
+    <p class="hardware-only">StackChan K151 · USB 触屏</p>
+  </header>
+  <div class="lcd">
+    <canvas width="320" height="240" tabindex="0" aria-label="LEEF 设备触屏"></canvas>
+  </div>
+  <p id="connection" role="status">正在连接设备屏幕…</p>
+  <nav aria-label="LEEF">
+    <a href="/prototype.html?aipc=1" target="_blank" rel="noopener">打开联动 Web 工作台 ↗</a>
+    <details class="preview-only" id="portraits">
+      <summary>十二种 GIF 动效</summary>
+      <div class="gallery"></div>
+    </details>
+  </nav>
+</main>
+<script>
+(() => {
+  const canvas = document.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const image = context.createImageData(320, 240);
+  const indicator = document.querySelector('#connection');
+  const simulated = document.documentElement.dataset.mode === 'preview';
+  const tone = simulated ? new Audio() : null;
+  let lastSound;
+  let audioEnabled = false;
+  let revision = 0;
+  let pointer;
+  let sends = Promise.resolve();
+  context.fillRect(0, 0, 320, 240);
+
+  const locate = ({clientX, clientY}) => {
+    const bounds = canvas.getBoundingClientRect();
+    return [
+      Math.max(0, Math.min(319, Math.floor((clientX - bounds.left) * 320 / bounds.width))),
+      Math.max(0, Math.min(239, Math.floor((clientY - bounds.top) * 240 / bounds.height))),
+    ];
+  };
+  function gesture(start, end, age) {
+    sends = sends.catch(() => {}).then(async () => {
+      const response = await fetch('/__leef_screen/input', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({gesture:[...start, ...end, Math.min(5000, Math.round(age))]}),
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!response.ok) throw new Error('设备未收到手势');
+    });
+    sends.catch((error) => { indicator.textContent = error.message; });
+  }
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || pointer) return;
+    audioEnabled = true;
+    canvas.setPointerCapture(event.pointerId);
+    pointer = {id:event.pointerId, position:locate(event), began:performance.now()};
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    if (pointer?.id !== event.pointerId) return;
+    const {position, began} = pointer;
+    pointer = undefined;
+    gesture(position, locate(event), performance.now() - began);
+  });
+  canvas.addEventListener('pointercancel', () => { pointer = undefined; });
+  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+  const keys = {ArrowLeft:[-90,0], ArrowRight:[90,0], ArrowUp:[0,-85], ArrowDown:[0,85], Enter:[0,0]};
+  canvas.addEventListener('keydown', (event) => {
+    if (!Object.hasOwn(keys, event.key) || event.repeat) return;
+    event.preventDefault();
+    audioEnabled = true;
+    const [dx,dy] = keys[event.key];
+    gesture([160,120], [160+dx,120+dy], 65);
+  });
+
+  function draw(buffer) {
+    const pixels = new DataView(buffer);
+    if (pixels.byteLength !== 240 * 240 * 2) throw new Error('设备画面不完整');
+    for (let y = 0; y < 240; ++y) {
+      for (let x = 0; x < 320; ++x) {
+        const i = (y * 320 + x) * 4;
+        const ink = x >= 40 && x < 280 ? pixels.getUint16((y * 240 + x - 40) * 2, true) : 0;
+        const r = ink >> 11, g = (ink >> 5) & 63, b = ink & 31;
+        image.data[i] = (r << 3) | (r >> 2);
+        image.data[i+1] = (g << 2) | (g >> 4);
+        image.data[i+2] = (b << 3) | (b >> 2);
+        image.data[i+3] = 255;
+      }
+    }
+    context.putImageData(image, 0, 0);
+  }
+  function playSound(header) {
+    if (!tone || header === null) return;
+    const sound = Number(header);
+    const id = sound & 7;
+    if (lastSound !== undefined && sound !== lastSound && id && audioEnabled && !document.hidden) {
+      tone.src = '/preview/sound/' + id + '.wav?v=' + sound;
+      tone.play().catch(() => {});
+    }
+    lastSound = sound;
+  }
+  async function frame() {
+    let interval = document.hidden ? 350 : 90;
+    try {
+      const response = await fetch('/__leef_screen/frame?after=' + revision,
+        {cache:'no-store', signal:AbortSignal.timeout(3500)});
+      if (!response.ok) throw new Error('设备屏幕待连接');
+      if (response.status === 200) {
+        draw(await response.arrayBuffer());
+        revision = Number(response.headers.get('X-LEEF-Frame'));
+      }
+      playSound(response.headers.get('X-LEEF-Sound'));
+      indicator.textContent = '';
+    } catch {
+      interval = 550;
+      indicator.textContent = '正在等待设备屏幕…';
+    }
+    setTimeout(frame, interval);
+  }
+  frame();
+
+  if (!simulated) return;
+  const details = document.getElementById('portraits');
+  details.addEventListener('toggle', async () => {
+    const gallery = details.querySelector('.gallery');
+    if (!details.open || gallery.childElementCount) return;
+    try {
+      const response = await fetch('/preview/portraits');
+      if (!response.ok) throw new Error();
+      for (const form of await response.json()) {
+        const link = document.createElement('a');
+        link.href = '/preview/gif/' + form.file;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        const preview = document.createElement('img');
+        preview.src = link.href;
+        preview.alt = form.name + ' · LEEF 动效';
+        preview.width = 320;
+        preview.height = 240;
+        preview.loading = 'lazy';
+        link.append(preview, form.name);
+        gallery.append(link);
+      }
+    } catch { gallery.textContent = '暂时无法加载动效。'; }
+  });
+})();
+</script>
+</html>
