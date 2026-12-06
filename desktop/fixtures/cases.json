@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "provenance": "synthetic",
+  "tasks": [
+    {
+      "id": "sign-day",
+      "display_title": "河岸展览导览牌 F2 日间版",
+      "device_title": "Sign F2 DAY",
+      "source": "day/交接.txt",
+      "lines": [1, 4],
+      "resources": [
+        {"id": "day-proof", "kind": "file", "target": "day/日间校样.txt"},
+        {"id": "day-reference", "kind": "url", "target": "https://example.com/"}
+      ],
+      "expected": {
+        "task": {"text": "河岸展览导览牌 F2 日间版", "line": 1, "quote": "河岸展览导览牌 F2 日间版"},
+        "progress": {"text": "已定蓝底白字", "line": 2, "quote": "已定：蓝底白字"},
+        "next_step": {"text": "核对入口到桥边的箭头", "line": 4, "quote": "核对入口到桥边的箭头"}
+      }
+    },
+    {
+      "id": "sign-night",
+      "display_title": "河岸展览导览牌 F2 夜间版",
+      "device_title": "Sign F2 NIGHT",
+      "source": "night/交接.txt",
+      "lines": [1, 4],
+      "resources": [
+        {"id": "night-proof", "kind": "file", "target": "night/夜间校样.txt"},
+        {"id": "night-reference", "kind": "url", "target": "https://example.org/"}
+      ],
+      "expected": {
+        "task": {"text": "河岸展览导览牌 F2 夜间版", "line": 1, "quote": "河岸展览导览牌 F2 夜间版"},
+        "progress": {"text": "已定深灰底琥珀字", "line": 2, "quote": "已定：深灰底琥珀字"},
+        "next_step": {"text": "复核照明下的编号对比度", "line": 4, "quote": "复核照明下的编号对比度"}
+      }
+    }
+  ]
+}
