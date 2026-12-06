@@ -60,8 +60,8 @@
   const keyLink = (id, code) => flow[id]?.links.find(r => r.trigger === 'ON_KEY_DOWN' && r.value.includes(code));
   const filename = id => id.replace(':', '-') + '.png';
   const valid = image => image?.complete && image.naturalWidth;
-  const pathFor = file => file?.id === 'fig' ? '/Users/LEEF-Demo/Downloads/交互方案_v3.fig' :
-    '/Users/LEEF-Demo/' + (file?.location === 'downloads' ? 'Downloads' : 'Desktop') + '/' + file?.name;
+  const pathFor = file => file?.id === 'fig' ? '/Users/demo/Downloads/交互方案_v3.fig' :
+    '/Users/demo/' + (file?.location === 'downloads' ? 'Downloads' : 'Desktop') + '/' + file?.name;
 
   function load(id) {
     if (!artwork.has(id)) {

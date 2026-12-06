@@ -195,7 +195,7 @@
 
   function updatePropertySummary(file) {
     const values = {
-      path: LeefFunctionOne.pathFor(file).replace('/Users/LEEF-Demo/', '/Users/…/'),
+      path: LeefFunctionOne.pathFor(file).replace('/Users/demo/', '/Users/…/'),
       source: file.source || '暂无记录',
       tag: file.task || '暂无记录',
       note: file.note || '暂无记录'
