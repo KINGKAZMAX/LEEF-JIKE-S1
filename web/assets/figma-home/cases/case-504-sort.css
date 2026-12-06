@@ -1,0 +1,451 @@
+/* 504:6490 — organizing case layout, scaled from the 1440px design. */
+.case-sort.case-504-sort {
+  container-type: inline-size;
+  color: #2d255d;
+  margin: 0;
+}
+.case-504-sort .case-sort-layout {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 1363;
+}
+.case-sort.case-504-sort .case-reflow-heading {
+  position: absolute;
+  inset: 0 auto auto 7.222%;
+  width: 63.889%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  color: #2d255d;
+}
+.case-sort.case-504-sort .case-feature-name {
+  margin: 0 0 .347cqw;
+  color: #5147c8;
+  font-size: 2.222cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.case-504-sort .case-reflow-heading h3 {
+  margin: 0 0 .139cqw;
+  font-size: 3.333cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.case-504-sort .case-reflow-heading > p:last-child {
+  max-width: none;
+  margin: 0;
+  color: #2d255d;
+  opacity: 1;
+  font-size: 1.389cqw;
+  line-height: 1.5;
+}
+
+/* The desktop in the design consists of separate file and folder assets. */
+.case-504-sort .case-sort-desktop {
+  position: absolute;
+  /* Source plane for the measured MacBook screen projection. */
+  left: 0;
+  top: 0;
+  width: 64.602%;
+  aspect-ratio: 1.8;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+/* The desktop must never flash in its unprojected position. */
+.case-504-sort .case-sort-desktop:not([data-projection-ready]) { visibility: hidden; }
+.case-504-sort .case-sort-files {
+  position: absolute;
+  inset: 0;
+}
+.case-504-sort .case-sort-files img {
+  width: var(--fw);
+  height: auto;
+}
+.case-504-sort .case-sort-desktop[data-organized] .case-sort-files img {
+  transform: translate(var(--tx), var(--ty)) scale(.22);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-504-sort[data-motion-visible]:not([data-interacted]) .case-sort-files img:nth-child(7) {
+    animation: case-504-sort-preview 48s linear infinite;
+  }
+  .case-504-sort[data-motion-visible]:not([data-interacted]) .case-sort-files img:nth-child(11) {
+    animation: case-504-sort-preview 48s linear 2.2s infinite;
+  }
+}
+
+@keyframes case-504-sort-preview {
+  0%, 6.25% { transform: translate(0, 0) scale(1); opacity: 1; }
+  6.688% { transform: translate(0, 0) scale(1.07); opacity: 1; animation-timing-function: ease-in-out; }
+  8.5% { transform: translate(var(--tx), var(--ty)) scale(1.07); opacity: 1; }
+  9.208%, 23.938% { transform: translate(var(--tx), var(--ty)) scale(.22); opacity: 0; }
+  23.979%, 24.083% { transform: translate(0, 0) scale(1); opacity: 0; }
+  24.583%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+.case-504-sort .case-sort-arrow {
+  position: absolute;
+  left: 53.511%;
+  top: 62.335%;
+  width: 20.735%;
+  height: auto;
+  aspect-ratio: 1.82;
+  transform: rotate(-90deg);
+  transform-origin: top left;
+  object-fit: cover;
+  object-position: center 84.3%;
+}
+.case-504-sort .case-sort-folders {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  display: block;
+  pointer-events: none;
+}
+.case-504-sort .case-sort-folders button {
+  position: absolute;
+  top: var(--folder-top);
+  left: 70.631%;
+  width: 11.231%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+.case-504-sort .case-sort-folders img {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.case-504-sort .case-sort-folders span {
+  margin-top: -.55cqw;
+  font-size: 1.913cqw;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #fff;
+}
+.case-504-sort .case-sort-plan {
+  top: 13%;
+  bottom: 18%;
+}
+.case-504-sort .case-desktop-feedback {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  bottom: 2%;
+  transition: opacity .2s ease;
+  line-height: 1.4;
+}
+.case-sort.case-504-sort[data-interacted] .case-desktop-feedback,
+.case-504-sort .case-sort-desktop[data-organized] .case-desktop-feedback {
+  opacity: 1;
+}
+
+/* Actual interactive canvas, overlaid on the Figma hardware shell. */
+.case-504-sort .case-sort-device {
+  position: absolute;
+  top: 2.715%;
+  left: 58.403%;
+  width: 42.917%;
+  aspect-ratio: 618 / 737;
+}
+.case-504-sort .case-sort-device-shell {
+  position: absolute;
+  left: 5.178%;
+  top: 0;
+  width: 87.864%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.case-504-sort .case-sort-screen {
+  position: absolute;
+  left: 27.508%;
+  top: 13.5685%;
+  width: 44.984%;
+  max-width: none;
+  aspect-ratio: 1;
+  border-radius: 1.5cqw;
+  box-shadow: none;
+}
+.case-504-sort .case-sort-physical {
+  position: absolute;
+  top: 58.75%;
+  width: 16.5%;
+  height: 14.1%;
+  padding: 0;
+  border: 0;
+  border-radius: 16%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.case-504-sort .case-sort-physical-left { left: 31.39%; }
+.case-504-sort .case-sort-physical-right { left: 51.78%; }
+.case-504-sort .case-sort-physical:hover { background: #ffffff18; }
+.case-504-sort .case-sort-physical:active {
+  background: #35235f26;
+  box-shadow: inset 0 3px 7px #2d255d3b;
+}
+.case-504-sort .case-route-actions {
+  position: absolute;
+  top: 91.5875%;
+  left: 19.903%;
+  width: 57.929%;
+  height: 6.242%;
+  margin: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 2.793%;
+}
+.case-504-sort .case-route-actions button,
+.case-504-sort .case-sort-end .case-full-experience {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: #4435b6;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.042cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.case-504-sort .case-route-actions button {
+  width: 48.60%;
+}
+.case-504-sort .case-route-actions button[aria-pressed=true] {
+  background: #5147c8;
+  color: #fff;
+}
+.case-504-sort .case-route-actions button:hover,
+.case-504-sort .case-sort-end .case-full-experience:hover {
+  background: #edeaff;
+  color: #4435b6;
+}
+
+/* Three strategy previews use the existing live organizer renderer and controls. */
+.case-sort.case-504-sort .case-strategy-panel {
+  position: absolute;
+  inset: 66.838% 7.222% auto;
+  margin: 0;
+  display: block;
+}
+.case-504-sort .case-strategy-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 3.611cqw;
+  margin-top: 0;
+}
+.case-504-sort .case-strategy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  aspect-ratio: 376 / 306;
+  border: 1px solid #e1dcff;
+  border-radius: 1.528cqw;
+  padding: .972cqw .694cqw 0;
+  background: #fff;
+  color: #30295d;
+}
+.case-504-sort .case-strategy-screen {
+  width: 14.444cqw;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 .625cqw;
+  border-radius: 1.389cqw;
+  flex-shrink: 0;
+}
+.case-504-sort .case-strategy strong {
+  font-size: 1.528cqw;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.case-504-sort .case-strategy span {
+  margin-top: .347cqw;
+  font-size: 1.111cqw;
+  line-height: 1.5;
+}
+.case-504-sort .case-strategy-panel h4 {
+  margin: 1.667cqw 0 0;
+  font-size: 2.361cqw;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.case-sort.case-504-sort .case-sort-end {
+  position: absolute;
+  z-index: 3;
+  top: 96.625%;
+  left: 44.097%;
+  width: 12.083%;
+  height: 3.375%;
+  margin: 0;
+  display: block;
+}
+.case-504-sort .case-sort-end .case-full-experience {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 800px) {
+  .case-sort.case-504-sort .case-sort-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    aspect-ratio: auto;
+  }
+  .case-sort.case-504-sort .case-reflow-heading {
+    position: static;
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+  .case-sort.case-504-sort .case-feature-name { font-size: 23px; }
+  .case-504-sort .case-reflow-heading h3 { font-size: 34px; line-height: 1.35; }
+  .case-504-sort .case-reflow-heading > p:last-child { font-size: 16px; }
+  .case-504-sort .case-sort-desktop {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 650px);
+    flex: none;
+  }
+  .case-504-sort .case-sort-device {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 500px);
+    margin: -20px auto 0;
+    flex: none;
+  }
+  .case-504-sort .case-sort-screen { border-radius: 12px; }
+  .case-504-sort .case-route-actions button,
+  .case-504-sort .case-sort-end .case-full-experience {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .case-504-sort .case-route-actions {
+    width: 69%;
+    left: 15.5%;
+    top: 91%;
+    height: 8%;
+  }
+  .case-sort.case-504-sort .case-strategy-panel {
+    position: static;
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+  .case-504-sort .case-strategy-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+  }
+  .case-504-sort .case-strategy {
+    padding: 12px 6px;
+    gap: 0;
+    border-radius: 16px;
+    aspect-ratio: auto;
+  }
+  .case-504-sort .case-strategy-screen {
+    width: min(100%, 208px);
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .case-504-sort .case-strategy strong { font-size: 16px; }
+  .case-504-sort .case-strategy span { font-size: 12px; }
+  .case-504-sort .case-strategy-panel h4 {
+    margin-top: 22px;
+    font-size: 22px;
+  }
+  .case-sort.case-504-sort .case-sort-end {
+    position: static;
+    width: 174px;
+    height: 46px;
+  }
+}
+@media (max-width: 480px) {
+  .case-504-sort .case-strategy-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .case-504-sort .case-strategy {
+    width: min(100%, 376px);
+    margin-inline: auto;
+    padding: 14px 10px;
+  }
+  .case-504-sort .case-strategy-screen { width: min(100%,208px); }
+}
+
+/* Figma 629:57883 — original image 232, behind the existing desktop interactions. */
+.case-504-sort .case-sort-layout { isolation: isolate; }
+.case-504-sort .case-sort-computer { display: contents; }
+.case-504-sort .case-sort-desktop-caption {
+  position: absolute;
+  left: 7.222%;
+  top: 15.1%;
+  margin: 0;
+  font-size: 1.25cqw;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #514b74;
+  z-index: 2;
+}
+.case-504-sort .case-sort-laptop {
+  position: absolute;
+  left: -22.5%;
+  top: 8.5%;
+  width: 130%;
+  height: auto;
+  max-width: none;
+  transform: scaleX(-1);
+  opacity: .8;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.case-504-sort .case-sort-desktop { z-index: 1; }
+.case-504-sort .case-reflow-heading,
+.case-504-sort .case-sort-device { z-index: 2; }
+.case-504-sort .case-strategy-panel { z-index: 3; }
+@media (max-width: 800px) {
+  .case-504-sort .case-sort-computer {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 650px);
+    aspect-ratio: 1.15;
+    flex: none;
+    overflow: hidden;
+  }
+  .case-504-sort .case-sort-desktop-caption {
+    top: 0;
+    left: 16px;
+    font-size: 13px;
+  }
+  .case-504-sort .case-sort-laptop {
+    left: -20%;
+    top: 4%;
+    width: 140%;
+  }
+  .case-504-sort .case-sort-computer .case-sort-desktop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 65%;
+    height: auto;
+    aspect-ratio: 1.8;
+  }
+}

@@ -1,0 +1,232 @@
+/* Figma 520:38805 — updated workbench; existing live screen and interaction controllers. */
+.merge-home #experience[data-node-id="514:38613"] {
+  position: relative; isolation: isolate; overflow: clip; overflow-anchor: none;
+  width: 100%; min-height: min(99.93vw,1439px); padding: 0 max(0px,calc((100% - 1440px)/2)) clamp(65px,6.8vw,98px);
+  background: #fff; border-top: 1px solid #e8e8eb;
+}
+#experience[data-node-id="514:38613"] .experience-background-agent {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: clamp(22px,3vw,42px); right: max(5%,calc((100% - 1440px)/2 + 72px));
+  width: min(20vw,280px);
+}
+.merge-home #experience[data-node-id="514:38613"] .figma-experience-heading {
+  opacity: 1; animation: none;
+  margin: 0 0 0 16.53%; width: 50%; min-height: 0; height: clamp(240px,20.83vw,300px);
+  padding-top: clamp(40px,5vw,72px); color: #5b51ff;
+}
+#experience[data-node-id="514:38613"] .figma-experience-heading h2 {
+  margin: 0 0 clamp(20px,2vw,29px); letter-spacing: 0;
+}
+#experience[data-node-id="514:38613"] .figma-wordmark-parts {
+  gap: clamp(22px,2.8vw,40px); margin-left: clamp(18px,2.22vw,32px);
+}
+#experience[data-node-id="514:38613"] .figma-experience-agent {
+  top: clamp(100px,10.14vw,146px); left: min(26.6vw,383px);
+  width: clamp(66px,6.46vw,93px); animation: leef-sweet-float 10s ease-in-out infinite;
+}
+.merge-home #experience .experience-workbench-toolbar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: fit-content;
+  max-width: calc(100% - 36px);
+  margin: clamp(36px,4.236vw,61px) 0 8px 18.333%;
+  padding: 0;
+}
+.experience-workbench-toolbar button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 100px;
+  background: #5b51ff;
+  color: #fff;
+  font-family: inherit;
+  line-height: 1.3;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #4b3be51a;
+  transition: background .2s ease, transform .2s ease;
+}
+.experience-workbench-toolbar > .leef-guide-group:first-child { min-width: 158px; }
+.experience-workbench-toolbar > button[data-guide="work"] { min-width: 147px; }
+.experience-workbench-toolbar > .leef-guide-group:nth-child(3) { min-width: 144px; }
+.experience-workbench-toolbar button[data-reset-example] { min-width: 104px; background: #a996ff; }
+.experience-workbench-toolbar button[aria-pressed="true"],
+.experience-workbench-toolbar button:hover { background: #3426d9; }
+.experience-workbench-toolbar button:active { transform: scale(.97); }
+.experience-workbench-toolbar button:focus-visible { outline: 2px solid #3323cd; outline-offset: 3px; }
+html[data-figma-514-workbench][data-home-workbench-guide] .v4-guide[data-demo-guide] { display: none; }
+html[data-home-workbench-guide],
+html[data-home-workbench-guide] body { overflow: clip; }
+html[data-figma-514-workbench][data-home-workbench-guide] .v4-prototype-main { padding-block: 0 24px; }
+.v4-home-status-slot {
+  height: 62px;
+  margin-bottom: clamp(16px,2.4vw,35px);
+}
+html[data-figma-514-workbench] .v4-home-status-slot .demo-guide-status:not([hidden]) {
+  position: static;
+  font-size: 13px;
+}
+html[data-home-workbench-guide] .v4-mobile-quote { margin: 16px auto 0; max-width: 520px; }
+@keyframes leef-sweet-float {
+  0%, 100% { transform: translate3d(0,-5px,0); }
+  50% { transform: translate3d(0,7px,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #experience[data-node-id="514:38613"] .figma-experience-agent { animation: none; }
+}
+.merge-home #experience[data-node-id="514:38613"] .stage-links { margin: clamp(65px,8.8vw,127px) auto 0; }
+.merge-home #experience[data-node-id="514:38613"] .stage-links .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  color: #5b51ff; border: 1px solid #ab96ff; border-radius: 100px;
+  background: white; text-decoration: none; min-height: 52px; padding: 0 24px; font-size: 15px;
+}
+html[data-figma-514-workbench], html[data-figma-514-workbench] body { background: transparent; }
+html[data-figma-514-workbench] { scrollbar-width: none; }
+html[data-figma-514-workbench] body { margin: 0; padding: 0; }
+html[data-figma-514-workbench] .v4-prototype-main {
+  width: 100%; max-width: 1440px; padding: 0 clamp(18px,2.99vw,43px);
+}
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] {
+  display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: flex-start; gap: 10px;
+  margin: clamp(36px,4.236vw,61px) 0 clamp(24px,3.005vw,43.28px) 11.87%;
+}
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; background: #5b51ff; border: 0; border-radius: 100px;
+  min-height: 44px; padding: 8px 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] .v4-reset-example { background: #a996ff; text-decoration: none; min-width: 104px; }
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] button[aria-pressed=true] { background: #3426d9; }
+html[data-figma-514-workbench] .v4-workbench {
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(190px,24.11%);
+  gap: clamp(20px,2.778vw,40px); align-items: start; border: 0; box-shadow: none; background: transparent;
+  padding: 0; margin: 0;
+}
+html[data-figma-514-workbench] .v4-object-label { display: none; }
+html[data-figma-514-workbench] .v4-computer-tools { display: none; }
+/* The exported laptop frame is wider than its display. Reserve its full width inside the column. */
+html[data-figma-514-workbench] .figma-laptop {
+  width: 79.9%; margin-inline: 9.5% auto; padding-bottom: 11%;
+}
+html[data-figma-514-workbench] .figma-laptop::before {
+  inset: 0 auto auto -11.9%; margin-top: -3.12%; width: 125.12%;
+  aspect-ratio: 1171 / 782; background-image: url("experience-520-art-1.png?v=76");
+}
+html[data-figma-514-workbench] #v4-hardware { width: 100%; max-width: 310px; margin: clamp(26px,6.59vw,95px) auto 0; }
+html[data-figma-514-workbench] .v4-handheld {
+  width: 92.9%; max-width: 288px; aspect-ratio: 288 / 449; padding: 0;
+  background: linear-gradient(145deg, #f5eafd, #e6d5f4 54%, #d0b8e4);
+  border: 1px solid #b59cca; border-radius: 13% / 8.3%;
+  box-shadow: inset 2px 2px 0 #fcf5ff, inset -4px -5px 0 #c4acd9, 0 9px 20px #30204428;
+  isolation: isolate;
+}
+html[data-figma-514-workbench] .v4-handheld::before {
+  content: ""; position: absolute; inset: 3px; width: auto; z-index: -1; pointer-events: none;
+  border: 1px solid #c9b2dd; border-radius: inherit;
+}
+html[data-figma-514-workbench] .v4-device-screen {
+  position: absolute; left: 5.5556%; top: 3.7862%; width: 88.8889%; height: auto;
+  aspect-ratio: 1; border: 1px solid #34253e; border-radius: 7%; background: #09070b;
+  box-shadow: 0 0 0 1px #f7ebfc;
+}
+html[data-figma-514-workbench] .v4-physical-keys {
+  position: absolute; inset: 0; display: block; padding: 0; pointer-events: none;
+}
+html[data-figma-514-workbench] .v4-physical-key {
+  position: absolute; left: 19.1%; top: 66.55%; width: 28.47%; height: auto; aspect-ratio: 1;
+  pointer-events: auto; border: 1px solid #a489d9; border-radius: 13%;
+  background: linear-gradient(155deg, #cdb4ff, #b69bf2);
+  box-shadow: inset 0 1px 0 #ebdfff, 0 3px 5px #75599e45;
+}
+html[data-figma-514-workbench] .v4-space-key {
+  left: 54.17%; top: 66.1%; width: 29.17%; border-color: #c5a5e0;
+  background: linear-gradient(155deg, #ead5ff, #d6bcef);
+}
+html[data-figma-514-workbench] .v4-device-brand {
+  position: absolute; left: 0; right: 0; top: 90.42%; margin: 0; line-height: 1.1;
+  font-size: clamp(14px,1.46vw,21px);
+}
+html[data-figma-514-workbench] .v4-side-wheel {
+  left: -8.333%; top: 14.434%; width: 15.278%; height: 11.136%;
+  background: none;
+}
+html[data-figma-514-workbench] .v4-side-wheel::before {
+  content: ""; position: absolute; inset: 12% 46% 12% 33%;
+  border: 1px solid #85689f; border-radius: 999px;
+  background: linear-gradient(90deg, #9377b3, #bea5d8);
+}
+html[data-figma-514-workbench] .v4-side-wheel > :is(span,b) { display: none; }
+html[data-figma-514-workbench] .v4-side-wheel:active { filter: brightness(.85); }
+html[data-figma-514-workbench] .v4-device-dock { display: none; }
+html[data-figma-514-workbench] .v4-physical-key > :is(span,b), html[data-figma-514-workbench] .v4-key-labels { visibility: hidden; }
+html[data-figma-514-workbench] .v4-disclosure { color: #77718a; font-size: 12px; text-align: center; margin-top: 18px; }
+html[data-figma-514-workbench]:not([data-full-workbench]) :is(.v4-auto-buffer,.v4-key-hint,.v4-appearance,.v4-disclosure) { display:none; }
+html[data-figma-514-workbench] .demo-guide-status:not([hidden]) {
+  position: absolute; top: 10px; left: 1%; right: 1%; z-index: 25; background: #f6f0fce8;
+}
+html[data-figma-514-workbench] .v4-feedback:empty { display: none; }
+html[data-full-workbench] body { background: #fff; }
+html[data-full-workbench] .v4-prototype-main { padding-top: clamp(20px,4vw,58px); }
+html[data-full-workbench] .v4-guide[data-demo-guide] { margin-top: 0; }
+@media (min-width: 761px) {
+  html[data-figma-514-workbench] :is(.lx-file-picker,.lx-compact-actions) { display: none !important; }
+  html[data-figma-514-workbench]:not([data-full-workbench]) .lx-desktop-objects .lx-object:not([data-file="fig"],[data-file="paper"],[data-file="visual"],[data-file^="group-"]) { display: none; }
+  html[data-figma-514-workbench]:not([data-full-workbench]) .lx-toolbar label { display: none; }
+}
+@media (max-width: 760px) {
+  .merge-home #experience[data-node-id="514:38613"] { min-height: 0; }
+  .merge-home #experience[data-node-id="514:38613"] .figma-experience-heading { margin-left: 8%; width: 80%; height: 185px; }
+  #experience[data-node-id="514:38613"] .figma-experience-agent { left: 58%; top: 88px; width: 68px; }
+  #experience[data-node-id="514:38613"] .experience-background-agent { top: 10px; right: 2%; width: min(37vw,160px); }
+  .merge-home #experience .experience-workbench-toolbar {
+    width: calc(100% - 36px);
+    max-width: 520px;
+    margin: 12px auto 6px;
+    justify-content: center;
+    gap: 7px;
+  }
+  .experience-workbench-toolbar button:nth-child(n) {
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  html[data-figma-514-workbench] .v4-guide[data-demo-guide] { margin: 0 0 30px; justify-content: center; gap: 7px; }
+  html[data-figma-514-workbench] .v4-prototype-main { padding-inline: 18px; }
+  .v4-home-status-slot { height: 70px; }
+  html[data-figma-514-workbench] .v4-home-status-slot .demo-guide-status:not([hidden]) { font-size: 12px; gap: 8px; }
+  html[data-figma-514-workbench] .v4-guide[data-demo-guide] :is(button,a) { font-size: 12px; padding: 8px 12px; }
+  html[data-figma-514-workbench] .v4-workbench { grid-template-columns: 1fr; gap: 20px; }
+  html[data-figma-514-workbench] .figma-laptop { width: min(100%, 78vw); margin-inline: auto; }
+  html[data-figma-514-workbench] #v4-hardware { max-width: min(310px, 86vw); margin-top: 0; }
+}
+
+/* V82 · optional task demos underneath the original main capabilities. */
+.leef-guide-group { display: flex; flex-direction: column; gap: 7px; align-items: stretch; min-width: 0; }
+.leef-guide-group > button { width: 100%; }
+.leef-guide-subchoices { display: flex; gap: 5px; align-items: stretch; }
+.experience-workbench-toolbar .leef-guide-subchoices button,
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] .leef-guide-subchoices button {
+  flex: 1 1 auto; min-width: 0; min-height: 29px; padding: 5px 9px;
+  font-size: 11px; line-height: 1.35; font-weight: 600;
+  color: #5444e6; background: #f0edff; border: 1px solid #c8bfff;
+  box-shadow: none; border-radius: 100px;
+}
+.experience-workbench-toolbar .leef-guide-subchoices button:hover,
+.experience-workbench-toolbar .leef-guide-subchoices button[aria-pressed="true"],
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] .leef-guide-subchoices button:hover,
+html[data-figma-514-workbench] .v4-guide[data-demo-guide] .leef-guide-subchoices button[aria-pressed="true"] {
+  color: white; background: #3426d9; border-color: #3426d9;
+}
+@media (max-width: 760px) {
+  .experience-workbench-toolbar > .leef-guide-group { min-width: 0 !important; }
+  .experience-workbench-toolbar > button[data-guide="work"], .experience-workbench-toolbar > button[data-reset-example] { min-width: 0; }
+}

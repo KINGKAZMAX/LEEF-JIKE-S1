@@ -1,0 +1,325 @@
+{
+  "screen": "leef",
+  "w": 480,
+  "h": 480,
+  "screen_bg": "#000000",
+  "font": "fonts/simhei.ttf",
+  "default_font_size": 20,
+  "swipe": false,
+  "objects": [
+    {
+      "type": "container",
+      "name": "orb",
+      "parent": -1,
+      "x": {
+        "default": 90,
+        "min": 55,
+        "max": 125
+      },
+      "y": {
+        "default": 56,
+        "min": 35,
+        "max": 105
+      },
+      "w": 300,
+      "h": 300
+    },
+    {
+      "type": "image",
+      "name": "orb_open",
+      "parent": 0,
+      "x": 40,
+      "y": 10,
+      "w": 224,
+      "h": 224,
+      "image": "assets/figma-agent.png",
+      "bind": "orb_open",
+      "bind_target": "visible"
+    },
+    {
+      "type": "image",
+      "name": "orb_sleep",
+      "parent": 0,
+      "x": 40,
+      "y": 10,
+      "w": 224,
+      "h": 224,
+      "image": "assets/figma-agent.png",
+      "bind": "orb_sleep",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "image",
+      "name": "orb_large",
+      "parent": 0,
+      "x": 40,
+      "y": 10,
+      "w": 224,
+      "h": 224,
+      "image": "assets/figma-agent.png",
+      "bind": "orb_large",
+      "bind_target": "visible",
+      "hidden": true
+    },
+    {
+      "type": "container",
+      "name": "eye_left",
+      "parent": 0,
+      "x": {
+        "default": 103,
+        "min": 76,
+        "max": 131
+      },
+      "y": {
+        "default": 120,
+        "min": 104,
+        "max": 144
+      },
+      "w": 23,
+      "h": 36,
+      "radius": 12,
+      "bg_color": "#FAF2FF",
+      "bind": "eye_left",
+      "bind_target": "visible"
+    },
+    {
+      "type": "container",
+      "name": "eye_right",
+      "parent": 0,
+      "x": {
+        "default": 174,
+        "min": 148,
+        "max": 202
+      },
+      "y": {
+        "default": 120,
+        "min": 104,
+        "max": 144
+      },
+      "w": 23,
+      "h": 36,
+      "radius": 12,
+      "bg_color": "#FAF2FF",
+      "bind": "eye_right",
+      "bind_target": "visible"
+    },
+    {
+      "type": "container",
+      "name": "eye_left_closed",
+      "parent": 0,
+      "x": 100,
+      "y": 136,
+      "w": 29,
+      "h": 4,
+      "radius": 2,
+      "bg_color": "#D2B5E9",
+      "hidden": true,
+      "bind": "eye_left_closed",
+      "bind_target": "visible"
+    },
+    {
+      "type": "container",
+      "name": "eye_right_closed",
+      "parent": 0,
+      "x": 171,
+      "y": 136,
+      "w": 29,
+      "h": 4,
+      "radius": 2,
+      "bg_color": "#D2B5E9",
+      "hidden": true,
+      "bind": "eye_right_closed",
+      "bind_target": "visible"
+    },
+    {
+      "type": "label",
+      "name": "time_text",
+      "parent": -1,
+      "x": 24,
+      "y": 18,
+      "w": 105,
+      "h": 30,
+      "text": "--:--",
+      "font_size": 20,
+      "fg_color": "#BCA3D5",
+      "bind": "time_text",
+      "bind_target": "text",
+      "font_charset": "0123456789:-",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "name": "sleep_z_1",
+      "parent": 0,
+      "x": {
+        "default": 229,
+        "min": 225,
+        "max": 245
+      },
+      "y": {
+        "default": 69,
+        "min": 5,
+        "max": 95
+      },
+      "w": 24,
+      "h": 25,
+      "text": "z",
+      "font_size": 18,
+      "fg_color": "#8C6EAE",
+      "hidden": true,
+      "bind": "sleep_z_1",
+      "bind_target": "visible"
+    },
+    {
+      "type": "label",
+      "name": "sleep_z_2",
+      "parent": 0,
+      "x": {
+        "default": 250,
+        "min": 245,
+        "max": 265
+      },
+      "y": {
+        "default": 43,
+        "min": 5,
+        "max": 95
+      },
+      "w": 25,
+      "h": 28,
+      "text": "z",
+      "font_size": 22,
+      "fg_color": "#AB87CF",
+      "hidden": true,
+      "bind": "sleep_z_2",
+      "bind_target": "visible"
+    },
+    {
+      "type": "label",
+      "name": "sleep_z_3",
+      "parent": 0,
+      "x": {
+        "default": 270,
+        "min": 265,
+        "max": 285
+      },
+      "y": {
+        "default": 18,
+        "min": 5,
+        "max": 95
+      },
+      "w": 28,
+      "h": 32,
+      "text": "z",
+      "font_size": 27,
+      "fg_color": "#C6A1E8",
+      "hidden": true,
+      "bind": "sleep_z_3",
+      "bind_target": "visible"
+    },
+    {
+      "type": "label",
+      "name": "status_text",
+      "parent": -1,
+      "x": 30,
+      "y": 392,
+      "w": 420,
+      "h": 58,
+      "text": "我在这里",
+      "font_size": 20,
+      "fg_color": "#DCC2F3",
+      "text_align": "center",
+      "bind": "status_text",
+      "bind_target": "text",
+      "font_charset_file": "fonts/gb2312-level1.txt"
+    },
+    {
+      "type": "container",
+      "name": "file_overlay",
+      "parent": -1,
+      "x": 0,
+      "y": 0,
+      "w": 480,
+      "h": 480,
+      "bg_color": "#000000",
+      "hidden": true,
+      "bind": "file_overlay",
+      "bind_target": "visible"
+    },
+    {
+      "type": "image",
+      "name": "file_a",
+      "parent": 13,
+      "x": {
+        "default": 0,
+        "min": -480,
+        "max": 480
+      },
+      "y": {
+        "default": 0,
+        "min": -480,
+        "max": 480
+      },
+      "w": 480,
+      "h": 480,
+      "image": "assets/organize_canvas.png",
+      "hidden": false,
+      "bind": "file_a",
+      "bind_target": "resource",
+      "codec": "raw"
+    },
+    {
+      "type": "image",
+      "name": "file_b",
+      "parent": 13,
+      "x": {
+        "default": 0,
+        "min": -480,
+        "max": 480
+      },
+      "y": {
+        "default": 0,
+        "min": -480,
+        "max": 480
+      },
+      "w": 480,
+      "h": 480,
+      "image": "assets/orb_open.png",
+      "hidden": true,
+      "bind": "file_b",
+      "bind_target": "resource"
+    },
+    {
+      "type": "label",
+      "name": "organize_done_title",
+      "parent": 13,
+      "x": 32,
+      "y": 37,
+      "w": 320,
+      "h": 35,
+      "text": "已整理 0 个文件",
+      "font_size": 27,
+      "fg_color": "#ACF5D2",
+      "bind": "organize_done_title",
+      "bind_target": "text",
+      "font_charset": "已整理0123456789 个文件",
+      "hidden": true
+    },
+    {
+      "type": "label",
+      "name": "organize_done_detail",
+      "parent": 13,
+      "x": 32,
+      "y": 74,
+      "w": 300,
+      "h": 23,
+      "text": "分为 0 组 · 改名 0 个",
+      "font_size": 17,
+      "fg_color": "#CBC5DD",
+      "bind": "organize_done_detail",
+      "bind_target": "text",
+      "font_charset": "分为0123456789 组·改名个",
+      "hidden": true
+    }
+  ]
+}

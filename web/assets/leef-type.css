@@ -1,0 +1,7 @@
+/* Chinese display and interface fonts for the website and its embedded pages. */
+:root {
+  --leef-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+}
+
+html[lang|="zh"] body { font-family: var(--leef-sans); }
+html[lang|="zh"] :is(button, input, select, textarea) { font-family: inherit; }

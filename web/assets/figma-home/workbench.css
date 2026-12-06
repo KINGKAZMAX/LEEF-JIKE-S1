@@ -1,0 +1,72 @@
+html[data-figma-workbench], html[data-figma-workbench] body.v4-page { background: transparent; }
+html[data-figma-workbench] .v4-prototype-main { max-width: 1440px; }
+html[data-figma-workbench] .v4-workbench { grid-template-columns: minmax(0,1fr) minmax(210px,22%); gap: clamp(24px,3.3vw,46px); }
+html[data-figma-workbench] .v4-object-label { color: #3543a3; }
+html[data-figma-workbench] .figma-laptop { position: relative; isolation: isolate; padding-bottom: 10%; }
+html[data-figma-workbench] .figma-laptop::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto -23.2%;
+  margin-top: -9.2%;
+  z-index: -1;
+  pointer-events: none;
+  width: 146.5%;
+  aspect-ratio: 2046 / 1248;
+  background: url("experience-laptop.png") center / contain no-repeat;
+}
+html[data-figma-workbench] .figma-laptop .lx-screen-shell {
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none;
+}
+html[data-figma-workbench] .figma-laptop .lx-wallpaper { background-image: url("experience-wallpaper.png") !important; }
+html[data-figma-workbench] .figma-laptop + .v4-monitor-stand { display: none; }
+html[data-figma-workbench] .v4-computer-tools button { background: #5b51ff; }
+@media (max-width: 760px) {
+  html[data-figma-workbench] .v4-workbench { grid-template-columns: 1fr; }
+}
+
+html[data-figma-112-workbench]:not([data-prototype-expanded]) .v4-guide,
+html[data-figma-112-workbench] .v4-computer-tools > span { display: none; }
+html[data-figma-112-workbench] .v4-computer-tools { margin: 0 0 clamp(28px, 4.17vw, 60px); }
+html[data-figma-112-workbench] .v4-computer-tools button { background: #5b51ff; }
+html[data-figma-112-workbench] .v4-computer-tools button:hover { background: #4235e1; }
+html[data-figma-112-workbench] .v4-prototype-main { padding-inline: clamp(0px, 2.34vw, 33px); }
+html[data-figma-112-workbench] .v4-object-label { color: #172179; }
+html[data-figma-112-workbench]:not([data-prototype-expanded]) { scrollbar-width: none; }
+html[data-figma-112-workbench] .v4-disclosure { color: #fff; margin-top: 20px; }
+html[data-figma-112-workbench]:not([data-prototype-expanded]) .v4-feedback { color: #fff; }
+@media (min-width: 761px) {
+  html[data-figma-112-workbench]:not([data-prototype-expanded]) .lx-file-picker,
+  html[data-figma-112-workbench]:not([data-prototype-expanded]) .lx-compact-actions { display: none !important; }
+  html[data-figma-112-workbench]:not([data-prototype-expanded]) :is(.v4-auto-buffer,.v4-key-hint,.v4-appearance) { display: none; }
+  html[data-figma-112-workbench] .v4-computer-tools { padding-left: 10%; }
+  html[data-figma-112-workbench] .v4-workbench { grid-template-columns: minmax(0,1fr) minmax(190px,21%); gap: clamp(28px,4vw,57px); }
+  html[data-figma-112-workbench] .v4-object-label { margin-bottom: clamp(27px,4.24vw,61px); }
+  html[data-figma-112-workbench] .figma-laptop { padding-bottom: 3%; }
+  html[data-figma-112-workbench]:not([data-prototype-expanded]) #v4-hardware .v4-object-label {
+    margin-bottom: clamp(52px, 7.6vw, 109px);
+  }
+}
+
+html[data-figma-81-workbench]:not([data-prototype-expanded]) { scrollbar-width: none; }
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-guide,
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-computer-tools > span { display: none; }
+html[data-figma-81-workbench] .v4-prototype-main { padding-inline: clamp(0px, 2.34vw, 33px); }
+html[data-figma-81-workbench] .v4-object-label { color: #172179; }
+html[data-figma-81-workbench] .v4-computer-tools button:hover { background: #4235e1; }
+html[data-figma-81-workbench] .v4-computer-tools { margin-top: clamp(18px, 2.1vw, 30px); }
+html[data-figma-81-workbench] .v4-disclosure { margin-top: 20px; color: #3e4aa5; }
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-workbench {background:transparent;box-shadow:none;border:0;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) #v4-hardware .v4-object-label {visibility:hidden;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-physical-key {border-radius:13%;background:#c2aaff;box-shadow:0 4px 5px #9078a43d;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-space-key {background:#e1c9ff;}
+html[data-figma-81-workbench]:not([data-prototype-expanded]) .v4-key-labels {visibility:hidden;}
+@media (min-width: 761px) {
+  html[data-figma-81-workbench]:not([data-prototype-expanded]) .lx-file-picker,
+  html[data-figma-81-workbench]:not([data-prototype-expanded]) .lx-compact-actions { display: none !important; }
+  html[data-figma-81-workbench]:not([data-prototype-expanded]) :is(.v4-auto-buffer,.v4-key-hint,.v4-appearance) { display: none; }
+  html[data-figma-81-workbench] .v4-workbench { grid-template-columns: minmax(0,1fr) minmax(200px,23%); gap: clamp(27px,3.3vw,47px); }
+  html[data-figma-81-workbench] .v4-object-label { margin-bottom: clamp(18px,2.1vw,30px); }
+  html[data-figma-81-workbench] .figma-laptop { padding-bottom: 10%; }
+}
