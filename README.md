@@ -13,7 +13,7 @@
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f)](https://kingkazmax.github.io/LEEF-JIKE-S1/)
 [![License](https://img.shields.io/badge/license-TBD-lightgrey)](#license)
 
-**[在线体验](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [完整演示视频](docs/media/LEEF-Web全功能演示.mp4) · [项目汇报 PDF](docs/pitch/Motech-LEEF：桌面文件智能管理助手.pdf) · [A1 海报](pitch/poster/) · [English](README.en.md)
+**[在线体验](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [完整演示视频](docs/media/LEEF-Web全功能演示.mp4) · [项目汇报 PDF](docs/pitch/Motech-LEEF：桌面文件智能管理助手.pdf) · [A1 海报 & 易拉宝](#a1-路演海报--易拉宝) · [资产包下载](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/tag/s1-assets) · [English](README.en.md)
 
 </div>
 
@@ -208,13 +208,27 @@ Windows 桌面端说明见 [`desktop/`](desktop/)：[接入说明](desktop/READM
 </p>
 </details>
 
-### A1 路演海报
+### A1 路演海报 & 易拉宝
 
-<p align="center">
-  <img src="docs/readme/poster-a1-1.png" alt="A1 产品路演展板" width="70%" />
-</p>
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/readme/poster-a1-1.png" alt="A1 产品路演展板" /><br/><b>A1 产品路演展板</b>（594 × 841 mm）<br/><a href="pitch/poster/LEEF%20·%20A1%20产品路演展板（594%20×%20841%20mm）.pdf">下载 PDF</a></td>
+<td align="center" width="50%"><img src="docs/readme/rollup.png" alt="易拉宝" /><br/><b>易拉宝</b>（800 × 2000 mm）<br/><a href="pitch/poster/易拉宝｜800%20×%202000%20mm%20·%20可视版面.pdf">下载 PDF</a></td>
+</tr>
+</table>
 
-海报原件：[`pitch/poster/`](pitch/poster/) · 路演脚本：[`pitch/DEMO.md`](pitch/DEMO.md) · [`pitch/ROADSHOW.md`](pitch/ROADSHOW.md)
+路演脚本：[`pitch/DEMO.md`](pitch/DEMO.md) · [`pitch/ROADSHOW.md`](pitch/ROADSHOW.md)
+
+### 大文件资产包（GitHub Release）
+
+| 文件 | 大小 | 下载 |
+| --- | --- | --- |
+| 研究与赛前汇报 PDF | 130 MB | [LEEF-研究与赛前汇报.pdf](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-研究与赛前汇报.pdf) |
+| 路演循环视频 | 45 MB | [LEEF-路演循环.mp4](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-路演循环.mp4) |
+| Windows x64 桌面包 | 113 MB | [LEEF-Windows-x64-20261205.zip](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-Windows-x64-20261205.zip) |
+| V84 网站完整包 | 121 MB | [LEEF-V84-Website.zip](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/download/s1-assets/LEEF-V84-Website.zip) |
+
+全部资产：[Releases · s1-assets](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/tag/s1-assets)
 
 ## 九、仓库结构
 
