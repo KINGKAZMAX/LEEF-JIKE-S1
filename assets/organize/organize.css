@@ -1,0 +1,83 @@
+.leef-organize-screen { z-index: 13; }
+.leef-organize-desktop[hidden] { display: none; }
+.leef-organize-desktop {
+  position: absolute;
+  z-index: 155;
+  inset: 105px 165px 175px;
+  display: flex;
+  flex-direction: column;
+  color: #f7f3ff;
+  border: 1px solid #b4a4df75;
+  border-radius: 25px;
+  background: #222032;
+  box-shadow: 0 22px 70px #100a2b88;
+  overflow: hidden;
+  font-size: 24px;
+}
+.leef-organize-desktop > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px 30px;
+  gap: 18px;
+  background: #2e2940;
+}
+.leef-organize-desktop h2 { margin: 0; color: #faf6ff; font-size: 28px; }
+.leef-organize-desktop header button {
+  border: 1px solid #d6c4ff63;
+  color: #f7f1ff;
+  background: #453864;
+  border-radius: 14px;
+  padding: 7px 18px;
+  font-size: 19px;
+}
+.leef-organize-status {
+  margin: 0;
+  padding: 21px 30px 11px;
+  color: #dbc5ff;
+  font-weight: 650;
+}
+.leef-organize-files { overflow: auto; padding: 0 30px 25px; }
+.leef-organize-files ul { list-style: none; margin: 0; padding: 0; }
+.leef-organize-group { margin: 14px 0 4px; }
+.leef-organize-group h3 { color: #ede0ff; margin: 8px 0; font-size: 23px; }
+.leef-organize-file {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 5px 12px;
+  border-bottom: 1px solid #f2e8ff21;
+  color: #f2edff;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.leef-organize-file .file-symbol { width: 31px; height: 38px; flex: 0 0 31px; margin: 0; }
+.leef-organize-desktop[data-step="30"] .leef-organize-group h3 { color: #bfecd1; }
+html[data-embedded-workbench] .leef-organize-desktop { inset-inline: 130px; }
+.leef-organize-companion { order: -1; align-self: stretch; }
+.leef-organize-companion nav button {
+  border: 1px solid #bdacd4;
+  border-radius: 16px;
+  background: #f6f0ff;
+  color: #4c3268;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+#leef-organize-companion {
+  position: relative;
+  min-height: 355px;
+  flex: 1;
+  border-radius: 18px;
+  background: #f5f0fc;
+  padding: 20px;
+}
+#leef-organize-companion .leef-organize-desktop { inset: 0; border-radius: 18px; font-size: 16px; }
+#leef-organize-companion .leef-organize-desktop h2 { font-size: 20px; }
+#leef-organize-companion .leef-organize-desktop header { padding: 13px 17px; }
+#leef-organize-companion .leef-organize-desktop header button { font-size: 14px; }
+#leef-organize-companion .leef-organize-status { padding: 14px 16px 10px; }
+#leef-organize-companion .leef-organize-files { padding: 0 16px 16px; }
+#leef-organize-companion .leef-organize-file { font-size: 15px; padding: 4px 0; gap: 10px; min-height: 38px; }
+#leef-organize-companion .leef-organize-file .file-symbol { width: 23px; height: 28px; flex-basis: 23px; margin: 0; }
+#leef-organize-companion .leef-organize-group h3 { font-size: 16px; }

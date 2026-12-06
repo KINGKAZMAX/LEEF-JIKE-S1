@@ -1,0 +1,96 @@
+/* Figma frame 504:5885. All positions share its 1440px design width. */
+.merge-home #context-cards[data-node-id="504:5885"] {
+  min-height: 0;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #2923e9 0%, #554df0 25%, #8983f0 51%, #c1bdf8 72%, #f9f8ff 100%);
+  overflow: hidden;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-inner {
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 0 min(.8333vw, 12px);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-hero {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  height: 33.3333cqw;
+  padding: 0;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-wordmark {
+  position: absolute;
+  display: block;
+  width: 56.25%;
+  height: auto;
+  top: 8.3333%;
+  left: 39.5833%;
+  right: auto;
+  opacity: 1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#context-cards[data-node-id="504:5885"] #case-story-title {
+  position: absolute;
+  left: 7.2222%;
+  top: 43.9583%;
+  width: 35.4167%;
+  max-width: none;
+  height: 40.8654%;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+#case-story-title > span {
+  font: 750 4.45cqw/1.22 var(--leef-display);
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-feature {
+  margin: 0;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-heading h3,
+#context-cards[data-node-id="504:5885"] .case-reflow-heading > p:last-child {
+  display: block;
+}
+
+#context-cards[data-node-id="504:5885"] .case-understand-support,
+#context-cards[data-node-id="504:5885"] .case-sort .case-strategy-panel,
+#context-cards[data-node-id="504:5885"] .case-sort .case-sort-end {
+  display: block;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-feature.case-understand {
+  margin-bottom: 9.2361cqw;
+}
+
+#context-cards[data-node-id="504:5885"] .case-reflow-feature.case-restore {
+  margin-bottom: 11.0417cqw;
+}
+
+@media (max-width: 760px) {
+  #context-cards[data-node-id="504:5885"] .case-reflow-hero {
+    height: max(45cqw, 175px);
+  }
+
+  #context-cards[data-node-id="504:5885"] #case-story-title {
+    width: 64%;
+    top: 32%;
+    height: 56%;
+  }
+
+  #case-story-title > span { font-size: clamp(24px, 5.6cqw, 43px); }
+
+  #context-cards[data-node-id="504:5885"] .case-reflow-feature.case-understand,
+  #context-cards[data-node-id="504:5885"] .case-reflow-feature.case-restore {
+    margin-bottom: 14cqw;
+  }
+}

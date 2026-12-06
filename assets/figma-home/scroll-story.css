@@ -1,0 +1,243 @@
+.merge-home .leef-why {
+  position: relative;
+  isolation: isolate;
+  width: min(100%,1440px);
+  margin: auto;
+  padding: 0;
+  min-height: min(1037px, 72.015vw);
+  overflow: clip;
+  background: white;
+}
+.leef-why > .v5-eyebrow { position: relative; z-index: 1; margin: 0; text-align: center; color: var(--leef-copy); }
+.leef-why-heading { position: relative; z-index: 3; margin: 0; height: min(172px, 11.944vw); }
+.leef-why-heading img { position: absolute; display: block; height: auto; }
+.why-heading-text, .why-heading-question { position: absolute; color: #5543f5; font-family: var(--leef-display); font-weight: 750; line-height: 1; white-space: nowrap; }
+.why-heading-text { left: 25.07%; top: 27.33%; font-size: min(50px, 3.47vw); }
+.why-heading-brand { left: 45.90%; top: 54.65%; width: 20.90%; }
+.why-heading-question { left: 70.97%; top: 55.23%; font-size: min(47px, 3.26vw); }
+.leef-why-wordmark { position: absolute; z-index: -1; top: min(787px,54.653vw); left: 1.6%; width: 58.5%; }
+.leef-scenes {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1440 / 825;
+  touch-action: pan-y;
+}
+.leef-scene { position: absolute; inset: 0; transform-origin: center 170%; }
+.leef-scene[data-active] { z-index: 2; }
+.leef-scene[data-leaving] { z-index: 1; }
+/* The live scene planes rotate around a shared vertical axis. GSAP supplies
+   their X/Z coordinates and yaw; the old keyframes remain as a no-JS fallback. */
+.leef-scenes[data-wheel-3d] { perspective: 1400px; perspective-origin: 50% 50%; }
+.leef-scenes[data-wheel-3d] .leef-scene { transform-origin: 50% 50%; backface-visibility: hidden; }
+.leef-scenes[data-wheel-3d] .leef-scene[data-orbiting] { will-change: transform, opacity; }
+.leef-scene[data-entering="next"] { animation: leef-wheel-enter .78s cubic-bezier(.2,.68,.32,1) both; --way: 1; }
+.leef-scene[data-entering="previous"] { animation: leef-wheel-enter .78s cubic-bezier(.2,.68,.32,1) both; --way: -1; }
+.leef-scene[data-leaving="next"] { animation: leef-wheel-leave .78s cubic-bezier(.2,.68,.32,1) both; --way: -1; }
+.leef-scene[data-leaving="previous"] { animation: leef-wheel-leave .78s cubic-bezier(.2,.68,.32,1) both; --way: 1; }
+@keyframes leef-wheel-enter {
+  0% { opacity: 0; transform: translateX(calc(var(--way) * 48%)) translateY(13%) rotate(calc(var(--way) * -18deg)) scale(.9); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes leef-wheel-leave {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(calc(var(--way) * 48%)) translateY(13%) rotate(calc(var(--way) * -18deg)) scale(.9); }
+}
+.leef-scene-canvas {
+  position: absolute;
+  inset: -3.5% auto auto 0;
+  width: 1440px;
+  height: 859px;
+  transform: scale(var(--scene-scale,1));
+  transform-origin: top left;
+  pointer-events: none;
+  color: #1c1c1c;
+}
+.leef-scene-canvas p { margin: 0; }
+.leef-scene-canvas img { color: transparent; }
+.leef-scene-mobile { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.leef-scenes[data-paused] .leef-scene-canvas [data-node-id] { animation-play-state: paused !important; }
+.leef-scene-controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 auto 28px;
+}
+.leef-scene-controls button {
+  min-height: 42px;
+  min-width: 42px;
+  padding-inline: 10px;
+  border-radius: 99px;
+  background: #f5f3ff;
+  border: 1px solid #ded9ff;
+  color: var(--leef-copy);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.leef-scene-controls button:is([aria-pressed="true"],:hover) { color: #fff; background: #5b51ff; border-color: #5b51ff; }
+.leef-scene-controls [data-scene-step] { font-size: 21px; }
+.scene-finder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 192.78px 1fr;
+  border: 1px solid #b7b7b7;
+  border-radius: 16px;
+  background: #fdfdfd;
+  box-shadow: 0 14px 38px #2225;
+  overflow: hidden;
+  color: #202124;
+  font: 12px/1.3 Arial,sans-serif;
+}
+.scene-finder aside { background: #e4e4e5; padding: 16px 8px; }
+.scene-stoplights { display: flex; gap: 8px; margin: 0 8px 14px; }
+.scene-stoplights i { width: 12px; height: 12px; border-radius: 50%; background: #ff6258; }
+.scene-stoplights i:nth-child(2) { background: #fac13e; }
+.scene-stoplights i:nth-child(3) { background: #64c950; }
+.scene-finder ul { margin: 0; padding: 0; list-style: none; }
+.scene-finder li { display: flex; gap: 8px; align-items: center; border-radius: 9px; padding: 3px 7px; white-space: nowrap; }
+.scene-finder li:first-child { background: #d6d6d8; }
+.scene-finder li span { color: #1682f5; font-size: 14px; width: 15px; }
+.scene-finder-content { position: relative; }
+.scene-finder-fields { padding: 16px 0 6px; display: grid; gap: 8px; }
+.scene-finder-fields > div { display: flex; align-items: center; gap: 8px; }
+.scene-finder-fields > div > span { width: 246px; text-align: right; color: #696969; }
+.scene-finder-fields b { width: 212px; border: 1px solid #ebebeb; border-radius: 5px; min-height: 23px; padding: 3px 8px; font-weight: 400; }
+.scene-finder-fields > div:first-child b { outline: 3px solid #88bcfe; }
+.scene-finder-fields > div:last-child b { background: #ededed; }
+.scene-finder-fields b i { float: right; font-style: normal; }
+.scene-finder-toolbar { display: grid; grid-template-columns: 1fr 204px 1fr; align-items: center; gap: 14px; padding: 10px 12px; }
+.scene-finder-toolbar > * { padding: 3px 8px; border-radius: 7px; background: #ebebeb; }
+.scene-finder-toolbar span:last-child { justify-self: end; width: 153px; background: white; border: 1px solid #ebebeb; }
+.finder-row { display: grid; grid-template-columns: 47% 20% 15% 18%; min-height: 18.4px; padding: 1px 8px; align-items: center; }
+/* The list and press layers use the same coordinates in the Figma scene. */
+.scene-file-head { position: absolute; inset: 167.912px 0 auto; border-top: 1px solid #e7e7e7; padding-inline: 34px 8px; color: #626262; }
+.scene-files { position: absolute; inset: 186.272px 0 auto; padding-inline: 8.18px; }
+.scene-files .finder-row { height: 18.36px; min-height: 0; padding-block: 0; }
+.scene-files .finder-row:nth-child(odd) { background: #f0f0f0; border-radius: 8px; }
+.scene-finder-footer { position: absolute; bottom: 0; width: 100%; display: flex; gap: 8px; padding: 12px 17px; border-top: 1px solid #e7e7e7; }
+.scene-finder-footer > * { padding: 3px 18px; background: #ececec; border-radius: 6px; }
+.scene-finder-footer span:nth-child(2) { background: #ffd6d6; color: #a32929; }
+.scene-finder-footer span:nth-child(3) { margin-left: auto; }
+.scene-finder-footer b { background: #0089ff; color: #fff; }
+[data-node-id="282:7096"] > [data-name^="PDF / "] { height: 242.994px; }
+.scene-pdf-controls { position: absolute; top: 10.098px; left: 8.262px; display: flex; gap: 8.262px; }
+.scene-pdf-controls i { flex: none; width: 12.852px; height: 12.852px; border: 1px solid #dc4943; border-radius: 50%; background: #ff6258; }
+.scene-pdf-controls i:nth-child(2) { border-color: #e3a523; background: #fac13e; }
+.scene-pdf-controls i:nth-child(3) { border-color: #45ad3b; background: #64c950; }
+.scene-dock {
+  position: absolute;
+  left: 492px;
+  top: 680px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  height: 89px;
+  padding: 10px 14px;
+  border: 2px solid #fff5;
+  border-radius: 28px;
+  background: #7779;
+  backdrop-filter: blur(18px);
+}
+.scene-dock > * { width: 55px; height: 55px; object-fit: contain; }
+.scene-dock img[alt="ChatGPT"], .scene-dock .scene-wps { padding: 6px; background: white; border-radius: 13px; }
+.scene-dock img[alt="文件夹"] { border-left: 1px solid #fff7; padding-left: 13px; width: 69px; }
+.scene-wps { display: grid; place-items: center; color: #f04b40; font: italic 900 36px/1 Arial,sans-serif; letter-spacing: -.08em; }
+.scene-chrome { position: relative; display: inline-block; border-radius: 50%; background: conic-gradient(#e7473c 0 33%,#efcb45 33% 66%,#36a85a 66%); }
+.scene-chrome::before { content: ""; position: absolute; inset: 25%; border: 2px solid #fff; background: #4b92ee; border-radius: inherit; }
+.merge-home #features { min-height: min(983px, 76vw); padding-top: clamp(62px, 5vw,72px); }
+.merge-home #features .v5-heading { margin-bottom: clamp(36px, 6.3vw,91px); }
+.merge-home #features .v5-heading h2 { margin-top: clamp(30px, 3.2vw,46px); line-height: 1.4; }
+.merge-home #features .figma-feature > h3 { margin-bottom: 22px; }
+.merge-home #features .figma-feature-art { background: transparent; }
+/* Figma 424:21996. Keep the illustration layers in their original order. */
+.merge-home #features .restore-art {
+  aspect-ratio: 386 / 248;
+  isolation: isolate;
+  overflow: visible;
+}
+.restore-art img { position: absolute; height: auto; }
+.restore-art .restore-id { left: 37.67%; top: -1.94%; width: 36.27%; transform: rotate(3.74deg); }
+.restore-art .restore-group {
+  position: absolute;
+  left: 2.59%;
+  top: 18.46%;
+  width: 103.63%;
+  height: 84.68%;
+  overflow: clip;
+}
+.restore-group .restore-halo { left: 3.75%; top: .1%; width: 96.33%; height: 100%; }
+.restore-group .restore-line { left: 18.2%; top: 89.15%; width: 67.43%; height: .48%; }
+.restore-group .restore-ps { left: 3.65%; top: 3.15%; width: 35%; transform: rotate(-18.52deg); }
+.restore-group .restore-ai { left: 63.04%; top: 5.78%; width: 35%; transform: rotate(26.99deg); }
+.restore-art .restore-file { left: 36.86%; top: 42.77%; width: 30.05%; transform: rotate(12.64deg); }
+.restore-art .restore-leef { left: 69.95%; top: 49.51%; width: 27.46%; }
+.hardware-landing { position: relative; height: clamp(470px,43vw,620px); }
+/* The charging dock stays in the landing slot; only the detached unit flies. */
+.hardware-dock-waiting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+.hardware-landing[data-in-flight][data-dock-ready] .hardware-dock-waiting { display: block; }
+
+.merge-home .hardware-landing #hardware-live-frame { height: 100%; background: white; }
+.merge-home .hardware-landing[data-in-flight] #hardware-live-frame {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: var(--flight-width);
+  height: var(--flight-height);
+  transform: translate3d(var(--flight-x),var(--flight-y),0) scale(var(--flight-scale));
+  transform-origin: top left;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  z-index: 19;
+  opacity: var(--flight-opacity,1);
+  pointer-events: none;
+}
+.merge-home #hardware .v5-heading .v5-eyebrow { display: none; }
+.merge-home #hardware .v5-heading { margin-bottom: clamp(44px, 5.7vw,82px); }
+.merge-home #hardware .leef-organize-companion:not(:has(#leef-organize-prompt[hidden])) { visibility: hidden; }
+@media (max-width: 700px) {
+  .merge-home .leef-why { min-height: 0; padding-top: 0; }
+  .leef-why-heading { height: 110px; }
+  .why-heading-text { left: 15%; top: 15%; font-size: clamp(23px, 6.1vw, 43px); }
+  .why-heading-brand { left: 42%; top: 49%; width: 42%; }
+  .why-heading-question { left: 89%; top: 50%; font-size: clamp(22px, 5.8vw, 41px); }
+  .leef-why-wordmark { top: 70%; }
+  .leef-scenes[data-wheel-3d] { perspective: 650px; }
+  .leef-scenes { margin-top: 18px; aspect-ratio: auto; height: calc(65px + 57vw); }
+  .leef-scene-mobile { inset: 4px 18px auto; width: auto; height: auto; overflow: visible; text-align: center; clip-path: none; }
+  .leef-scene-mobile h3 { font-size: 21px; }
+  .leef-scene-mobile p { color: var(--leef-copy); font-size: 13px; padding-top: 5px; }
+  .leef-scene-canvas { top: 74px; }
+  .leef-scene-canvas > div > p { display: none; }
+  .leef-scene-controls { margin-top: 12px; }
+  .merge-home #features .v5-heading h2 { color: #fff; }
+  .restore-art .restore-group { right: 0; width: auto; }
+  .merge-home #hardware .leef-organize-companion:not(:has(#leef-organize-prompt[hidden])) { display: none; }
+  .hardware-landing { height: min(560px,135vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leef-scene { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leef-scenes[data-paused] :is(.scene-finder,[data-node-id="300:13376"],[data-node-id="296:12931"],[data-node-id="286:7746"]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+}
