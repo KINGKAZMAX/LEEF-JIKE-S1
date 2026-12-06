@@ -1,0 +1,39 @@
+/* Layout adjustments for the standalone Windows workbench. */
+html[data-aipc-desktop] .v4-prototype-header > p {
+  max-width: 26em;
+}
+
+.v4-hardware-status {
+  margin: 0 0 7px;
+  color: #f0dcff;
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.v4-hardware-status::before {
+  content: '';
+  display: inline-block;
+  margin-inline-end: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #eac5a3;
+  vertical-align: 1px;
+}
+
+.v4-hardware-status[data-state="connected"]::before {
+  background: #9eefd0;
+}
+
+@media (min-width: 940px) {
+  html[data-aipc-desktop] .v4-prototype-main {
+    padding-inline: clamp(20px, 2.25vw, 36px);
+  }
+
+  html[data-aipc-desktop] .v4-workbench {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 310px);
+    gap: clamp(22px, 2.8vw, 44px);
+  }
+}
+

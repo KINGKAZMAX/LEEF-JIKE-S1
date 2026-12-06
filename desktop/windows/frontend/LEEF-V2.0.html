@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7"><meta name="description" content="LEEF 文件与文件夹智能体。悬停，了解来源、任务、版本与使用情境；拖动，按任务、时间或内容整理文件。">
+<title>LEEF · 文件与文件夹智能体 · V2.0</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:#1d1d1f;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,a,input{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{border:0;cursor:pointer}a{text-decoration:none;color:inherit}button:disabled{cursor:default}button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible,summary:focus-visible{outline:3px solid #0071e3;outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,h4,p{margin:0}p{line-height:1.7}button{font-size:14px}svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}::selection{background:#cbe5ff}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 80px));margin:auto}.skip-link{position:fixed;top:-80px;left:20px;background:white;padding:12px 20px;z-index:300;border-radius:20px}.skip-link:focus{top:12px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:26px;background:#0071e3;color:white;padding:0 25px;font-size:16px;font-weight:400;transition:background .2s,transform .2s}.button:hover{background:#0077ed}.button:active{transform:scale(.98)}.button.small{min-height:32px;padding:0 16px;font-size:12px}.button.secondary{background:#e8e8ed;color:#333336}.button:disabled{background:#e8e8ed;color:#949499}.text-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;background:none;padding:0;font-size:17px;color:#0066cc}.text-link:hover{text-decoration:underline;text-underline-offset:4px}.text-link>span{font-size:24px;line-height:1}.site-nav{position:sticky;top:0;z-index:100;height:60px;background:#fafafad9;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #00000012}.nav-content{width:min(1180px,calc(100% - 80px));height:100%;margin:auto;display:flex;align-items:center;gap:20px}.wordmark{font-size:26px;letter-spacing:-1.5px;font-weight:760}.nav-product{font-size:12px;color:#6e6e73;border-left:1px solid #d2d2d7;padding-left:20px}.site-nav nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:12px}.site-nav nav>a:not(.button):hover{color:#0066cc}.version-link{color:#6e6e73;font-size:11px;background:#e8e8ed;padding:5px 9px;border-radius:12px}.reading-progress{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:#0071e3}.hero{background:linear-gradient(#fafafa,#f5f5f7);padding:60px 0 28px;overflow:hidden}.hero-copy{text-align:center;position:relative;z-index:2}.product-name{font-size:22px;font-weight:600;letter-spacing:-.5px;margin-bottom:16px}.hero h1{font-size:clamp(48px,5.8vw,82px);line-height:1.08;font-weight:650;letter-spacing:-4px}.hero-description{font-size:21px;line-height:1.7;color:#6e6e73;margin-top:25px;letter-spacing:-.3px}.hero-links{display:flex;justify-content:center;gap:28px;align-items:center;margin-top:25px}.hero-links .text-link{font-size:17px}.product-stage{margin-top:48px;position:relative}.desktop{height:586px;border-radius:22px;border:1px solid #fff;position:relative;overflow:hidden;background:#e5e3e9;isolation:isolate;box-shadow:0 40px 80px #3433441c,0 5px 12px #2423330d;text-align:left}.desktop-wallpaper{position:absolute;inset:0;z-index:-2;background:linear-gradient(100deg,#28243b08,#7d74991a),url('assets/shared/fb57de6d870c2e0638f6ba37939ccbe1.jpg') center/cover}.mac-menubar{height:30px;background:#ffffff54;backdrop-filter:blur(30px);display:flex;justify-content:space-between;align-items:center;padding:0 19px;font-size:11px;color:#28262b}.menu-left,.menu-right{display:flex;align-items:center;gap:20px}.menu-left strong{font-weight:600}.menu-right{gap:12px}.apple-mark{font-size:17px}.notch-agent{position:absolute;top:0;left:50%;transform:translateX(-50%);height:44px;min-width:172px;display:flex;align-items:center;justify-content:center;gap:8px;background:#151416;color:#fff;border-radius:0 0 18px 18px;padding:0 14px;z-index:8;box-shadow:0 4px 12px #0002;cursor:grab}.notch-agent img{width:35px;height:34px;object-fit:contain}.notch-label{font-size:11px;letter-spacing:1px}.camera-dot{width:5px;height:5px;border-radius:50%;background:#343435;margin-right:6px}.notch-handle{font-size:16px;color:#7c7b82;margin-left:8px}.notch-agent:active,.agent-drag-source:active{cursor:grabbing}.notch-agent.attending{box-shadow:0 5px 22px #7661d74d}.notch-agent.attending .camera-dot{background:#8e80ff;box-shadow:0 0 8px #8e80ff}.desktop-intro{position:absolute;top:52px;left:3%;right:3%;display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;text-shadow:0 1px 6px #0003}.live-dot,.caption-dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex-shrink:0;background:#e0dcff;box-shadow:0 0 10px #d9d1ff77}.sample-tag{margin-left:auto;background:#3e354c30;border:1px solid #ffffff45;border-radius:12px;padding:3px 9px;font-size:10px;backdrop-filter:blur(12px);white-space:nowrap}.finder{position:absolute;top:83px;left:3%;width:60.5%;height:410px;display:grid;grid-template-columns:142px 1fr;background:#fbfbfdf5;border:1px solid #fff9;border-radius:13px;box-shadow:0 18px 50px #221c3828;overflow:hidden;transition:transform .3s,opacity .3s}.finder.is-closed{transform:translateY(140px) scale(.8);opacity:0;pointer-events:none;visibility:hidden}.finder-sidebar{padding:14px 10px;background:#eeeaf3d6;border-right:1px solid #d5d2dc99;backdrop-filter:blur(25px);overflow:auto;scrollbar-width:none}.window-controls{display:flex;gap:7px;margin:0 0 24px 4px}.window-controls button{width:12px;height:12px;border-radius:50%;padding:0;position:relative}.window-controls button:before{content:"";position:absolute;inset:-6px}.window-controls button:nth-child(1){background:#ff6058}.window-controls button:nth-child(2){background:#ffbd2e}.window-controls button:nth-child(3){background:#28c840}.sidebar-label{font-size:10px;color:#86808d;margin:18px 7px 6px;line-height:1.4}.sidebar-item{display:flex;align-items:center;gap:7px;height:33px;width:100%;border-radius:6px;background:none;color:#696272;font-size:11px;text-align:left;padding:0 7px;white-space:nowrap}.sidebar-item svg{width:15px;height:15px;color:#8b7db3;flex-shrink:0}.sidebar-item.selected{background:#d5cfe8;color:#55466d}.sidebar-agent-hint{margin:33px 6px 0}.sidebar-agent-hint img{width:62px;height:55px;object-fit:contain;opacity:.8;margin-bottom:7px}.sidebar-agent-hint p{font-size:10px;line-height:1.8;color:#8d8399}.finder-main{display:flex;flex-direction:column;min-width:0;overflow:hidden}.finder-toolbar{height:52px;min-height:52px;display:flex;align-items:center;gap:12px;padding:0 17px;border-bottom:1px solid #e7e5eb;background:#ffffff80}.finder-navigation{font-size:23px;color:#827a8d;white-space:nowrap;letter-spacing:5px}.finder-navigation span{color:#c1bbc8}.finder-toolbar h2{font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:0}.finder-reset{font-size:10px;margin-left:auto;color:#82768d;background:#efecf3;padding:6px 9px;border-radius:6px;white-space:nowrap}.breadcrumb{font-size:10px;color:#8e829a;padding:13px 18px 9px}.breadcrumb>span:first-child{margin:0 8px}.file-grid{padding:4px 13px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-content:start;flex:1;min-height:0;overflow:auto}.file-item{border:1px solid transparent;border-radius:8px;background:none;min-width:0;min-height:83px;padding:7px 4px;text-align:center;transition:background .15s,border-color .15s}.file-item:hover{background:#efebf8}.file-item.selected{background:#e7e1f6;border-color:#c7b8e8}.file-item .file-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;margin-top:7px;color:#595063}.file-symbol{width:32px;height:39px;display:block;margin:auto;background:linear-gradient(150deg,#fff,#e5e3ec);border:1px solid #d7d1df;border-radius:4px 8px 4px 4px;box-shadow:0 2px 4px #21163312;position:relative}.file-symbol:before{content:"";position:absolute;right:0;top:0;width:9px;height:9px;background:#d5d0e1;clip-path:polygon(0 0,100% 100%,0 100%)}.file-symbol>span{position:absolute;bottom:6px;left:-5px;background:var(--file-color,#8a79b4);border-radius:3px;padding:3px 4px;color:#fff;font-size:8px;line-height:1;font-weight:600}.file-symbol.is-folder{width:42px;height:31px;background:linear-gradient(155deg,#b7ceea,#7e9dc8);border:1px solid #95b0d3;border-radius:4px;box-shadow:inset 0 1px 1px #ddecff,0 3px 5px #39516e1c;margin-top:8px}.file-symbol.is-folder:before{width:20px;height:6px;background:#9bb8de;left:1px;top:-6px;clip-path:polygon(0 0,77% 0,100% 100%,0 100%);border-radius:3px 3px 0 0}.file-symbol.is-folder>span{display:none}.file-symbol.is-folder:after{content:"";position:absolute;inset:6px -2px -1px 1px;border-radius:3px;background:linear-gradient(145deg,#b7d0ed,#8babd3);box-shadow:inset 0 1px 1px #d2e4fa}.finder-bottom{height:26px;min-height:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 15px;font-size:9px;color:#8e849b;background:#f2f0f6;border-top:1px solid #e4dfeb}.context-panel{position:absolute;top:83px;right:3%;width:31%;height:429px;background:#fffffff2;backdrop-filter:blur(30px);border-radius:17px;border:1px solid #fff;box-shadow:0 18px 50px #221c3826;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s}.context-panel.locked{box-shadow:0 0 0 2px #a38aca55,0 18px 50px #221c3826}.context-header{padding:16px 15px 13px;display:flex;align-items:center;justify-content:space-between;gap:7px}.bound-agent{display:flex;align-items:center;gap:8px;min-width:0}.bound-agent img{width:45px;height:43px;object-fit:contain;flex-shrink:0}.bound-agent>div{min-width:0}.context-eyebrow{display:block;font-size:9px;color:#8b77a3;margin-bottom:4px}.bound-agent strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550;color:#393040}.lock-button{flex-shrink:0;border:1px solid #ddd5e7;border-radius:10px;padding:5px 9px;background:#f5f1fa;color:#816499;font-size:10px;min-height:29px}.lock-button[aria-pressed="true"]{background:#e6dbf3;border-color:#c7b2df;color:#6b4494}.context-tabs{display:flex;gap:0;border-bottom:1px solid #eae4f0;padding:0 12px}.context-tabs button{flex:1;background:none;padding:9px 2px;font-size:11px;color:#988a9f;position:relative}.context-tabs button[aria-selected="true"]{color:#51405e;font-weight:550}.context-tabs button[aria-selected="true"]:after{content:"";position:absolute;bottom:-1px;left:15%;right:15%;height:2px;background:#9275ba;border-radius:2px}.context-content{padding:16px 18px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#dcd3e7 transparent}.context-content h3{font-size:15px;letter-spacing:-.3px;font-weight:550;color:#382e42;margin:0 0 10px}.context-content .summary-copy{font-size:12px;line-height:1.8;color:#796884;margin-bottom:14px}.context-fields{display:grid;gap:11px}.context-row{display:grid;grid-template-columns:54px 1fr;gap:9px;font-size:11px;line-height:1.7}.context-row dt{color:#9b8ba5}.context-row dd{margin:0;color:#57445f}.task-pill{padding:3px 7px;border-radius:7px;background:#ece5f7;color:#78599b;font-size:10px;display:inline-flex;align-items:center;gap:4px;line-height:1.5}.context-evidence{font-size:10px;line-height:1.8;color:#96859e;margin-top:15px;border-top:1px solid #eee7f4;padding-top:10px}.context-footer{padding:11px 15px;border-top:1px solid #eee7f2;display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:41px}.context-footer>span{font-size:9px;color:#a294aa}.context-footer button{font-size:10px;color:#785b99;background:none;padding:0;min-height:24px}.context-footer button>span{font-size:16px;margin-left:3px}.version-row{border:1px solid #e6deef;border-radius:10px;padding:11px;margin-bottom:9px;background:#faf8fd}.version-row.current{background:#f0e9f9;border-color:#d8c6ed}.version-row header{display:flex;justify-content:space-between;font-size:11px;color:#745587;margin-bottom:6px}.version-row p{font-size:11px;line-height:1.8;color:#8b759a}.context-history{margin:0;padding:0 0 0 13px;list-style:none;border-left:1px solid #ded3eb}.context-history li{margin:0 0 14px;position:relative}.context-history li:before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#b69acd;left:-16px;top:5px}.context-history time{font-size:9px;color:#ab98b5;display:block;margin-bottom:4px}.context-history h4{font-size:11px;color:#6f577d;margin-bottom:3px;font-weight:550}.context-history p{font-size:10px;color:#927ba0;line-height:1.8}.related-file{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-bottom:1px solid #ede6f3;background:none;text-align:left;color:#745a86;padding:9px 0;font-size:11px}.related-file:hover{color:#4e3170}.related-file .file-symbol{transform:scale(.65);margin:-5px -2px;width:28px;height:34px;flex-shrink:0}.folder-context-list{display:grid;gap:7px;margin-top:13px}.folder-context-list span{font-size:11px;padding:8px 10px;border:1px solid #e9e1f1;border-radius:8px;color:#7a618b;background:#fcfaff}.desktop-drop-zone{position:absolute;inset:73px 2% 80px;display:none;z-index:15;border:2px dashed #fff;border-radius:16px;background:#7c62b8b0;backdrop-filter:blur(12px);color:white;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;pointer-events:none}.desktop.is-dragging .desktop-drop-zone{display:flex;pointer-events:auto}.desktop-drop-zone.over{background:#7554c0d9}.drop-symbol{font-size:46px;font-weight:200}.desktop-drop-zone strong{font-size:22px;font-weight:500}.desktop-drop-zone>span:last-child{font-size:14px;opacity:.8}.dock{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);height:63px;padding:8px 10px 6px;border:1px solid #ffffffb0;border-radius:18px;backdrop-filter:blur(22px);background:#ffffff50;box-shadow:0 5px 20px #21183319;display:flex;align-items:center;gap:8px;z-index:5}.dock button{width:43px;height:43px;border-radius:11px;position:relative;padding:0;background:none;transform-origin:bottom;transition:transform .2s}.dock button:hover{transform:translateY(-6px) scale(1.16)}.dock button img{width:43px;height:43px;object-fit:contain}.dock button:after{content:attr(aria-label);position:absolute;bottom:57px;left:50%;transform:translateX(-50%);font-size:10px;background:#342c44c9;color:white;border:1px solid #ffffff48;padding:5px 8px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none}.dock button:hover:after{opacity:1}.dock button.running:before{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#342c44;bottom:-6px;left:50%}.dock-divider{width:1px;height:36px;background:#ffffff70}.leef-dock{background:#d4c6f2aa!important;border:1px solid #ffffffcc}.folder-dock{display:block;width:38px;height:31px;background:linear-gradient(150deg,#a3c0e5,#698fbd);border-radius:5px;position:relative;margin:6px auto 0;box-shadow:0 3px 6px #24324525}.folder-dock:before{content:"";position:absolute;width:18px;height:6px;background:#90b0dc;border-radius:3px 3px 0 0;top:-5px;left:0}.folder-dock i{position:absolute;inset:6px 0 0;background:linear-gradient(150deg,#c6dbf4,#95b5de);border-radius:4px}.desktop-system-label{font-size:9px;color:#fff9;position:absolute;right:20px;bottom:24px}.stage-caption{display:flex;justify-content:space-between;align-items:center;padding:20px 4px 0;color:#86868b;font-size:12px;gap:15px}.stage-caption>span{display:flex;align-items:center;gap:9px}.caption-dot{background:#9180c2;box-shadow:none}.stage-caption button{font-size:12px;color:#6e6e73;background:none;padding:4px 0;min-height:32px}.stage-caption button:hover{color:#0066cc}.intro-section{padding:125px 0}.section-title{font-size:19px;font-weight:550;color:#6e6e73;margin-bottom:15px;letter-spacing:-.3px}.section-heading h2,.folder-copy h2,.principle-heading h2{font-size:clamp(38px,4.2vw,60px);letter-spacing:-2.8px;line-height:1.14;font-weight:650}.section-description{font-size:20px;color:#6e6e73;line-height:1.7;margin-top:28px;letter-spacing:-.3px}.context-story{margin-top:65px;background:#f5f5f7;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:65px 75px;align-items:center}.story-label{font-size:14px;color:#86868b}.story-copy h3{font-size:31px;font-weight:600;letter-spacing:-1px;line-height:1.35;margin-top:17px}.story-points{margin-top:34px}.story-points button{display:block;width:100%;background:none;position:relative;text-align:left;border-top:1px solid #dcdce1;padding:19px 26px 19px 0}.story-points button>span{font-size:16px;font-weight:500;color:#333336}.story-points button p{font-size:13px;color:#86868b;margin-top:6px}.story-points button b{position:absolute;right:2px;top:22px;font-size:15px;color:#86868b;font-weight:400}.story-points button:hover>span{color:#0066cc}.timeline-card{background:#fff;border-radius:20px;border:1px solid #e5e5e9;padding:25px 28px;box-shadow:0 20px 45px #25253408}.timeline-card>header{display:flex;align-items:center;gap:11px;border-bottom:1px solid #eeeef1;padding-bottom:18px;margin-bottom:23px}.small-file-icon{width:30px;height:37px;display:grid;place-items:center;background:#efebf8;border:1px solid #dbd0ec;border-radius:5px;color:#9276ac;font-size:8px;flex-shrink:0}.timeline-card>header strong{font-size:12px;display:block;font-weight:550}.timeline-card>header>div>span{font-size:10px;color:#86868b;display:block;margin-top:4px}.record-badge{font-size:9px;background:#f5f5f7;border-radius:6px;padding:4px 6px;color:#86868b;margin-left:auto}.timeline{list-style:none;margin:0 0 0 5px;padding:0 0 0 20px;border-left:1px solid #e1d9eb}.timeline li{position:relative;padding-bottom:23px}.timeline li:last-child{padding-bottom:0}.timeline li:before{content:"";position:absolute;left:-24px;top:2px;width:7px;height:7px;border-radius:50%;background:#b9a3d2;border:2px solid white;box-sizing:content-box}.timeline time{font-size:10px;color:#8d8298;display:block;margin-bottom:6px}.timeline h4{font-size:13px;font-weight:550;margin-bottom:6px;color:#4b4054}.timeline p{font-size:11px;color:#8b7c95;line-height:1.9}.evidence-label{display:inline-block;margin-top:8px;padding:3px 6px;border-radius:5px;background:#f5f2f9;color:#9b83ad;font-size:9px}.evidence-label.confirmed{background:#edf3f1;color:#698d80}.record-note{font-size:9px;color:#969099;line-height:1.7;margin-top:20px}.folder-section{padding:95px 0 110px;background:#f5f5f7}.folder-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:center}.folder-copy>p:not(.section-title){font-size:19px;color:#6e6e73;line-height:1.8;margin:25px 0 15px}.folder-visual{min-height:450px;position:relative}.folder-orbit{height:450px;position:relative;background:radial-gradient(ellipse at 50% 45%,#e5e0ef,transparent 68%)}.large-folder{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-7deg);width:225px;height:160px;background:linear-gradient(150deg,#d2ddf0,#96afcf);border:1px solid #c2d1e6;border-radius:15px;box-shadow:0 30px 45px #384a6522,inset 1px 1px 1px #fff;display:flex;align-items:center;justify-content:center}.large-folder:before{content:"";position:absolute;width:90px;height:24px;left:0;top:-18px;background:#bdd0e9;border-radius:12px 15px 0 0;transform:skewX(12deg);transform-origin:bottom}.large-folder>span{position:absolute;inset:25px -5px -2px 0;border-radius:12px;background:linear-gradient(160deg,#dae5f6,#aac2e0);box-shadow:inset 0 2px 1px #ffffff80}.large-folder>img{position:absolute;width:140px;top:-66px;right:5px;filter:drop-shadow(0 8px 12px #5f4c9b25)}.large-folder>strong{position:absolute;bottom:34px;left:29px;font-size:20px;font-weight:500;letter-spacing:-.6px;color:#697f9f;transform:rotate(0deg)}.orbit-item{position:absolute;display:flex;align-items:center;gap:9px;background:#ffffffbe;backdrop-filter:blur(10px);border:1px solid white;border-radius:11px;padding:11px 14px;box-shadow:0 8px 30px #4444580a;font-size:11px;color:#7d7187;z-index:2}.orbit-one{left:10px;top:48px;transform:rotate(-7deg)}.orbit-two{right:5px;top:132px;transform:rotate(7deg)}.orbit-three{left:14px;bottom:78px;transform:rotate(-3deg)}.document-symbol{width:25px;height:31px;border-radius:4px;background:#eee8f8;border:1px solid #d4c7e7;display:grid;place-items:center;font-size:7px;flex-shrink:0}.document-symbol.purple{color:#9772bd}.document-symbol.blue{background:#e8f0f9;border-color:#c2d4eb;color:#7296bd}.document-symbol.gray{background:#f1f0f4;border-color:#ddd9e3;color:#93889e}.folder-summary{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:18px;background:#ffffffa1;border:1px solid #fff;display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:11px;color:#8b7a98}.folder-summary .live-dot{background:#b7a7d2;box-shadow:none}.organize-section{background:#101013;color:#f5f5f7;padding:105px 0 80px;overflow:hidden}.centered{text-align:center}.organize-section .section-title{color:#a1a1a6}.organize-section .section-heading h2{font-size:clamp(42px,4.8vw,68px);letter-spacing:-3px}.organize-section .section-description{color:#a1a1a6;font-size:19px}.organizer{margin-top:58px;background:#fafafa;border:1px solid #ffffff26;border-radius:21px;box-shadow:0 40px 100px #0005;overflow:hidden;color:#1d1d1f;text-align:left}.organizer-top{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #e5e5e9;background:#f5f5f7}.organizer-title{display:flex;align-items:center;gap:13px}.organizer-title h3{font-size:16px;font-weight:600;letter-spacing:-.4px}.organizer-title>div>span{font-size:11px;display:block;color:#86868b;margin-top:5px}.tiny-folder{width:27px;height:20px;background:linear-gradient(#c7d5e9,#a1b6d2);border:1px solid #abbfd9;position:relative;border-radius:3px}.tiny-folder:before{content:"";position:absolute;left:0;top:-5px;width:12px;height:5px;border-radius:3px 3px 0 0;background:#adc2dd}.organizer-agent{display:flex;align-items:center;gap:11px;background:#eae6f4;border:1px solid #dbd2eb;min-height:47px;padding:2px 17px 2px 9px;border-radius:30px;color:#826b9e;font-size:12px;cursor:grab;box-shadow:0 5px 20px #83709b10}.organizer-agent img{width:40px;height:40px;object-fit:contain}.organizer-agent i{font-style:normal;font-size:16px;color:#b6a4c8}.plain-button{font-size:12px;color:#86868b;background:none;padding:10px 0;min-height:44px}.organizer-rulebar{display:flex;align-items:center;gap:20px;border-bottom:1px solid #e5e5e9;padding:18px 30px;font-size:12px;color:#6e6e73;background:#fff}.segmented-control{display:flex;align-items:center;padding:3px;background:#eeeef2;border-radius:9px;gap:3px}.segmented-control button{font-size:12px;min-height:31px;min-width:80px;padding:0 13px;background:none;border-radius:7px;color:#86868b}.segmented-control button.active{background:white;color:#333336;box-shadow:0 1px 5px #00000014}.rule-description{margin-left:auto;font-size:11px;color:#a1a1a6}.organizer-body{display:grid;grid-template-columns:1fr 1fr;min-height:444px}.organizer-body>section{padding:28px 30px;position:relative;min-width:0}.before-pane{border-right:1px solid #e5e5e9;background:#fcfcfd;transition:background .2s}.before-pane.over{background:#eee7fa;box-shadow:inset 0 0 0 2px #ad8ed1}.organizer-body>section>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.organizer-body h4{font-size:13px;font-weight:550}.organizer-body>section>header>span{font-size:10px;color:#a1a1a6}.before-files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 12px;padding:15px 0 0;min-height:210px}.before-file{text-align:center;min-width:0;transition:transform .3s}.before-file .file-symbol{transform:rotate(var(--tilt,0deg))}.before-file>span:last-child{font-size:9px;color:#91859c;margin-top:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drop-prompt{border:1px dashed #d6cedf;border-radius:13px;padding:16px;text-align:center;background:#f7f5fa;margin-top:25px}.drop-prompt-icon{display:none}.drop-prompt p{font-size:12px;color:#9d8ba9;line-height:1.5}.drop-prompt .text-link{font-size:11px;min-height:29px;margin-top:4px;color:#8f73ad}.drop-prompt .text-link>span{font-size:17px}.groups-placeholder{min-height:285px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a1a1a6}.groups-placeholder img{width:110px;height:100px;object-fit:contain;opacity:.7;filter:grayscale(.15);margin-bottom:12px}.groups-placeholder p{font-size:13px}.groups-placeholder>span{font-size:11px;display:block;margin-top:7px;color:#b0a8b9}.group-results{display:grid;gap:12px}.result-group{border:1px solid #e5deed;border-radius:11px;background:#faf8fc;padding:13px 15px;animation:group-in .35s ease both}.result-group:nth-child(2){animation-delay:.04s}.result-group:nth-child(3){animation-delay:.08s}.group-heading{display:flex;align-items:center;gap:8px}.group-heading .tiny-folder{transform:scale(.65);margin-left:-4px;margin-right:-3px;flex-shrink:0}.group-heading h5{font-size:12px;font-weight:550;margin:0;color:#685773}.group-heading>span:last-child{margin-left:auto;font-size:10px;color:#ad9cbb}.group-file-list{display:flex;gap:5px 7px;flex-wrap:wrap;margin-top:11px}.group-file-list span{font-size:9px;color:#9d8ba9;line-height:1.7;background:#f1ecf7;padding:2px 6px;border-radius:4px}.group-basis{font-size:9px;color:#b19fbd;margin-top:8px;line-height:1.6}.organizer-footer{display:flex;justify-content:space-between;gap:25px;align-items:center;padding:20px 30px;border-top:1px solid #e5e5e9;background:#f5f5f7}.organizer-footer>p{font-size:11px;color:#86868b;line-height:1.8;max-width:490px}.organizer-footer>div{display:flex;gap:10px;flex-shrink:0}.organizer-footer .button{min-height:38px;font-size:12px;padding:0 19px}.organize-caption{margin-top:22px;font-size:11px;line-height:1.8;color:#77777f;text-align:center}.organized-folders{grid-template-columns:1fr!important;gap:13px!important;align-content:start}.organized-folder{display:flex;align-items:center;gap:14px;padding:17px 16px;border:1px solid #e2dbe9;border-radius:12px;background:#f3eff8;animation:group-in .3s ease}.organized-folder .file-symbol{margin:4px 0 0;transform:scale(.85);flex-shrink:0}.organized-folder strong{font-size:12px;font-weight:550;color:#705a81}.organized-folder p{font-size:10px;color:#a28bb1;margin-top:5px}.organizer.is-applied .before-pane{background:#faf7fd}.organizer.is-applied .after-pane{background:#fff}.organizer.is-applied .result-group{border-color:#c9dcd3;background:#f7faf8}.organizer.is-applied .group-basis{color:#789b88}.principle-section{padding:125px 0 80px}.principle-heading{display:flex;align-items:end;justify-content:space-between;gap:40px}.principle-heading>p{font-size:18px;line-height:1.8;color:#86868b;margin-bottom:3px}.principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:45px;margin-top:70px}.principle-grid article{border-top:1px solid #d2d2d7;padding-top:25px}.principle-icon{display:block;width:36px;height:36px;color:#86868b;margin-bottom:22px}.principle-icon svg{width:32px;height:32px;stroke-width:1.3}.principle-grid h3{font-size:20px;font-weight:550;letter-spacing:-.5px;margin-bottom:12px}.principle-grid p{font-size:14px;color:#86868b;line-height:1.9}.control-note{margin-top:60px;padding:28px 35px;border-radius:18px;display:flex;gap:22px;align-items:center;background:#f5f5f7}.control-symbol{width:32px;height:32px;border:1px solid #b8b8bf;border-radius:50%;color:#86868b;display:grid;place-items:center;flex-shrink:0;font-size:16px}.control-note h3{font-size:17px;font-weight:550;letter-spacing:-.3px;margin-bottom:8px}.control-note p{font-size:13px;line-height:1.8;color:#86868b;max-width:900px}.hardware-disclosure{border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;margin-top:35px}.hardware-disclosure summary{display:flex;gap:20px;align-items:center;min-height:75px;cursor:pointer;list-style:none;font-size:16px;font-weight:500}.hardware-disclosure summary::-webkit-details-marker{display:none}.concept-label{font-size:11px;font-weight:400;color:#86868b;margin-left:auto}.hardware-disclosure summary i{font-style:normal;font-weight:300;font-size:20px;color:#86868b;transition:transform .2s}.hardware-disclosure[open] summary i{transform:rotate(45deg)}.hardware-content{display:grid;grid-template-columns:1fr 280px;gap:60px;padding:30px 40px 50px;align-items:center}.hardware-content h3{font-size:25px;font-weight:550;letter-spacing:-.6px;margin-bottom:18px}.hardware-content p{font-size:15px;color:#86868b;line-height:1.8}.mini-device{width:220px;background:linear-gradient(140deg,#ebe9ed,#c5c0cc);border:1px solid #e7e2ec;border-radius:25px;padding:15px;transform:perspective(1000px) rotateY(-10deg) rotateX(6deg) rotateZ(-4deg);box-shadow:8px 20px 0 -8px #9a92a7,0 30px 40px #62546d20;position:relative}.mini-device-screen{border:5px solid #443b4e;background:#18131f;color:#cec0dc;border-radius:13px;padding:10px;text-align:center;min-height:130px;overflow:hidden}.mini-device-screen img{width:55px;height:50px;object-fit:contain;margin:0 auto}.mini-device-screen>span{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.mini-device-screen small{font-size:9px;color:#8d779f;display:block;margin-top:6px}.mini-device>button{width:49px;height:49px;border-radius:50%;background:repeating-conic-gradient(#b8adca 0deg 2deg,#dcd2e8 2deg 6deg);box-shadow:0 4px 4px #887e9660;position:relative;margin:16px 0 3px 4px}.mini-device>button:before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(135deg,#f5edf9,#c8bad7)}.mini-device>button:after{content:"";position:absolute;width:2px;height:8px;top:11px;left:24px;background:#a490b5;border-radius:2px}.device-wordmark{position:absolute;bottom:30px;right:22px;font-size:10px;letter-spacing:2px;color:#a99bb3}.closing{text-align:center;background:#f5f5f7;padding:75px 0 90px}.closing>.wrap>img{width:115px;height:105px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 8px 20px #a18bc52b)}.closing h2{font-size:clamp(40px,4.4vw,64px);letter-spacing:-2.7px;line-height:1.15;font-weight:650}.closing p{font-size:20px;color:#86868b;margin-top:25px}.closing .hero-links{margin-top:26px}.site-footer{background:#f5f5f7;font-size:11px;color:#86868b;padding:0 0 30px}.footer-top{border-top:1px solid #d2d2d7;display:flex;align-items:center;gap:22px;padding:28px 0 22px}.footer-top .wordmark{font-size:21px;color:#6e6e73}.footer-top p{font-size:12px}.footer-top>button{margin-left:auto;background:none;color:#86868b;font-size:11px;padding:7px 0}.footer-bottom{display:flex;justify-content:space-between;gap:20px;line-height:1.8}.footer-bottom>div{display:flex;gap:22px}.footer-bottom a:hover{text-decoration:underline;text-underline-offset:3px}dialog{width:min(520px,calc(100vw - 36px));border:1px solid #e3e3e8;border-radius:24px;background:#fbfbfd;color:#1d1d1f;padding:30px;box-shadow:0 30px 100px #0004}dialog::backdrop{background:#0005;backdrop-filter:blur(8px)}dialog>header{display:flex;align-items:start;justify-content:space-between;gap:20px}.dialog-eyebrow{font-size:13px;color:#86868b}dialog h2{font-size:27px;letter-spacing:-1px;line-height:1.3;margin-top:8px}.close-dialog{width:32px;height:32px;border-radius:50%;background:#e8e8ed;color:#86868b;font-size:22px;flex-shrink:0}.dialog-version{margin:22px 0 16px;font-size:12px!important;color:#86868b}dialog p{font-size:14px;color:#6e6e73;line-height:1.9}dialog dl{display:grid;grid-template-columns:64px 1fr;gap:15px;font-size:13px;line-height:1.8;margin:25px 0}dialog dt{color:#86868b}dialog dd{margin:0;color:#6e6e73}dialog .text-link{font-size:14px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;z-index:200;background:#29272de8;border:1px solid #ffffff30;backdrop-filter:blur(12px);box-shadow:0 10px 35px #0002;border-radius:14px;max-width:min(600px,calc(100vw - 30px));padding:13px 22px;font-size:13px;line-height:1.7;color:#fff;text-align:center;transition:opacity .2s,transform .2s}.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.dragging-source{opacity:.55}.bound-agent img.bind-pop{animation:bind-pop .4s cubic-bezier(.2,.7,.3,1)}@keyframes bind-pop{0%{transform:translateY(-6px) scale(.85);opacity:.5}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes group-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1600px){.wrap,.nav-content{width:min(1280px,calc(100% - 120px))}.desktop{height:625px}.finder{height:440px}.context-panel{height:455px}.file-item{min-height:92px}.hero h1{font-size:86px}}
+@media(max-width:1050px){.wrap,.nav-content{width:calc(100% - 48px)}.nav-product{display:none}.site-nav nav{gap:22px}.hero{padding-top:50px}.hero h1{font-size:68px}.finder{grid-template-columns:105px 1fr;width:59.5%}.finder-sidebar{padding:13px 7px}.sidebar-item{font-size:10px;gap:5px;padding:0 4px}.sidebar-item svg{width:13px;height:13px}.context-panel{width:32.5%;right:3%}.context-header{padding:14px 11px 11px}.bound-agent img{width:36px}.bound-agent strong{font-size:10px}.context-eyebrow{font-size:8px}.context-content{padding:14px}.context-row{grid-template-columns:44px 1fr;gap:6px;font-size:10px}.context-footer{padding:10px}.context-footer>span{font-size:8px}.context-footer button{font-size:9px}.file-item .file-name{font-size:8px}.finder-toolbar{padding:0 11px;gap:9px}.finder-toolbar h2{font-size:11px}.finder-reset{font-size:9px;padding:5px 7px}.finder-navigation{font-size:20px;letter-spacing:2px}.finder-bottom{font-size:8px;padding:0 9px}.context-story{gap:35px;padding:45px}.story-copy h3{font-size:27px}.timeline-card{padding:22px}.folder-layout{gap:45px;grid-template-columns:1fr 1fr}.folder-copy h2{font-size:46px}.folder-copy>p:not(.section-title){font-size:17px}.orbit-item{font-size:9px;padding:9px 10px}.orbit-one{left:0}.orbit-two{right:-10px}.organizer-top{padding:0 24px}.organizer-rulebar{padding:17px 24px;gap:14px}.rule-description{display:none}.organizer-body>section{padding:24px}.organizer-body>section>header{display:block}.organizer-body>section>header>span{display:block;margin-top:7px}.before-files{gap:22px 8px}.organizer-footer{padding:19px 24px}.organizer-footer>p{font-size:10px}.organizer-footer .button{font-size:11px;padding:0 15px}.principle-heading{display:block}.principle-heading>p{margin-top:25px}.principle-grid{gap:26px}.principle-grid p{font-size:13px}.hardware-content{padding-left:0;padding-right:0;gap:30px}.desktop-system-label{font-size:8px}}
+@media(max-width:680px){
+html{scroll-padding-top:73px}.wrap,.nav-content{width:calc(100% - 32px)}.site-nav{height:56px}.nav-content{gap:10px}.wordmark{font-size:24px}.site-nav nav{gap:12px}.site-nav nav>a:not(.button){display:none}.site-nav .button.small{min-height:32px;font-size:11px;padding:0 14px}.version-link{font-size:10px;padding:5px 8px}.hero{padding:42px 0 24px}.product-name{font-size:19px;margin-bottom:16px}.hero h1{font-size:46px;line-height:1.1;letter-spacing:-2.3px}.hero-description{font-size:16px;line-height:1.8;margin-top:23px;letter-spacing:-.3px}.hero-links{gap:22px;margin-top:24px}.hero-links .button{min-height:43px;font-size:14px;padding:0 22px}.hero-links .text-link{font-size:14px}.product-stage{margin-top:34px;width:calc(100% - 20px)}.desktop{height:925px;border-radius:15px;box-shadow:0 20px 45px #34334416}.mac-menubar{height:27px;padding:0 11px;font-size:9px}.menu-left{gap:12px}.menu-left .optional{display:none}.menu-right{gap:8px;font-size:8px}.apple-mark{font-size:15px}.notch-agent{min-width:135px;height:38px;border-radius:0 0 14px 14px;padding:0 10px;gap:6px}.notch-agent img{width:29px;height:30px}.notch-label{font-size:9px}.notch-handle{font-size:13px;margin-left:4px}.camera-dot{width:4px;height:4px;margin-right:1px}.desktop-intro{left:13px;right:13px;top:53px;font-size:9px;gap:6px}.desktop-intro>#agent-state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:205px}.sample-tag{font-size:8px;padding:3px 6px}.finder{left:11px;right:11px;width:auto;top:83px;height:365px;grid-template-columns:46px 1fr;border-radius:10px}.finder-sidebar{padding:12px 4px}.window-controls{gap:3px;margin:0 0 17px 0}.window-controls button{width:8px;height:8px}.sidebar-label{font-size:0;line-height:0;margin:16px 7px 9px;border-top:1px solid #d9d0e2}.sidebar-item{height:38px;justify-content:center;padding:0}.sidebar-item>span{display:none}.sidebar-item svg{width:18px;height:18px}.sidebar-agent-hint{margin:30px 0 0}.sidebar-agent-hint p{display:none}.sidebar-agent-hint img{width:35px;height:35px;margin:auto}.finder-toolbar{height:44px;min-height:44px;padding:0 9px;gap:7px}.finder-navigation{font-size:20px;letter-spacing:0}.finder-navigation span{margin-left:3px}.finder-toolbar h2{font-size:12px}.finder-reset{font-size:9px;padding:5px 6px}.breadcrumb{font-size:9px;padding:10px 9px 6px}.file-grid{padding:3px 6px 8px;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr))}.file-item{min-height:83px;padding:7px 3px}.file-item .file-name{font-size:9px;margin-top:7px}.file-symbol{width:27px;height:34px}.file-symbol>span{font-size:7px;padding:3px}.file-symbol.is-folder{width:34px;height:27px}.finder-bottom{font-size:8px;padding:0 8px;min-height:25px;height:25px;gap:5px}.context-panel{left:11px;right:11px;width:auto;top:465px;height:369px;border-radius:13px;background:#fcfbfe}.context-header{padding:12px 14px 9px}.bound-agent img{width:43px;height:39px}.bound-agent strong{font-size:12px}.context-eyebrow{font-size:9px}.lock-button{font-size:10px;min-height:32px;padding:6px 12px}.context-tabs{padding:0 13px}.context-tabs button{font-size:11px;padding:9px 3px}.context-content{padding:14px 16px}.context-content h3{font-size:15px;margin-bottom:9px}.context-content .summary-copy{font-size:12px;line-height:1.8;margin-bottom:12px}.context-row{font-size:11px;grid-template-columns:58px 1fr;gap:9px}.context-fields{gap:9px}.task-pill{font-size:10px}.context-evidence{font-size:10px;margin-top:11px;padding-top:9px}.context-footer{min-height:38px;padding:8px 14px}.context-footer>span{font-size:9px}.context-footer button{font-size:10px;min-height:25px}.context-history time{font-size:9px}.context-history h4{font-size:11px}.context-history p{font-size:10px}.related-file{font-size:11px}.version-row p{font-size:11px}.dock{bottom:17px;height:59px;border-radius:16px;padding:8px 10px 6px;gap:8px}.dock button,.dock button img{width:38px;height:38px}.dock-divider{height:33px}.folder-dock{width:34px;height:28px;margin-top:6px}.desktop-system-label{display:none}.stage-caption{padding:17px 5px 0;font-size:10px;align-items:start}.stage-caption>span{gap:6px;max-width:230px;line-height:1.7}.stage-caption button{font-size:10px;min-height:24px;white-space:nowrap;padding-top:0}.desktop-drop-zone{inset:76px 10px 82px;padding:25px}.desktop-drop-zone strong{font-size:21px;line-height:1.5}.desktop-drop-zone>span:last-child{font-size:13px}.intro-section{padding:73px 0}.section-title{font-size:15px;margin-bottom:14px}.section-heading h2,.folder-copy h2,.principle-heading h2{font-size:37px;letter-spacing:-1.8px;line-height:1.18}.section-description{font-size:16px;line-height:1.85;margin-top:22px}.desktop-only{display:none}.context-story{margin-top:35px;border-radius:21px;grid-template-columns:1fr;gap:35px;padding:30px 22px}.story-label{font-size:12px}.story-copy h3{font-size:26px;line-height:1.35;margin-top:12px}.story-points{margin-top:24px}.story-points button{padding:17px 24px 17px 0}.story-points button>span{font-size:16px}.story-points button p{font-size:13px;line-height:1.75;max-width:235px}.timeline-card{padding:22px 20px;border-radius:16px}.timeline-card>header strong{font-size:12px}.timeline p{font-size:11px}.timeline h4{font-size:13px}.record-note{font-size:10px}.folder-section{padding:40px 0 65px}.folder-layout{grid-template-columns:1fr;gap:18px}.folder-visual{min-height:350px;grid-row:2}.folder-orbit{height:360px;margin-top:0}.folder-copy{padding-top:15px}.folder-copy>p:not(.section-title){font-size:16px;line-height:1.85;margin-top:22px}.folder-copy .text-link{font-size:15px}.large-folder{width:190px;height:140px;top:46%}.large-folder>img{width:120px;top:-55px}.large-folder>strong{font-size:18px;bottom:32px;left:24px}.orbit-one{top:26px;left:0}.orbit-two{top:128px;right:-3px}.orbit-three{bottom:65px;left:0}.orbit-item{font-size:9px;padding:8px 9px;gap:7px}.document-symbol{width:23px;height:29px}.folder-summary{font-size:10px;bottom:8px;padding:9px 13px}.organize-section{padding:70px 0 55px}.organize-section .section-heading h2{font-size:42px;letter-spacing:-2px}.organize-section .section-description{font-size:16px;line-height:1.85}.organizer{margin-top:35px;border-radius:17px}.organizer-top{height:83px;padding:0 16px;gap:10px;flex-wrap:wrap;position:relative}.organizer-title{gap:8px}.organizer-title h3{font-size:13px}.organizer-title>div>span{font-size:9px}.tiny-folder{width:23px;height:18px}.organizer-agent{min-height:39px;gap:5px;padding:0 10px 0 3px;font-size:10px;margin-left:auto}.organizer-agent img{width:33px;height:33px}.organizer-agent i{font-size:13px}.organizer-top .plain-button{position:absolute;right:17px;bottom:-32px;min-height:27px;font-size:9px;z-index:2;padding:0}.organizer-rulebar{padding:13px 16px;display:block;position:relative}.organizer-rulebar>span:first-child{font-size:10px;display:block;margin-bottom:10px}.segmented-control{width:100%;justify-content:space-between}.segmented-control button{flex:1;min-width:0;min-height:33px;padding:0 10px;font-size:12px}.organizer-body{grid-template-columns:1fr}.organizer-body>section{padding:22px 18px}.before-pane{border-right:0;border-bottom:1px solid #e5e5e9}.organizer-body>section>header{margin-bottom:19px;display:flex;gap:10px}.organizer-body h4{font-size:13px}.organizer-body>section>header>span{font-size:9px;margin:0}.before-files{min-height:180px;gap:23px 10px;padding-top:6px}.before-file>span:last-child{font-size:8px;margin-top:8px}.drop-prompt{margin-top:22px;padding:13px 9px}.drop-prompt p{font-size:12px}.drop-prompt .text-link{font-size:11px;min-height:33px}.groups-placeholder{min-height:230px}.groups-placeholder img{width:95px;height:87px}.groups-placeholder p{font-size:12px}.groups-placeholder>span{font-size:10px}.group-results{gap:10px}.result-group{padding:12px}.group-heading h5{font-size:12px}.group-file-list span{font-size:9px}.group-basis{font-size:9px}.organizer-footer{display:block;padding:18px}.organizer-footer>p{font-size:11px;line-height:1.9;min-height:37px}.organizer-footer>div{margin-top:14px;justify-content:end}.organizer-footer .button{font-size:12px;min-height:40px;padding:0 19px}.organize-caption{font-size:10px;line-height:1.9;padding:0 8px;margin-top:18px}.organized-folders{min-height:200px;gap:10px!important}.organized-folder{padding:13px}.organized-folder strong{font-size:12px}.organized-folder p{font-size:10px}.principle-section{padding:75px 0 55px}.principle-heading>p{font-size:16px;line-height:1.85;margin-top:23px}.principle-grid{grid-template-columns:1fr 1fr;gap:30px 25px;margin-top:38px}.principle-grid article{padding-top:21px}.principle-icon{margin-bottom:17px}.principle-grid h3{font-size:20px}.principle-grid p{font-size:14px;line-height:1.9}.control-note{padding:24px 20px;gap:13px;align-items:start;margin-top:35px;border-radius:16px}.control-symbol{width:25px;height:25px;font-size:13px;margin-top:1px}.control-note h3{font-size:15px;line-height:1.7}.control-note p{font-size:13px;line-height:1.9}.hardware-disclosure{margin-top:25px}.hardware-disclosure summary{min-height:82px;display:grid;grid-template-columns:1fr 20px;gap:5px 10px;padding:18px 0;font-size:15px}.concept-label{margin:0;font-size:10px;grid-column:1;grid-row:2}.hardware-disclosure summary i{grid-column:2;grid-row:1/3;font-size:20px}.hardware-content{grid-template-columns:1fr;gap:30px;padding:22px 5px 40px}.hardware-content h3{font-size:22px;line-height:1.4}.hardware-content p{font-size:15px;line-height:1.8}.mini-device{margin:0 auto}.closing{padding:50px 0 60px}.closing>.wrap>img{width:100px;height:90px;margin-bottom:18px}.closing h2{font-size:40px;letter-spacing:-1.8px}.closing p{font-size:16px;margin-top:22px}.closing .hero-links{gap:18px}.closing .hero-links .button{font-size:13px;padding:0 18px}.closing .hero-links .text-link{font-size:13px}.footer-top{padding:22px 0 18px;gap:14px;flex-wrap:wrap}.footer-top .wordmark{font-size:22px}.footer-top p{font-size:10px}.footer-top>button{font-size:9px}.footer-bottom{font-size:9px;display:block;line-height:1.9}.footer-bottom>div{margin-top:8px;gap:20px}.site-footer{padding-bottom:25px}dialog{padding:24px}dialog h2{font-size:24px}.dialog-version{font-size:12px}dialog p{font-size:14px}.toast{font-size:12px;padding:12px 18px;border-radius:13px;bottom:16px}.file-symbol>span{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+.file-preview{display:flex;align-items:center;justify-content:space-between;border:1px solid #eee6f3;border-radius:9px;background:linear-gradient(120deg,#f8f5fc,#f1edf8);padding:8px 11px;margin-bottom:13px;min-height:59px}.preview-graphic{display:flex;gap:11px;align-items:center;min-width:0}.preview-graphic>img{width:58px;height:44px;object-fit:contain}.preview-graphic .file-symbol{width:25px;height:31px;margin:0}.preview-graphic .file-symbol>span{font-size:6px}.preview-type{font-size:11px;color:#9e8bae}.preview-caption{font-size:8px;color:#b7a5c4;white-space:nowrap}.file-item.drop-over{box-shadow:inset 0 0 0 2px #b899d8;background:#e6daf4}.principle-grid p,.control-note p,.hardware-content p{color:#6e6e73}.record-note{color:#817987}.stage-caption,.stage-caption button{color:#737378}.context-history p,.version-row p{color:#7d658b}.group-file-list span{color:#806790}.group-basis{color:#897296}.before-file>span:last-child{color:#78678a}.organizer-footer>p{color:#717176}.story-points button p{color:#76767b}.timeline p{color:#796787}.folder-summary{color:#79648d}
+@media(max-width:680px){.preview-type{font-size:11px}.preview-caption{font-size:8px}.file-preview{min-height:51px;padding:6px 10px;margin-bottom:12px}.preview-graphic>img{width:48px;height:37px}.context-fields{margin:0}.preview-graphic .file-symbol{width:22px;height:28px}}
+/* Final readability pass for the interactive product surfaces. */
+@media(min-width:681px){.file-item .file-name{font-size:11px}.context-panel{height:444px}.bound-agent strong{font-size:13px}.context-row{font-size:12px}.context-content .summary-copy{font-size:13px}.context-evidence{font-size:11px}.context-footer button{font-size:11px}.context-footer>span{font-size:10px}.context-tabs button{font-size:12px}.version-row p,.context-history p{font-size:12px}.context-history h4{font-size:12px}.context-history time{font-size:10px}.related-file{font-size:12px}}
+.context-fields{margin:0;gap:10px}.before-file>span:last-child{font-size:11px}.group-heading h5{font-size:14px}.group-heading>span:last-child{font-size:11px}.group-file-list span{font-size:11px}.group-basis{font-size:10px}.organized-folder strong{font-size:14px}.organized-folder p{font-size:11px}.organizer-footer>p{font-size:12px}.organizer-body>section>header>span{font-size:11px}.organizer-body h4{font-size:14px}.timeline p{font-size:13px}.timeline h4{font-size:14px}.timeline time{font-size:11px}.timeline-card>header strong{font-size:13px}.timeline-card>header>div>span{font-size:11px}.evidence-label{font-size:10px}.record-note{font-size:11px}.story-points button p{font-size:14px}.rule-description{font-size:12px}.organize-caption{color:#a1a1a6}
+@media(max-width:1050px) and (min-width:681px){.file-item .file-name{font-size:9px}.context-row{font-size:11px}.bound-agent strong{font-size:11px}.context-content .summary-copy{font-size:12px}.context-evidence{font-size:10px}}
+@media(max-width:680px){.before-file>span:last-child{font-size:9px}.group-heading h5{font-size:13px}.group-heading>span:last-child{font-size:11px}.group-file-list span{font-size:10px}.group-basis{font-size:10px}.organizer-body>section>header>span{font-size:10px}.organizer-footer>p{font-size:12px}.timeline p{font-size:12px}.timeline h4{font-size:14px}.timeline time{font-size:10px}.record-note{font-size:10px}.story-points button p{font-size:14px}.organized-folder strong{font-size:13px}.organized-folder p{font-size:11px}.context-content .summary-copy{font-size:13px}.context-row{font-size:12px}.context-footer button{font-size:11px}.context-content{scrollbar-width:thin}.context-tabs button{min-height:37px;font-size:12px}.segmented-control button{min-height:38px}.context-panel{height:380px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#experience">跳到交互体验</a>
+<header class="site-nav"><div class="nav-content"><a class="wordmark" href="#home" aria-label="LEEF 首页">LEEF</a><span class="nav-product">文件与文件夹智能体</span><nav aria-label="主要导航"><a href="#context">理解情境</a><a href="#organize">智能整理</a><a href="#principle">工作原理</a><button class="version-link" data-open-version>V2.0</button><a class="button small" href="#experience">体验 LEEF</a></nav></div><div class="reading-progress" aria-hidden="true"></div></header>
+<main id="home">
+<section class="hero">
+  <div class="hero-copy"><p class="product-name">LEEF</p><h1>你的文件，<br>从此自带智能。</h1><p class="hero-description">悬停，读懂每份文件的工作情境。<br>拖动，让文件按任务、时间或内容各归其位。</p><div class="hero-links"><a class="button" href="#experience">亲手体验</a><a class="text-link" href="#organize">试试智能整理 <span aria-hidden="true">›</span></a></div></div>
+  <div class="product-stage wrap" id="experience">
+    <div class="desktop" aria-label="LEEF macOS 桌面交互样机">
+      <div class="desktop-wallpaper"></div>
+      <div class="mac-menubar"><div class="menu-left"><span class="apple-mark" aria-hidden="true"></span><strong>Finder</strong><span>文件</span><span class="optional">编辑</span><span class="optional">显示</span></div><div class="menu-right"><span aria-hidden="true">⌁</span><span class="menu-clock">11月17日 10:24</span></div></div>
+      <button class="notch-agent agent-drag-source" draggable="true" aria-label="LEEF 在刘海区待命，拖入文件夹开始整理" title="拖动 LEEF 到文件夹"><span class="camera-dot"></span><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt="LEEF 智能体"><span class="notch-label">LEEF</span><span class="notch-handle" aria-hidden="true">⠿</span></button>
+      <div class="desktop-intro"><span class="live-dot"></span><span id="agent-state">在状态栏待命，等待你的关注。</span><span class="sample-tag">示例工作空间</span></div>
+      <section class="finder" aria-label="示例文件窗口">
+        <aside class="finder-sidebar"><div class="window-controls"><button data-window="close" aria-label="收起文件窗口"></button><button data-window="minimize" aria-label="最小化文件窗口"></button><button data-window="restore" aria-label="聚焦文件窗口"></button></div><p class="sidebar-label">个人收藏</p><button class="sidebar-item selected" data-file-filter="all"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v5l3 2"></path></svg><span>最近使用</span></button><button class="sidebar-item" data-file-filter="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg><span>下载</span></button><p class="sidebar-label">任务空间</p><button class="sidebar-item" data-file-filter="robot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3z"></path></svg><span>机器人设计</span></button><button class="sidebar-item" data-file-filter="leef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3z"></path></svg><span>LEEF 视觉</span></button><div class="sidebar-agent-hint"><img src="assets/shared/b896932a460f331adea159dfcaa2431a.png" alt=""><p>你关注的文件，<br>就是此刻的工作。</p></div></aside>
+        <div class="finder-main"><header class="finder-toolbar"><div class="finder-navigation" aria-hidden="true">‹ <span>›</span></div><h2 id="finder-title">最近使用</h2><button class="finder-reset" aria-label="显示全部示例文件">显示全部</button></header><div class="breadcrumb">个人空间 <span>›</span> <span id="finder-path">最近使用</span></div><div class="file-grid" id="file-grid" aria-label="选择文件或文件夹"></div><div class="finder-bottom"><span id="file-count">9 个项目</span><span>悬停查看情境，点击锁定</span></div></div>
+      </section>
+      <aside class="context-panel" aria-label="当前文件的智能体"><header class="context-header"><div class="bound-agent"><img id="bound-agent-image" src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt="绑定当前文件的 LEEF"><div><span class="context-eyebrow">LEEF 情境预览</span><strong id="bound-file">交互方案_v3.fig</strong></div></div><button id="lock-button" class="lock-button" aria-pressed="false">锁定</button></header><div class="context-tabs" role="tablist" aria-label="文件情境维度"><button role="tab" aria-selected="true" data-context-tab="overview" id="tab-overview" aria-controls="context-content">情境</button><button role="tab" aria-selected="false" data-context-tab="versions" id="tab-versions" aria-controls="context-content" tabindex="-1">版本</button><button role="tab" aria-selected="false" data-context-tab="history" id="tab-history" aria-controls="context-content" tabindex="-1">记录</button><button role="tab" aria-selected="false" data-context-tab="relations" id="tab-relations" aria-controls="context-content" tabindex="-1">关联</button></div><div id="context-content" class="context-content" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div><div class="context-footer"><span>情境记录 · 示例</span><button id="organize-current">整理所在文件夹 <span aria-hidden="true">›</span></button></div></aside>
+      <button class="desktop-drop-zone" id="desktop-drop-zone" aria-label="将 LEEF 拖到这里，整理文件夹"><span class="drop-symbol">＋</span><strong>放在这里，生成整理预览</strong><span>按任务、时间或内容分组</span></button>
+      <div class="dock" aria-label="桌面 Dock"><button data-dock="finder" class="running" aria-label="Finder"><img src="assets/shared/00973294c1c5257f469a90887dd9183f.png" alt=""></button><button data-dock="context" aria-label="查看来源情境"><img src="assets/shared/a4d0b1837bd4d20e95a3d918c0abb027.png" alt=""></button><button data-dock="history" aria-label="查看使用记录"><img src="assets/shared/ac76775c7c65bf8a741122e1824daf88.png" alt=""></button><span class="dock-divider"></span><button data-dock="leef" class="leef-dock" aria-label="LEEF 回到待命状态"><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt=""></button><button data-dock="organize" aria-label="智能整理"><span class="folder-dock"><i></i></span></button></div>
+      <span class="desktop-system-label">macOS 27 交互样机</span>
+    </div>
+    <div class="stage-caption"><span><span class="caption-dot"></span> 从刘海区出发，与你关注的文件绑定。</span><button id="reset-experience">还原体验</button></div>
+  </div>
+</section>
+<section class="intro-section wrap" id="context"><div class="section-heading"><p class="section-title">理解情境</p><h2>记得文件。<br>也记得当时的你。</h2><p class="section-description">一份文件的价值，藏在它被保存、修改和使用的过程里。<br class="desktop-only">LEEF 将这些线索留在文件身边，让你看得见，也判断得了。</p></div><div class="context-story"><div class="story-copy"><span class="story-label">从保存，到再次打开</span><h3>那些容易忘记的事，<br>有迹可循。</h3><div class="story-points"><button data-story-file="image"><span>来源与保存</span><p>从哪个网页下载？当时为什么保存？</p><b aria-hidden="true">↗</b></button><button data-story-file="fig"><span>版本与变化</span><p>现在第几版？这次迭代改了哪里？</p><b aria-hidden="true">↗</b></button><button data-story-file="notes"><span>任务与使用</span><p>用在哪个项目？上次何时打开、用了多久？</p><b aria-hidden="true">↗</b></button></div></div><div class="timeline-card"><header><span class="small-file-icon">PNG</span><div><strong>IMG_2048.png</strong><span>一张参考图的情境记录</span></div><span class="record-badge">示例</span></header><ol class="timeline"><li><time>11 月 12 日 · 15:21</time><h4>从 Pinterest 保存</h4><p>网页主题：机器人造型参考。<br>保存时正在查看「机器人交互方案」。</p><span class="evidence-label">来源记录</span></li><li><time>11 月 12 日 · 15:23</time><h4>关联到「机器人设计」</h4><p>你确认了所属任务，图片与需求笔记建立关联。</p><span class="evidence-label confirmed">用户确认</span></li><li><time>11 月 16 日 · 10:42</time><h4>再次用于方案迭代</h4><p>与交互方案 v3 一起打开，记录本次使用 12 分钟。</p><span class="evidence-label">使用记录</span></li></ol><p class="record-note">日期、任务和时长均为演示数据。</p></div></div></section>
+<section class="folder-section"><div class="wrap folder-layout"><div class="folder-visual"><div class="folder-orbit"><div class="orbit-item orbit-one"><span class="document-symbol purple">FIG</span><span>交互方案_v3.fig</span></div><div class="orbit-item orbit-two"><span class="document-symbol blue">PNG</span><span>IMG_2048.png</span></div><div class="orbit-item orbit-three"><span class="document-symbol gray">MD</span><span>需求记录.md</span></div><div class="large-folder"><span></span><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt="与文件夹绑定的 LEEF"><strong>机器人设计</strong></div><div class="folder-summary"><span class="live-dot"></span>4 份资料，1 个任务，完整关联。</div></div></div><div class="folder-copy"><p class="section-title">文件夹，也有自己的智能体</p><h2>从一份资料，<br>看到整个任务。</h2><p>关注一个文件夹，LEEF 汇总其中的资料、版本与使用记录。哪份方案是当前版本，哪些素材服务于同一任务，都有线索可以查看。</p><button class="text-link" id="explore-folder">查看文件夹情境 <span aria-hidden="true">›</span></button></div></div></section>
+<section class="organize-section" id="organize"><div class="wrap"><div class="section-heading centered"><p class="section-title">智能整理</p><h2>拖一下。<br>让文件各归其位。</h2><p class="section-description">把智能体拖入文件区，选择整理依据。<br>先看分组结果，再确认归置。每次整理，都可以撤销。</p></div>
+<div class="organizer" id="organizer"><header class="organizer-top"><div class="organizer-title"><span class="tiny-folder"></span><div><h3>整理工作空间</h3><span>8 份示例文件</span></div></div><button class="organizer-agent agent-drag-source" draggable="true" aria-label="拖动 LEEF 到下方文件区，生成整理预览"><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt=""><span>拖动 LEEF</span><i aria-hidden="true">⠿</i></button><button id="reset-organizer" class="plain-button">还原示例</button></header><div class="organizer-rulebar"><span>整理依据</span><div class="segmented-control" role="group" aria-label="整理分类依据"><button class="active" data-group-rule="task" aria-pressed="true">按任务</button><button data-group-rule="time" aria-pressed="false">按时间</button><button data-group-rule="content" aria-pressed="false">按内容</button></div><span class="rule-description" id="rule-description">依据任务关联与确认记录</span></div><div class="organizer-body"><section class="before-pane" id="organizer-drop"><header><h4 id="before-title">整理前</h4><span id="before-subtitle">资料散落在同一个位置</span></header><div id="before-files" class="before-files"></div><div class="drop-prompt" id="drop-prompt"><span class="drop-prompt-icon">＋</span><p>把 LEEF 拖到这片文件区</p><button class="text-link" id="start-organizing">或点击生成整理预览 <span aria-hidden="true">›</span></button></div></section><section class="after-pane"><header><h4 id="after-title">整理预览</h4><span id="after-subtitle">选择依据，看见文件之间的关系</span></header><div class="groups-placeholder" id="groups-placeholder"><img src="assets/shared/b896932a460f331adea159dfcaa2431a.png" alt="待命中的 LEEF"><p>准备好，让文件有序起来。</p><span>分组结果会显示在这里。</span></div><div id="group-results" class="group-results" hidden></div></section></div><footer class="organizer-footer"><p id="organize-status" role="status">拖动智能体，或点击生成预览。此体验仅整理示例文件。</p><div><button id="undo-organize" class="button secondary" hidden>撤销整理</button><button id="confirm-organize" class="button" disabled>确认整理</button></div></footer></div><p class="organize-caption">任务、时间、内容，三种整理视角。原型中所有变化都发生在示例工作空间。</p>
+</div></section>
+<section class="principle-section wrap" id="principle"><div class="principle-heading"><h2>理解情境，<br>成为整理的依据。</h2><p>文件、记录与任务持续关联。LEEF 呈现依据、提出分组，<br class="desktop-only">你保留判断，也保留调整的空间。</p></div><div class="principle-grid"><article><span class="principle-icon"><svg viewBox="0 0 32 32"><path d="M8 4h12l5 5v19H8zM20 4v7h6M12 16h9m-9 5h7"></path></svg></span><h3>记录情境</h3><p>保留下载、保存、版本与使用过程中的线索。</p></article><article><span class="principle-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"></circle><circle cx="5" cy="5" r="2"></circle><circle cx="27" cy="6" r="2"></circle><circle cx="6" cy="27" r="2"></circle><path d="m7 7 6 6m6 0 6-5M9 24l5-5"></path></svg></span><h3>关联任务</h3><p>连接文件、文件夹与工作任务，保留关联依据。</p></article><article><span class="principle-icon"><svg viewBox="0 0 32 32"><path d="M5 6h22v17H16l-6 5v-5H5zM10 12h12m-12 5h8"></path></svg></span><h3>呈现依据</h3><p>预览内容，查看记录，区分来源线索与待确认的推测。</p></article><article><span class="principle-icon"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="10" height="9" rx="2"></rect><rect x="18" y="5" width="10" height="9" rx="2"></rect><rect x="4" y="18" width="10" height="9" rx="2"></rect><rect x="18" y="18" width="10" height="9" rx="2"></rect></svg></span><h3>按需整理</h3><p>按任务、时间或内容分组，确认后归置，支持撤销。</p></article></div><div class="control-note"><span class="control-symbol" aria-hidden="true">✓</span><div><h3>你作决定。LEEF 把线索准备好。</h3><p>当前网页使用预设情境和文件，不读取电脑中的真实文件。实际情境采集、AI 分析与系统整理能力仍需接入。</p></div></div>
+<details class="hardware-disclosure"><summary><span>从状态栏，到手边。</span><span class="concept-label">实体终端探索 · Concept</span><i aria-hidden="true">＋</i></summary><div class="hardware-content"><div><h3>将情境与整理结果，带到桌面终端。</h3><p>沿用此前的软硬件探索：屏幕同步当前文件，旋钮切换信息，按键确认查看。这里展示概念延伸。</p></div><div class="mini-device"><div class="mini-device-screen"><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt=""><span id="hardware-file">交互方案_v3.fig</span><small id="hardware-dimension">文件情境</small></div><button id="hardware-knob" aria-label="切换实体终端概念屏幕维度"></button><span class="device-wordmark">LEEF</span></div></div></details>
+</section>
+<section class="closing"><div class="wrap"><img src="assets/shared/25553a7f3f8329d8403e09957e538021.png" alt="LEEF 智能体"><h2>文件有情境。<br>整理有依据。</h2><p>从你关注的一份文件，开始。</p><div class="hero-links"><a class="button" href="#experience">体验悬停情境</a><a class="text-link" href="#organize">试试拖动整理 <span aria-hidden="true">›</span></a></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-top"><a class="wordmark" href="#home">LEEF</a><p>文件与文件夹智能体</p><button data-open-version>V2.0 · 2026.11.17</button></div><div class="wrap footer-bottom"><span>网页交互原型 · 情境与整理均使用示例数据</span><div><a href="LEEF-V1.0.html">V1.0 存档</a><a href="design-demos.html">初稿存档</a></div></div></footer>
+<dialog id="version-dialog" aria-labelledby="version-title"><header><div><span class="dialog-eyebrow">LEEF</span><h2 id="version-title">文件与文件夹智能体。</h2></div><button class="close-dialog" aria-label="关闭版本说明">×</button></header><p class="dialog-version">V2.0 · 2026 年 11 月 17 日</p><p>状态栏待命，悬停呈现情境，拖动进行整理。本版将「理解情境」与「智能整理」作为两条核心体验，并更新为 Apple 式产品页面。</p><dl><dt>可以体验</dt><dd>文件与文件夹情境、版本差异、使用记录、关联资料、任务/时间/内容分组、确认与撤销。</dd><dt>示例边界</dt><dd>情境、日期、时长和分组均为预设演示；未接入真实系统文件或 AI 服务。</dd></dl><a href="LEEF-V1.0.html" class="text-link">查看 V1.0 存档 <span aria-hidden="true">›</span></a></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script id="leef-data" type="application/json">{"files": [{"id": "folder", "name": "机器人交互方案", "type": "FOLDER", "color": "#8da9ce", "task": "机器人设计", "taskKey": "robot", "source": "本地项目文件夹", "saved": "11 月 12 日 · 15:21", "last": "11 月 16 日 · 10:42", "duration": "4 小时", "summary": "这个文件夹聚合了机器人设计的方案、参考图和需求笔记。当前交互方案为 v3，上一版仍保留在任务记录中。", "evidence": "文件夹内容汇总与用户确认的任务关联，均为示例记录。", "relations": ["fig", "image", "notes", "figv2"], "versions": [{"name": "交互方案 v3", "date": "11 月 16 日", "current": true, "change": "新增悬停情境面板；整理流程改为拖动触发。"}, {"name": "交互方案 v2", "date": "11 月 14 日", "change": "保留上一轮交互布局，供版本回看。"}], "history": [{"time": "11 月 12 日 · 15:21", "title": "创建任务文件夹", "detail": "开始汇集机器人造型、交互方案与需求记录。"}, {"time": "11 月 14 日 · 16:20", "title": "保存第二版交互方案", "detail": "方案与参考素材关联到同一个任务。"}, {"time": "11 月 16 日 · 10:42", "title": "继续第三版方案", "detail": "本次同时打开交互方案 v3 与参考图。"}]}, {"id": "fig", "name": "交互方案_v3.fig", "type": "FIG", "color": "#9270ba", "task": "机器人设计", "taskKey": "robot", "contentGroup": "设计源文件", "timeGroup": "本周", "source": "Figma 导出 · 机器人交互方案", "saved": "11 月 16 日 · 10:35", "last": "11 月 16 日 · 10:42", "duration": "1 小时 32 分钟", "summary": "机器人设计的第三版交互方案。这一版补充了文件情境面板，并将整理动作改为拖动触发。", "evidence": "来源：导出记录；版本：示例变更记录；任务关联：用户已确认。", "relations": ["figv2", "image", "notes"], "versions": [{"name": "v3 · 当前版本", "date": "11 月 16 日", "current": true, "change": "新增悬停情境面板；整理动作改为拖动触发。"}, {"name": "v2 · 上一版本", "date": "11 月 14 日", "change": "调整文件夹布局与任务关联入口。"}, {"name": "v1 · 初始方案", "date": "11 月 12 日", "change": "建立文件浏览和预览流程。"}], "history": [{"time": "11 月 16 日 · 10:35", "title": "导出第三版方案", "detail": "来自 Figma 项目「机器人交互方案」。"}, {"time": "11 月 16 日 · 10:42", "title": "与参考图片一起打开", "detail": "继续机器人设计任务，本次使用 46 分钟。"}]}, {"id": "image", "name": "IMG_2048.png", "type": "PNG", "color": "#7c9dbd", "task": "机器人设计", "taskKey": "robot", "contentGroup": "图像素材", "timeGroup": "本周", "source": "Pinterest · 机器人造型参考", "saved": "11 月 12 日 · 15:21", "last": "11 月 16 日 · 10:42", "duration": "28 分钟", "summary": "保存于机器人造型调研阶段的参考图。下载时正在查看交互方案，随后由你确认关联到「机器人设计」。", "evidence": "下载网页主题和当时任务为示例捕获记录；任务归属为用户确认。", "relations": ["fig", "notes"], "versions": [{"name": "原始下载文件", "date": "11 月 12 日", "current": true, "change": "示例记录中没有后续修改版本。"}], "history": [{"time": "11 月 12 日 · 15:21", "title": "从 Pinterest 保存", "detail": "网页主题为机器人造型参考，当时正在查看交互方案。"}, {"time": "11 月 12 日 · 15:23", "title": "确认所属任务", "detail": "用户确认关联到「机器人设计」。"}, {"time": "11 月 16 日 · 10:42", "title": "再次用于方案迭代", "detail": "与交互方案 v3 一起打开，本次使用 12 分钟。"}]}, {"id": "notes", "name": "需求记录.md", "type": "MD", "color": "#8b9ca1", "task": "机器人设计", "taskKey": "robot", "contentGroup": "文档资料", "timeGroup": "本周", "source": "本地编辑 · 设计讨论", "saved": "11 月 13 日 · 14:10", "last": "11 月 15 日 · 19:05", "duration": "55 分钟", "summary": "记录机器人方案的使用目标、交互限制和待确认事项，供参考图筛选与方案迭代时回看。", "evidence": "记录来自示例编辑事件；关联任务由用户确认。", "relations": ["fig", "image"], "versions": [{"name": "第三次更新", "date": "11 月 15 日", "current": true, "change": "补充评审反馈与交互限制。"}, {"name": "首次记录", "date": "11 月 13 日", "change": "整理设计讨论中的目标与需求。"}], "history": [{"time": "11 月 13 日 · 14:10", "title": "记录设计讨论", "detail": "创建任务需求笔记。"}, {"time": "11 月 15 日 · 19:05", "title": "回看并补充需求", "detail": "准备新一版方案，本次使用 23 分钟。"}]}, {"id": "figv2", "name": "交互方案_v2.fig", "type": "FIG", "color": "#a58abc", "task": "机器人设计", "taskKey": "robot", "contentGroup": "设计源文件", "timeGroup": "本周", "source": "Figma 导出 · 机器人交互方案", "saved": "11 月 14 日 · 16:10", "last": "11 月 14 日 · 16:20", "duration": "1 小时 5 分钟", "summary": "机器人设计的上一版交互方案。当前任务已有 v3，此文件可作为历史版本回看。", "evidence": "依据示例版本记录和相同任务关联。", "relations": ["fig", "notes"], "versions": [{"name": "v2 · 此文件", "date": "11 月 14 日", "current": true, "change": "调整文件夹布局与任务关联入口。"}, {"name": "v3 · 后续版本", "date": "11 月 16 日", "change": "新增悬停情境面板与拖动整理。"}], "history": [{"time": "11 月 14 日 · 16:10", "title": "导出第二版方案", "detail": "保留为版本记录。"}, {"time": "11 月 14 日 · 16:20", "title": "检查文件夹布局", "detail": "用于机器人交互方案评审准备，本次使用 35 分钟。"}]}, {"id": "visual", "name": "视觉参考.png", "type": "PNG", "color": "#7c9dbd", "task": "LEEF 视觉", "taskKey": "leef", "contentGroup": "图像素材", "timeGroup": "今天", "source": "设计素材收集 · 智能体形象", "saved": "11 月 17 日 · 09:10", "last": "11 月 17 日 · 09:30", "duration": "18 分钟", "summary": "LEEF 蓝紫色智能体的视觉参考，用于网页与状态栏形象的一致性检查。", "evidence": "示例保存记录与用户确认的视觉任务关联。", "relations": ["interview", "video"], "versions": [{"name": "参考原图", "date": "11 月 17 日", "current": true, "change": "保留原始素材，示例中没有新增版本。"}], "history": [{"time": "11 月 17 日 · 09:10", "title": "保存视觉参考", "detail": "收集至 LEEF 视觉任务。"}, {"time": "11 月 17 日 · 09:30", "title": "对照网页形象", "detail": "本次使用 18 分钟。"}]}, {"id": "interview", "name": "访谈纪要.pdf", "type": "PDF", "color": "#b18e9c", "task": "LEEF 视觉", "taskKey": "leef", "contentGroup": "文档资料", "timeGroup": "今天", "source": "本地导出 · 项目讨论", "saved": "11 月 17 日 · 09:50", "last": "11 月 17 日 · 10:20", "duration": "52 分钟", "summary": "LEEF 项目的讨论纪要，包含文件情境与整理体验的反馈，供产品表达调整时参考。", "evidence": "示例导出与打开记录；任务归属由用户确认。", "relations": ["visual", "video"], "versions": [{"name": "讨论整理版", "date": "11 月 17 日", "current": true, "change": "汇总本次关于情境与整理的反馈。"}], "history": [{"time": "11 月 17 日 · 09:50", "title": "导出项目纪要", "detail": "保存本次讨论结果。"}, {"time": "11 月 17 日 · 10:20", "title": "用于产品文案调整", "detail": "本次使用 52 分钟。"}]}, {"id": "video", "name": "操作演示.mov", "type": "MOV", "color": "#9b8cbb", "task": "LEEF 视觉", "taskKey": "leef", "contentGroup": "视频素材", "timeGroup": "本周", "source": "本地录屏 · 交互原型", "saved": "11 月 16 日 · 17:00", "last": "11 月 16 日 · 17:20", "duration": "16 分钟", "summary": "悬停与拖动操作的示例录屏文件，用于 LEEF 视觉任务的演示准备。网页不包含这段视频内容。", "evidence": "示例文件条目与录屏来源；本网页仅展示文件情境。", "relations": ["visual", "interview"], "versions": [{"name": "首次录制", "date": "11 月 16 日", "current": true, "change": "演示条目，未提供实际视频素材。"}], "history": [{"time": "11 月 16 日 · 17:00", "title": "保存交互录屏", "detail": "加入 LEEF 视觉任务。"}, {"time": "11 月 16 日 · 17:20", "title": "检查演示流程", "detail": "本次使用 16 分钟。"}]}, {"id": "paper", "name": "调研摘录.md", "type": "MD", "color": "#8b9ca1", "task": "研究记录", "taskKey": "research", "contentGroup": "文档资料", "timeGroup": "更早", "source": "本地编辑 · 资料阅读", "saved": "11 月 10 日 · 14:40", "last": "11 月 10 日 · 15:10", "duration": "22 分钟", "summary": "阅读工作情境与资料组织研究时留下的摘录，目前归入研究记录任务。", "evidence": "示例编辑记录和用户确认的研究任务归属。", "relations": ["interview"], "versions": [{"name": "阅读摘录", "date": "11 月 10 日", "current": true, "change": "保留首次整理的研究笔记。"}], "history": [{"time": "11 月 10 日 · 14:40", "title": "建立阅读摘录", "detail": "记录工作情境与资料组织的研究要点。"}, {"time": "11 月 10 日 · 15:10", "title": "补充阅读笔记", "detail": "本次使用 22 分钟。"}]}], "art": {"happy": "assets/shared/25553a7f3f8329d8403e09957e538021.png", "calm": "assets/shared/b896932a460f331adea159dfcaa2431a.png", "folders": "assets/shared/c2f8edf15a6facf251b34ff3ef1c3ea6.png"}}</script><script>(() => {
+  'use strict';
+  const { files, art } = JSON.parse(document.getElementById('leef-data').textContent);
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const state = { selected: 'fig', tab: 'overview', locked: false, filter: 'all', dragging: false, rule: 'task', planned: false, applied: false, scope: 'all', hardware: 0 };
+  const baseFiles = files.filter(file => file.type !== 'FOLDER');
+  const rules = {
+    task: { name: '任务', description: '依据任务关联与确认记录', key: 'task', basis: '依据：已关联的工作任务与确认记录' },
+    time: { name: '时间', description: '依据示例文件最近使用时间', key: 'timeGroup', basis: '依据：最近一次使用记录' },
+    content: { name: '内容', description: '依据示例内容类型', key: 'contentGroup', basis: '依据：文件类型与示例内容分类' }
+  };
+  let toastTimer;
+  const fileById = id => files.find(file => file.id === id) || files[1];
+  const currentFile = () => fileById(state.selected);
+  const scopedFiles = () => state.scope === 'all' ? baseFiles : baseFiles.filter(file => file.taskKey === state.scope);
+  const scopeName = () => state.scope === 'robot' ? '机器人交互方案' : state.scope === 'leef' ? 'LEEF 视觉' : '工作空间';
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+  function notify(message) {
+    $('.toast').textContent = message;
+    $('.toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('.toast').classList.remove('show'), 3300);
+  }
+  function navigate(selector) {
+    const target = $(selector);
+    if (!target) return;
+    const offset = $('.site-nav').offsetHeight + 18;
+    window.scrollTo({ top: Math.max(0, scrollY + target.getBoundingClientRect().top - offset), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  function symbol(file) {
+    const icon = node('span', 'file-symbol' + (file.type === 'FOLDER' ? ' is-folder' : ''));
+    icon.style.setProperty('--file-color', file.color);
+    icon.setAttribute('aria-hidden', 'true');
+    icon.append(node('span', '', file.type));
+    return icon;
+  }
+  function visibleFiles() {
+    return files.filter(file => state.filter === 'all'
+      || state.filter === 'download' && file.id === 'image'
+      || ['robot', 'leef'].includes(state.filter) && file.taskKey === state.filter);
+  }
+  function renderFiles() {
+    const list = $('#file-grid');
+    list.replaceChildren();
+    visibleFiles().forEach(file => {
+      const button = node('button', 'file-item' + (file.id === state.selected ? ' selected' : ''));
+      button.type = 'button';
+      button.dataset.file = file.id;
+      button.setAttribute('aria-label', '查看' + (file.type === 'FOLDER' ? '文件夹' : '文件') + ' ' + file.name + ' 的情境');
+      button.setAttribute('aria-pressed', String(file.id === state.selected));
+      button.append(symbol(file), node('span', 'file-name', file.name));
+      const preview = () => { if (!state.locked) selectFile(file.id); };
+      button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') preview(); });
+      button.addEventListener('focus', preview);
+      button.addEventListener('click', () => {
+        const unlock = state.selected === file.id && state.locked;
+        state.locked = !unlock;
+        selectFile(file.id);
+        if (unlock) notify('已解除锁定，可以继续悬停其他文件。');
+      });
+      if (file.type === 'FOLDER') {
+        button.addEventListener('dragover', event => { if (isAgentDrag(event)) { event.preventDefault(); event.stopPropagation(); button.classList.add('drop-over'); } });
+        button.addEventListener('dragleave', () => button.classList.remove('drop-over'));
+        button.addEventListener('drop', event => {
+          if (!isAgentDrag(event)) return;
+          event.preventDefault(); event.stopPropagation();
+          finishDrag();
+          state.scope = 'robot';
+          startPlan();
+          navigate('#organize');
+        });
+      }
+      list.append(button);
+    });
+    $('#file-count').textContent = visibleFiles().length + ' 个项目';
+    const titles = { all: '最近使用', download: '下载', robot: '机器人设计', leef: 'LEEF 视觉' };
+    $('#finder-title').textContent = titles[state.filter];
+    $('#finder-path').textContent = titles[state.filter];
+    $$('[data-file-filter]').forEach(button => {
+      const active = button.dataset.fileFilter === state.filter;
+      button.classList.toggle('selected', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function updateSelectionStyles() {
+    $$('[data-file]').forEach(button => {
+      button.classList.toggle('selected', button.dataset.file === state.selected);
+      button.setAttribute('aria-pressed', String(button.dataset.file === state.selected));
+    });
+    $('.context-panel').classList.toggle('locked', state.locked);
+    $('#lock-button').setAttribute('aria-pressed', String(state.locked));
+    $('#lock-button').textContent = state.locked ? '解锁' : '锁定';
+  }
+  function field(label, value, pill = false) {
+    const row = node('div', 'context-row');
+    const term = node('dt', '', label), definition = node('dd');
+    if (pill) definition.append(node('span', 'task-pill', value));
+    else definition.textContent = value;
+    row.append(term, definition);
+    return row;
+  }
+  function renderOverview(root, file) {
+    const preview = node('div', 'file-preview');
+    const previewGraphic = node('div', 'preview-graphic');
+    if (file.type === 'FOLDER') {
+      const image = node('img'); image.src = art.folders; image.alt = '示例文件夹内容预览'; previewGraphic.append(image);
+    } else if (file.id === 'visual') {
+      const image = node('img'); image.src = art.happy; image.alt = 'LEEF 形象参考预览'; previewGraphic.append(image);
+    } else {
+      previewGraphic.append(symbol(file), node('span', 'preview-type', file.type === 'PNG' ? '图像参考' : file.type === 'FIG' ? '设计方案' : file.type === 'MOV' ? '录屏条目' : '内容摘要'));
+    }
+    preview.append(previewGraphic, node('span', 'preview-caption', '示例预览'));
+    root.append(preview, node('h3', '', file.type === 'FOLDER' ? '文件夹里的任务情境' : file.task), node('p', 'summary-copy', file.summary));
+    const fields = node('dl', 'context-fields');
+    fields.append(field('所属任务', file.task, true), field('保存来源', file.source), field('上次打开', file.last), field('累计使用', file.duration));
+    if (file.type === 'FOLDER') fields.append(field('资料数量', file.relations.length + ' 份 · 当前方案 v3'));
+    root.append(fields, node('p', 'context-evidence', file.evidence));
+  }
+  function renderVersions(root, file) {
+    root.append(node('h3', '', file.type === 'FOLDER' ? '任务里的版本线索' : '版本与迭代变化'));
+    file.versions.forEach(version => {
+      const row = node('article', 'version-row' + (version.current ? ' current' : ''));
+      const header = node('header');
+      header.append(node('strong', '', version.name), node('span', '', version.date));
+      row.append(header, node('p', '', version.change));
+      root.append(row);
+    });
+    root.append(node('p', 'context-evidence', '示例变更记录，供你比较与判断；不会自动覆盖或删除旧版。'));
+  }
+  function renderHistory(root, file) {
+    root.append(node('h3', '', '上次工作，留下了线索'));
+    const list = node('ol', 'context-history');
+    file.history.forEach(event => {
+      const item = node('li');
+      item.append(node('time', '', event.time), node('h4', '', event.title), node('p', '', event.detail));
+      list.append(item);
+    });
+    root.append(list, node('p', 'context-evidence', '累计使用 ' + file.duration + '。日期、情境与时长均为示例记录。'));
+  }
+  function renderRelations(root, file) {
+    root.append(node('h3', '', file.type === 'FOLDER' ? '这个任务里的资料' : '与它相关的文件'));
+    root.append(node('p', 'summary-copy', '所属任务：' + file.task + '。点击资料，可以继续查看它的情境。'));
+    file.relations.forEach(id => {
+      const related = fileById(id);
+      const button = node('button', 'related-file');
+      button.type = 'button'; button.dataset.relatedFile = related.id;
+      button.append(symbol(related), node('span', '', related.name));
+      button.addEventListener('click', () => {
+        state.locked = true;
+        state.tab = 'overview';
+        if (!visibleFiles().some(item => item.id === id)) { state.filter = 'all'; renderFiles(); }
+        selectFile(id);
+      });
+      root.append(button);
+    });
+    root.append(node('p', 'context-evidence', '关联依据：同一任务的示例记录与用户确认。'));
+  }
+  function renderContext() {
+    const file = currentFile();
+    const content = $('#context-content');
+    content.replaceChildren();
+    content.scrollTop = 0;
+    $('#bound-file').textContent = file.name;
+    $('#context-content').setAttribute('aria-labelledby', 'tab-' + state.tab);
+    $$('[data-context-tab]').forEach(button => {
+      const active = button.dataset.contextTab === state.tab;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    const renderers = { overview: renderOverview, versions: renderVersions, history: renderHistory, relations: renderRelations };
+    renderers[state.tab](content, file);
+    updateSelectionStyles();
+    renderHardware();
+  }
+  function selectFile(id) {
+    const changed = state.selected !== id;
+    state.selected = id;
+    $('.notch-agent').classList.add('attending');
+    $('.context-eyebrow').textContent = 'LEEF 已绑定';
+    $('#agent-state').textContent = (fileById(id).type === 'FOLDER' ? '文件夹' : '文件') + '智能体已就位：' + fileById(id).name;
+    renderContext();
+    if (changed) {
+      const image = $('#bound-agent-image');
+      image.classList.remove('bind-pop');
+      requestAnimationFrame(() => image.classList.add('bind-pop'));
+    }
+  }
+  function setFilter(filter) {
+    state.filter = filter;
+    state.locked = false;
+    state.tab = 'overview';
+    renderFiles();
+    const first = visibleFiles()[0];
+    if (first) selectFile(first.id);
+  }
+  $$('[data-file-filter]').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.fileFilter)));
+  $('.finder-reset').addEventListener('click', () => setFilter('all'));
+  $('#lock-button').addEventListener('click', () => { state.locked = !state.locked; updateSelectionStyles(); });
+  const tabButtons = $$('[data-context-tab]');
+  tabButtons.forEach((button, index) => {
+    button.addEventListener('click', () => { state.tab = button.dataset.contextTab; renderContext(); });
+    button.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabButtons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : tabButtons.length - 1)) % tabButtons.length;
+      state.tab = tabButtons[next].dataset.contextTab;
+      renderContext(); tabButtons[next].focus({ preventScroll: true });
+    });
+  });
+  function restoreFinder() {
+    $('.finder').classList.remove('is-closed');
+    $('.finder').inert = false;
+    $('.finder').setAttribute('aria-hidden', 'false');
+  }
+  $$('[data-window]').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.window === 'restore') return restoreFinder();
+    $('.finder').classList.add('is-closed');
+    $('.finder').inert = true;
+    $('.finder').setAttribute('aria-hidden', 'true');
+    $('[data-dock="finder"]').focus({ preventScroll: true });
+    notify('文件窗口已收起，点击 Dock 里的 Finder 即可恢复。');
+  }));
+  $$('[data-dock]').forEach(button => button.addEventListener('click', () => {
+    const action = button.dataset.dock;
+    if (action === 'finder') restoreFinder();
+    else if (action === 'context' || action === 'history') { state.tab = action === 'context' ? 'overview' : 'history'; renderContext(); }
+    else if (action === 'leef') {
+      state.locked = false; state.tab = 'overview'; renderContext();
+      $('.notch-agent').classList.remove('attending');
+      $('#agent-state').textContent = '在状态栏待命，等待你的关注。';
+      $('.context-eyebrow').textContent = 'LEEF 情境预览';
+      notify('LEEF 已回到待命状态。悬停文件或文件夹，即可查看情境。');
+    } else if (action === 'organize') { state.scope = 'all'; startPlan(); navigate('#organize'); }
+  }));
+  $$('[data-story-file]').forEach(button => button.addEventListener('click', () => {
+    state.locked = true;
+    state.filter = 'all';
+    state.tab = button.dataset.storyFile === 'fig' ? 'versions' : 'history';
+    renderFiles(); selectFile(button.dataset.storyFile); restoreFinder(); navigate('#experience');
+  }));
+  $('#explore-folder').addEventListener('click', () => {
+    state.filter = 'all'; state.locked = true; state.tab = 'relations';
+    renderFiles(); selectFile('folder'); restoreFinder(); navigate('#experience');
+  });
+
+  function groups() {
+    const groupMap = new Map();
+    scopedFiles().forEach(file => {
+      const key = file[rules[state.rule].key];
+      if (!groupMap.has(key)) groupMap.set(key, []);
+      groupMap.get(key).push(file);
+    });
+    const order = state.rule === 'time' ? ['今天', '本周', '更早'] : [];
+    return [...groupMap.entries()].sort((a, b) => order.length ? order.indexOf(a[0]) - order.indexOf(b[0]) : 0);
+  }
+  function renderBefore() {
+    const list = $('#before-files');
+    list.replaceChildren();
+    list.classList.toggle('organized-folders', state.applied);
+    if (state.applied) {
+      groups().forEach(([name, members]) => {
+        const row = node('div', 'organized-folder');
+        row.append(symbol({ type: 'FOLDER' }));
+        const info = node('div'); info.append(node('strong', '', name), node('p', '', members.length + ' 份文件已归置'));
+        row.append(info); list.append(row);
+      });
+    } else {
+      scopedFiles().forEach((file, index) => {
+        const item = node('div', 'before-file');
+        item.dataset.organizerFile = file.id;
+        item.style.setProperty('--tilt', [-5, 3, -2, 6, 2, -4, 3, -1][index] + 'deg');
+        item.append(symbol(file), node('span', '', file.name));
+        list.append(item);
+      });
+    }
+    $('#before-title').textContent = state.applied ? '整理后' : '整理前';
+    $('#before-subtitle').textContent = state.applied ? groups().length + ' 个分组，' + scopedFiles().length + ' 份资料' : '资料散落在同一个位置';
+    $('#drop-prompt').hidden = state.planned;
+  }
+  function renderGroups() {
+    const results = $('#group-results');
+    results.replaceChildren();
+    results.hidden = !state.planned;
+    $('#groups-placeholder').hidden = state.planned;
+    if (!state.planned) return;
+    groups().forEach(([name, members]) => {
+      const group = node('article', 'result-group');
+      group.dataset.groupName = name;
+      const heading = node('header', 'group-heading');
+      heading.append(node('span', 'tiny-folder'), node('h5', '', name), node('span', '', members.length + ' 份'));
+      const membersList = node('div', 'group-file-list');
+      members.forEach(file => { const label = node('span', '', file.name); label.dataset.groupedFile = file.id; membersList.append(label); });
+      group.append(heading, membersList, node('p', 'group-basis', state.applied ? '已按' + rules[state.rule].name + '归置 · 可撤销' : rules[state.rule].basis));
+      results.append(group);
+    });
+  }
+  function renderOrganizer() {
+    const rule = rules[state.rule];
+    $('#organizer').classList.toggle('is-applied', state.applied);
+    $('.organizer-title h3').textContent = '整理' + scopeName();
+    $('.organizer-title>div>span').textContent = scopedFiles().length + ' 份示例文件';
+    $('#rule-description').textContent = rule.description;
+    $$('[data-group-rule]').forEach(button => {
+      const active = button.dataset.groupRule === state.rule;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    $('#confirm-organize').disabled = !state.planned || state.applied;
+    $('#confirm-organize').textContent = state.applied ? '已完成整理' : '确认整理';
+    $('#undo-organize').hidden = !state.applied;
+    $('#after-title').textContent = state.applied ? '归置结果' : '整理预览';
+    $('#after-subtitle').textContent = state.planned ? '按' + rule.name + ' · ' + groups().length + ' 个分组' : '选择依据，看见文件之间的关系';
+    renderBefore(); renderGroups(); renderHardware();
+  }
+  function startPlan() {
+    state.planned = true; state.applied = false;
+    renderOrganizer();
+    $('#organize-status').textContent = '已按' + rules[state.rule].name + '生成 ' + groups().length + ' 个分组。查看预览后，确认整理。';
+  }
+  function resetOrganizer() {
+    state.rule = 'task'; state.scope = 'all'; state.planned = false; state.applied = false;
+    renderOrganizer();
+    $('#organize-status').textContent = '拖动智能体，或点击生成预览。此体验仅整理示例文件。';
+  }
+  $('#start-organizing').addEventListener('click', startPlan);
+  $('#reset-organizer').addEventListener('click', resetOrganizer);
+  $$('[data-group-rule]').forEach(button => button.addEventListener('click', () => { state.rule = button.dataset.groupRule; startPlan(); }));
+  $('#confirm-organize').addEventListener('click', () => {
+    if (!state.planned || state.applied) return;
+    state.applied = true;
+    renderOrganizer();
+    $('#organize-status').textContent = '整理完成：' + scopedFiles().length + ' 份示例文件，已按' + rules[state.rule].name + '归入 ' + groups().length + ' 个分组。可以撤销。';
+  });
+  $('#undo-organize').addEventListener('click', () => {
+    state.applied = false;
+    renderOrganizer();
+    $('#organize-status').textContent = '已撤销整理，' + scopedFiles().length + ' 份示例文件回到原来的排列。';
+  });
+  $('#organize-current').addEventListener('click', () => {
+    const file = currentFile();
+    state.scope = ['robot', 'leef'].includes(file.taskKey) ? file.taskKey : 'all';
+    startPlan(); navigate('#organize');
+  });
+
+  const dragType = 'application/x-leef-agent';
+  function isAgentDrag(event) { return state.dragging || event.dataTransfer && [...event.dataTransfer.types].includes(dragType); }
+  function finishDrag() {
+    state.dragging = false;
+    $('.desktop').classList.remove('is-dragging');
+    $$('.over,.drop-over,.dragging-source').forEach(element => element.classList.remove('over', 'drop-over', 'dragging-source'));
+  }
+  $$('.agent-drag-source').forEach(source => {
+    source.addEventListener('dragstart', event => {
+      state.dragging = true;
+      event.dataTransfer.effectAllowed = 'copy';
+      event.dataTransfer.setData(dragType, 'LEEF');
+      event.dataTransfer.setData('text/plain', 'LEEF 文件智能体');
+      source.classList.add('dragging-source');
+      if (source.classList.contains('notch-agent')) $('.desktop').classList.add('is-dragging');
+    });
+    source.addEventListener('dragend', finishDrag);
+    source.addEventListener('click', () => { state.scope = 'all'; startPlan(); navigate('#organize'); });
+  });
+  const dropTargets = [$('#desktop-drop-zone'), $('#organizer-drop')];
+  dropTargets.forEach(target => {
+    target.addEventListener('dragover', event => {
+      if (!isAgentDrag(event)) return;
+      event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; target.classList.add('over');
+    });
+    target.addEventListener('dragleave', event => { if (!target.contains(event.relatedTarget)) target.classList.remove('over'); });
+    target.addEventListener('drop', event => {
+      if (!isAgentDrag(event)) return;
+      event.preventDefault();
+      const fromDesktop = target.id === 'desktop-drop-zone';
+      finishDrag();
+      if (fromDesktop) state.scope = currentFile().type === 'FOLDER' ? 'robot' : ['robot', 'leef'].includes(state.filter) ? state.filter : 'all';
+      startPlan();
+      if (fromDesktop) navigate('#organize');
+    });
+  });
+  $('#desktop-drop-zone').addEventListener('click', () => { state.scope = 'all'; startPlan(); finishDrag(); navigate('#organize'); });
+  document.addEventListener('dragend', finishDrag);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') finishDrag(); });
+
+  function renderHardware() {
+    const labels = ['文件情境', '关联任务', '整理结果'];
+    $('#hardware-file').textContent = state.hardware === 1 ? currentFile().task : state.hardware === 2 ? (state.applied ? '已整理 ' + scopedFiles().length + ' 份资料' : '等待确认整理') : currentFile().name;
+    $('#hardware-dimension').textContent = labels[state.hardware];
+  }
+  $('#hardware-knob').addEventListener('click', () => { state.hardware = (state.hardware + 1) % 3; renderHardware(); });
+  $('#reset-experience').addEventListener('click', () => {
+    state.selected = 'fig'; state.tab = 'overview'; state.locked = false; state.filter = 'all'; state.hardware = 0;
+    renderFiles(); renderContext(); restoreFinder(); resetOrganizer(); finishDrag();
+    $('.notch-agent').classList.remove('attending');
+    $('#agent-state').textContent = '在状态栏待命，等待你的关注。';
+      $('.context-eyebrow').textContent = 'LEEF 情境预览';
+  });
+  $$('[data-open-version]').forEach(button => button.addEventListener('click', () => $('#version-dialog').showModal()));
+  $('.close-dialog').addEventListener('click', () => $('#version-dialog').close());
+  $('#version-dialog').addEventListener('click', event => {
+    if (event.target !== event.currentTarget) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
+  });
+  $$('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    const target = link.getAttribute('href');
+    if (!$(target)) return;
+    event.preventDefault(); history.replaceState(null, '', target); navigate(target);
+  }));
+  let pending = false;
+  addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      $('.reading-progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+      pending = false;
+    });
+  }, { passive: true });
+  function updateClock() {
+    $('.menu-clock').textContent = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+  }
+  renderFiles(); renderContext(); renderOrganizer(); updateClock();
+  setInterval(updateClock, 60000);
+})();
+</script>
+</body></html>

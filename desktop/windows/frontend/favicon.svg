@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="128" height="128" role="img"><title>LEEF Favicon</title><defs>
+    <path id="favicon-shell" d="M44 20C56 7 79 12 87 27C109 25 124 47 111 66C119 85 108 112 87 112C77 117 67 109 62 103C45 121 21 113 16 96C10 88 13 75 15 69C-1 54 6 34 24 31C28 24 33 21 44 20Z"/>
+    <linearGradient id="favicon-body" x1="24" y1="15" x2="95" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3325F4"/><stop offset=".5" stop-color="#543BF3"/><stop offset="1" stop-color="#9956EC"/>
+    </linearGradient>
+    
+  </defs>
+  <use xlink:href="#favicon-shell" fill="url(#favicon-body)" stroke="#312491" stroke-opacity=".5" stroke-width="2.6"/>
+  
+  <path d="M52 47L47 67M73 47L68 67" fill="none" stroke="#FFFDF8" stroke-width="10.8" stroke-linecap="round"/></svg>

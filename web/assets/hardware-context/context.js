@@ -53,7 +53,7 @@
 
     function location(file) {
       const folder = file.location === 'downloads' || file.id === 'downloads-folder' ? 'Downloads' : 'Desktop';
-      return '/Users/LEEF-Demo/' + folder + (file.id === 'downloads-folder' ? '' : '/' + file.name);
+      return '/Users/demo/' + folder + (file.id === 'downloads-folder' ? '' : '/' + file.name);
     }
 
     function defaultApp(file) {
