@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="round" data-buttons="pill"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#f6f5fa">
+<meta name="description" content="LEEF 文件情境智能体。随手一指，接回文件的前情；电脑一句概括，桌边硬件查看详细情境。下载先暂存，确认后再整理。"><title>LEEF · 接回文件的前情 · 存档</title><link rel="icon" href="assets/shared/5a23356a77506d698d61438a47975a95.svg" type="image/svg+xml"><style>:root{--v5-bg:#f6f5fa;--v5-ink:#252133;--v5-muted:#696477;--v5-line:#e2deeb;--v5-purple:#6651b6;--v5-gradient:linear-gradient(135deg,#2d2bff,#4941ff 50%,#6358ff);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:var(--v5-ink);background:var(--v5-bg);font-synthesis:none;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}body{margin:0}button,a,input,summary{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit}button:disabled{cursor:default}button,a,summary,input{outline-offset:5px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #8b72d5}p,h1,h2,h3{margin:0}button{border:0;background:none}img{display:block;max-width:100%}[hidden]{display:none!important}::selection{background:#ded6ff;color:#3d286b}.v5-wrap{max-width:1240px;width:calc(100% - 112px);margin:auto}.skip-link{position:fixed;z-index:1000;left:16px;top:-70px;padding:14px;background:white;border:1px solid var(--v5-line);border-radius:10px}.skip-link:focus{top:10px}
+.v5-nav{height:76px;position:sticky;top:0;z-index:50;background:#f9f8fcdb;backdrop-filter:blur(22px);border-bottom:1px solid #ddd7e875}.v5-nav-inner{max-width:1400px;width:calc(100% - 80px);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}.v5-logo{font-size:27px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap}.v5-logo span{font-size:10px;font-weight:600;letter-spacing:1px;padding:5px 6px;border:1px solid #d8d0e7;border-radius:6px;color:#73638d}.v5-nav nav{display:flex;align-items:center;gap:28px}.v5-nav nav>a{min-height:44px;display:flex;align-items:center;font-size:13px;color:#5f596b;position:relative}.v5-nav nav>a:after{content:'';position:absolute;bottom:4px;left:0;width:100%;height:1px;background:#8e74c3;transform:scaleX(0);transform-origin:left;transition:transform .2s}.v5-nav nav>a:hover:after{transform:scaleX(1)}.v5-nav-actions{display:flex;align-items:center;gap:12px}.v5-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:14px 27px;background:var(--v5-gradient);color:#fff;border-radius:100px;font-size:15px;font-weight:500;line-height:1.5;box-shadow:0 5px 16px #4433df16;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}.v5-button:hover{transform:translateY(-2px);box-shadow:0 9px 25px #4433df28}.v5-button:active{transform:translateY(1px)}.v5-button.v5-small{min-height:44px;padding:10px 20px;font-size:13px;gap:15px}.v5-secondary{background:#fff9;color:#554766;border:1px solid #d7cfe4;box-shadow:none}.v5-secondary:hover{background:#ece7f7;box-shadow:none}.v5-play-icon{font-size:11px}.v5-menu-toggle{display:none;width:44px;height:44px;padding:12px}.v5-menu-toggle:before,.v5-menu-toggle:after{content:'';display:block;height:1px;background:#594768;margin:6px 0;width:20px}.v5-eyebrow{font-size:12px;line-height:1.7;letter-spacing:2px;color:#79658d;font-weight:550}.v5-section{padding:112px 0}.v5-heading{margin-bottom:52px}.v5-heading h2{font-size:clamp(32px,3.5vw,52px);font-weight:600;letter-spacing:-1.6px;line-height:1.35;margin-top:20px;text-wrap:balance}.v5-heading>p:not(.v5-eyebrow){font-size:17px;line-height:1.9;color:var(--v5-muted);margin:24px auto 0;max-width:700px;text-wrap:pretty}.v5-centered{text-align:center}.v5-text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:#6d53a6;position:relative;transition:color .2s}.v5-text-link:hover{color:#3921a0;text-decoration:underline;text-underline-offset:6px}.v5-note{font-size:12px;line-height:1.9;color:#746b80}
+.v5-hero{min-height:calc(100svh - 76px);text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#ece4ff9c,transparent 55%)}.v5-hero>.v5-wrap{padding-top:60px;padding-bottom:24px;display:flex;align-items:center;flex-direction:column}.v5-hero .v5-eyebrow{font-size:13px}.v5-hero h1{font-size:clamp(42px,5.2vw,76px);font-weight:600;line-height:1.2;letter-spacing:-2.5px;margin-top:22px;text-wrap:balance}.v5-hero-description{font-size:17px;line-height:1.9;color:#6b607b;margin-top:25px;text-wrap:pretty}.v5-hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px}.v5-hero-presence{width:310px;height:260px;display:grid;place-items:center;position:relative;margin:24px auto 0}.v5-hero-presence>leef-avatar{width:248px;height:248px;position:relative;z-index:1;filter:drop-shadow(0 25px 23px #7151b51a)}.v5-presence-orbit{position:absolute;width:310px;height:124px;border:1px solid #d8c9ef;border-radius:50%;bottom:15px;transform:rotate(-8deg);opacity:.7}.v5-presence-orbit:before{content:'';position:absolute;inset:12px -22px;border:1px solid #e4d9f5;border-radius:50%;transform:rotate(18deg)}.v5-presence-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#d9c8ef}.v5-presence-dot.a{top:47px;left:25px}.v5-presence-dot.b{top:98px;right:7px;width:9px;height:9px;background:#c8b2ea}.v5-presence-dot.c{bottom:17px;left:45px;width:4px;height:4px}.v5-scroll{font-size:11px;color:#84748f;letter-spacing:1px;display:flex;align-items:center;gap:12px;min-height:44px;margin-top:10px}.v5-scroll>span{font-size:20px}.v5-hero [data-enter]{animation:v5-enter .8s both}.v5-hero [data-enter]:nth-child(2){animation-delay:.08s}.v5-hero [data-enter]:nth-child(3){animation-delay:.16s}.v5-hero [data-enter]:nth-child(4){animation-delay:.24s}.v5-hero [data-enter]:nth-child(5){animation-delay:.3s}@keyframes v5-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.v5-background{background:#fff}.v5-file-scene{height:350px;max-width:1000px;margin:auto;position:relative;border-top:1px solid #eeeaf5;border-bottom:1px solid #eeeaf5;background:radial-gradient(ellipse,#f1edf840,transparent 65%)}.v5-scene-file{position:absolute;display:flex;align-items:center;flex-direction:column;gap:12px;font-size:12px;color:#645970}.v5-scene-file em{font-size:12px;font-style:normal;color:#887397;padding:6px 10px;background:#f6f2fb;border:1px solid #e8def3;border-radius:100px;white-space:nowrap}.v5-scene-file.f1{top:36px;left:9%;transform:rotate(-5deg)}.v5-scene-file.f2{top:167px;left:29%;transform:rotate(4deg)}.v5-scene-file.f3{top:37px;right:12%;transform:rotate(6deg)}.v5-scene-file.f4{top:176px;right:28%;transform:rotate(-4deg)}.v5-document{width:54px;height:68px;border-radius:5px 15px 5px 5px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#fff,#ece9f0);box-shadow:0 3px 5px #35264413,0 0 0 1px #e4deec;color:#926ab7;font-size:11px;font-weight:650;flex-shrink:0}.v5-document:before{content:'';position:absolute;right:0;top:0;border-width:0 0 15px 15px;border-style:solid;border-color:transparent transparent #dcd4e9 transparent;border-radius:0 10px 0 4px}.v5-document:after{content:'';width:26px;height:3px;background:currentColor;opacity:.25;position:absolute;bottom:13px;border-radius:5px}.v5-document.png{color:#579db3}.v5-folder{width:66px;height:auto;object-fit:contain}.v5-scene-center{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}.v5-scene-center>span{font-size:48px;color:#cec0df;font-weight:300}.v5-scene-center>p{font-size:13px;color:#9b8aaa;line-height:1.7;margin-top:7px}
+.v5-features{background:#f7f6fb}.v5-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}.v5-feature{padding-top:8px}.v5-feature>div:first-child{height:210px;position:relative;margin-bottom:30px;background:radial-gradient(ellipse at 50% 70%,#e7dff8b3,transparent 65%);overflow:hidden}.v5-feature>div:first-child::after{content:'';position:absolute;left:15%;right:15%;bottom:22px;height:1px;background:linear-gradient(90deg,transparent,#d6c7e7,transparent)}.v5-feature-number{display:block;font-size:11px;letter-spacing:1px;color:#89709f;line-height:1.8;margin-bottom:13px}.v5-feature h3{font-size:23px;font-weight:550;line-height:1.5;letter-spacing:-.4px;margin-bottom:16px;text-wrap:balance}.v5-feature>p{font-size:15px;color:#756a80;line-height:1.9}.v5-feature .v5-text-link{margin-top:18px}.v5-feature-prompt{display:flex;align-items:center;justify-content:center;gap:14px}.v5-feature-prompt leef-avatar{width:86px;height:86px}.v5-feature-prompt .v5-document{width:42px;height:54px}.v5-mini-bubble{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #dfd2ed;background:#fff9;color:#74558f;border-radius:100px;padding:9px 14px;font-size:11px}.v5-mini-groups{display:flex;justify-content:center;align-items:center;gap:22px}.v5-mini-groups>div{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;color:#766085}.v5-mini-groups .v5-folder{width:66px}.v5-mini-groups>span{color:#baa7cf;font-size:23px}.v5-space-illustration{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0}.v5-space-illustration .v5-document{width:38px;height:46px;margin-bottom:-12px;transform:rotate(-9deg);z-index:1}.v5-space-tray{width:146px;height:62px;border:1px solid #bea5d3;border-radius:10px 10px 24px 24px;background:linear-gradient(#e0d1ed,#c6addc);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;color:#694980;font-size:12px;box-shadow:0 8px 18px #8b64a914}.v5-space-tray b{border-radius:100%;background:#b598cf;color:#fff;font-size:11px;width:22px;height:22px;text-align:center;line-height:22px}.v5-space-note{font-size:10px;color:#8f759f;margin-top:14px;z-index:1}
+.v5-hardware{background:#fff}.v5-hardware-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:88px;align-items:center}.v5-hardware-image img{width:100%;height:auto;object-fit:contain;border-radius:20px}.v5-hardware-copy article{padding:30px 0;border-bottom:1px solid var(--v5-line)}.v5-hardware-copy article:first-child{padding-top:0}.v5-hardware-copy h3{font-size:25px;font-weight:550;line-height:1.5;letter-spacing:-.4px;margin-bottom:16px}.v5-hardware-copy article>p{font-size:16px;line-height:1.95;color:#74667e}.v5-hardware-copy .v5-text-link{margin-top:13px}.v5-hardware-more{margin:16px 0}.v5-hardware-more summary,.v5-boundary summary,.v5-core-settings summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;cursor:pointer;font-size:13px;color:#6e5a7d;list-style:none}.v5-hardware-more summary::-webkit-details-marker,.v5-core-settings summary::-webkit-details-marker,.v5-boundary summary::-webkit-details-marker{display:none}.v5-hardware-more p{font-size:13px;line-height:1.9;color:#7b6d86;padding:8px 0 15px}.v5-hardware-copy .v5-note{margin-top:12px}
+.v5-appearance{background:radial-gradient(ellipse at 50% 40%,#ece5f6,transparent 60%),#f6f3fa}.v5-appearance .v5-heading{margin-bottom:28px}.v5-dresser{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}.v5-wheel{--v5-wheel-r:225px;position:relative;aspect-ratio:1;width:100%;max-width:600px;touch-action:pan-y;isolation:isolate;user-select:none;-webkit-user-select:none;cursor:grab;overflow:visible}.v5-wheel.is-dragging{cursor:grabbing;touch-action:none}.v5-wheel-track{position:absolute;inset:12%;border:1px solid #d9caea;border-radius:50%}.v5-wheel-track:before{content:'';position:absolute;inset:19px;border:1px dashed #e4d7ef;border-radius:50%}.v5-wheel-track:after{content:'';position:absolute;inset:64px;border:1px solid #e9dff3;border-radius:50%;opacity:.6}.v5-wheel-orbit{position:absolute;inset:0;--rotation:0deg}.v5-wheel-item{position:absolute;top:50%;left:50%;width:70px;height:70px;padding:4px;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(calc(var(--base) - var(--rotation))) translateY(calc(-1 * var(--v5-wheel-r))) rotate(calc(var(--rotation) - var(--base)));border-radius:50%;transition:transform .5s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s;z-index:3}.v5-wheel-item leef-avatar{width:100%;height:100%;transition:transform .2s}.v5-wheel-item:hover leef-avatar{transform:scale(1.08)}.v5-wheel-item[aria-pressed=true]{background:#fff9;box-shadow:0 0 0 1px #bd9fdb,0 8px 20px #9472b61a}.v5-wheel.is-dragging .v5-wheel-item{transition:background .2s,box-shadow .2s}.v5-wheel-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}.v5-wheel-center>leef-avatar{width:190px;height:190px;filter:drop-shadow(0 20px 25px #8b64b014)}.v5-wheel-index{font-size:10px;letter-spacing:2px;color:#8e72a3;margin-top:2px}.v5-look-details{min-width:0;text-align:center}.v5-wheel-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:14px}.v5-wheel-controls>button{width:44px;height:44px;border:1px solid #d6c5e6;border-radius:50%;color:#7b5c94;transition:background .15s,transform .15s}.v5-wheel-controls>button:hover{background:#e7ddf2;transform:translateY(-2px)}.v5-wheel-controls h3{font-size:30px;font-weight:500;letter-spacing:2px;color:#5a3d70}.v5-wheel-controls p{font-size:13px;line-height:1.8;color:#7d688c;margin:12px 0 0;min-height:47px}.v5-wheel-hint{font-size:11px;color:#826c93;margin:24px 0}.v5-save-feedback{font-size:12px;color:#75508b;line-height:1.8;min-height:24px;margin-top:12px}.v5-core-settings{margin-top:20px;border-top:1px solid #ded2e8;text-align:left}.v5-core-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:15px 0}.v5-core-option{min-width:0;height:44px;border:1px solid #e1d4ec;border-radius:10px;padding:9px;transition:background .15s;background:#fff4;display:grid;place-items:center}.v5-core-option>svg{width:25px;height:25px}.v5-core-option[aria-pressed=true]{background:#e2d5f1;border-color:#ad8dcb}.v5-core-settings label{font-size:12px;color:#7b628d;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:16px 0}.v5-core-settings input{width:100%;accent-color:#9572bb;min-height:24px}.v5-3d-link{font-size:12px;margin-top:12px}
+.v5-principle{background:#fff}.v5-principle-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;list-style:none;margin:68px 0 56px;padding:0}.v5-principle-flow li{border-top:1px solid var(--v5-line);padding-top:24px}.v5-principle-flow li>span{font-size:12px;letter-spacing:2px;color:#a08bb5}.v5-principle-flow h3{font-size:21px;font-weight:550;margin:24px 0 14px}.v5-principle-flow p{font-size:14px;line-height:1.9;color:#80748b}.v5-boundary{max-width:780px;margin:auto;border-top:1px solid var(--v5-line);border-bottom:1px solid var(--v5-line)}.v5-boundary summary{min-height:58px}.v5-boundary>div{padding:8px 0 24px}.v5-boundary p{font-size:14px;line-height:1.9;color:#796a85;margin-bottom:12px}
+.v5-film{background:#f5f3f9}.v5-film-player{max-width:1040px;margin:auto;border-radius:24px;overflow:hidden;border:1px solid #d9d0e4;background:#eae3f3;box-shadow:0 20px 50px #634b8210}.v5-film-stage{aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 50% 40%,#f9f5ff,#e8dff2);overflow:hidden}.v5-film-watermark{position:absolute;top:26px;left:30px;letter-spacing:2px;font-size:10px;color:#9580a8;z-index:1}.v5-film-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}.v5-film-scene>p{font-size:13px;color:#78618e;position:absolute;bottom:30px;letter-spacing:1px}.v5-film-file{position:absolute;left:23%;top:36%;display:flex;flex-direction:column;align-items:center;gap:18px}.v5-film-file strong{font-size:12px;font-weight:400;color:#685379}.v5-film-scene>leef-avatar{width:150px;height:150px;position:absolute;left:42%;top:24%}.v5-film-bubble{position:absolute;left:55%;right:9%;top:43%;padding:20px;border-radius:24px;background:#fff9;color:#6c4e80;font-size:15px;line-height:1.8;border:1px solid #d9c7e8}.v5-film-screen{width:260px;aspect-ratio:1;padding:26px;border-radius:25px;background:linear-gradient(135deg,#292331,#16111d);color:#dac7ed;box-shadow:0 0 0 12px #c7b1da,0 20px 30px #74568b26;display:flex;flex-direction:column;justify-content:center;gap:16px}.v5-film-screen small{font-size:10px;letter-spacing:2px;color:#a08bab}.v5-film-screen>strong{font-size:20px;font-weight:550;margin:5px 0 12px;color:#efe4f9}.v5-film-screen>span{font-size:10px;color:#9f88b2;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #a98bb922;padding-bottom:8px}.v5-film-screen b{font-size:11px;color:#d6c2e7;font-weight:400}.v5-film-folders{display:flex;align-items:center;justify-content:center;gap:100px}.v5-film-folders>div{display:flex;align-items:center;flex-direction:column;gap:18px}.v5-film-folders .v5-folder{width:110px}.v5-film-folders strong{font-size:13px;color:#756087;font-weight:500}.v5-film-confirm{font-size:13px;color:#7b6091;line-height:1.8;margin-top:24px;letter-spacing:1px}.v5-film-play{position:absolute;inset:0;z-index:4;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:12px;background:#e9e1f165;backdrop-filter:blur(5px);font-size:12px;color:#63467c}.v5-film-play>span:first-child{width:72px;height:72px;display:grid;place-items:center;border:1px solid #fff8;border-radius:50%;background:#fff9;color:#755297;padding-left:4px;font-size:20px;box-shadow:0 10px 30px #76578b18;transition:transform .2s}.v5-film-play:hover>span:first-child{transform:scale(1.05)}.v5-film-controls{height:64px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fdfbffb3;border-top:1px solid #dbd0e6}.v5-film-controls>button{min-width:44px;min-height:44px;padding:4px;color:#72548b;font-size:12px}.v5-film-controls input{min-width:30px;flex:1;accent-color:#9c7bbe;height:32px}.v5-film-controls>span{font-size:10px;white-space:nowrap;color:#927aa3}.v5-film-tag{margin-left:10px}.v5-film-player.is-playing .is-active .v5-film-file,.v5-film-player.is-playing .is-active .v5-film-screen,.v5-film-player.is-playing .is-active .v5-film-folders{animation:v5-demo-entrance .8s both}@keyframes v5-demo-entrance{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+.v5-closing{text-align:center;padding:120px 0;background:#fff}.v5-closing h2{font-size:clamp(38px,4.2vw,62px);font-weight:600;line-height:1.3;letter-spacing:-1.5px;margin:20px 0 24px}.v5-closing p:not(.v5-eyebrow){font-size:17px;color:#7f6b8e;line-height:1.8;margin-bottom:30px}.v5-footer{padding:44px 0 30px;border-top:1px solid #e2ddea;background:#f5f3f9}.v5-footer-top{display:flex;justify-content:space-between;align-items:center;gap:28px}.v5-footer nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.v5-footer nav>*{display:flex;align-items:center;min-height:44px;font-size:12px;color:#7d6b8a;padding:0}.v5-footer nav a:hover{text-decoration:underline;text-underline-offset:5px}.v5-footer-bottom{display:flex;justify-content:space-between;gap:24px;padding-top:30px;margin-top:24px;border-top:1px solid #e4dcea;font-size:10px;line-height:1.9;color:#8b7d96}.v5-footer-bottom>span{white-space:nowrap;letter-spacing:1px}dialog{max-width:520px;width:calc(100% - 32px);border:1px solid #ddd0e8;background:#faf7fe;border-radius:22px;padding:42px;color:#5e426f;box-shadow:0 30px 100px #31203f30}dialog::backdrop{background:#29213788;backdrop-filter:blur(8px)}dialog h2{font-size:30px;line-height:1.4;font-weight:550;margin:18px 0 22px}dialog>p:not(.v5-eyebrow){font-size:14px;line-height:1.9;color:#7a6389;margin-bottom:15px}.v5-dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;font-size:26px;color:#967da4}
+@media(min-width:1500px){.v5-hero>.v5-wrap{padding-top:80px}.v5-hero-presence{margin-top:34px;height:290px}}
+@media(max-width:1200px){.v5-wrap{width:calc(100% - 80px)}.v5-nav-inner{width:calc(100% - 56px)}.v5-nav nav{gap:20px}.v5-feature-grid{gap:28px}.v5-feature h3{font-size:21px}.v5-hardware-layout{gap:54px}.v5-dresser{gap:32px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.v5-wheel{--v5-wheel-r:185px}.v5-wheel-item{width:62px;height:62px}.v5-wheel-center>leef-avatar{width:155px;height:155px}.v5-wheel-controls{gap:8px}.v5-wheel-controls h3{font-size:26px}.v5-core-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.v5-feature>div:first-child{height:190px}.v5-mini-groups{gap:12px}.v5-film-screen{width:220px;padding:23px}}
+@media(max-width:900px){.v5-nav nav{gap:15px}.v5-nav nav>a{font-size:12px}.v5-nav-inner{gap:15px}.v5-feature-grid{gap:22px}.v5-feature h3{font-size:19px}.v5-feature>p{font-size:14px}.v5-hardware-layout{gap:36px}.v5-hardware-copy h3{font-size:22px}.v5-hardware-copy article>p{font-size:14px}.v5-dresser{grid-template-columns:1fr;gap:5px}.v5-wheel{max-width:520px;--v5-wheel-r:205px;margin:auto}.v5-wheel-center>leef-avatar{width:180px;height:180px}.v5-look-details{max-width:450px;width:100%;margin:auto}.v5-core-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.v5-principle-flow{gap:24px}.v5-principle-flow h3{font-size:19px}.v5-principle-flow p{font-size:13px}.v5-film-tag{display:none}.v5-film-screen{width:190px;padding:20px;gap:10px}.v5-film-screen>strong{font-size:17px}.v5-film-screen>span{font-size:9px}.v5-film-screen b{font-size:9px}.v5-film-bubble{font-size:13px;padding:15px}.v5-film-file{left:18%}}
+@media(max-width:700px){:root{scroll-padding-top:82px}.v5-wrap{width:calc(100% - 40px)}.v5-nav{height:68px}.v5-nav-inner{width:calc(100% - 32px)}.v5-logo{font-size:24px}.v5-nav nav{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px;background:#fcfafff5;backdrop-filter:blur(20px);border-bottom:1px solid #ddd1e9;flex-direction:column;align-items:stretch;gap:0}.v5-nav nav.is-open{display:flex}.v5-nav nav>a{font-size:14px;min-height:48px}.v5-menu-toggle{display:block}.v5-nav-actions{gap:5px}.v5-button.v5-small{font-size:12px;padding:10px 17px;gap:12px}.v5-section{padding:76px 0}.v5-heading{margin-bottom:36px}.v5-heading h2{font-size:34px;letter-spacing:-1px;margin-top:16px}.v5-heading>p:not(.v5-eyebrow){font-size:15px;line-height:1.9;margin-top:20px}.v5-eyebrow{font-size:10px;letter-spacing:1.5px}.v5-hero{min-height:calc(100svh - 68px)}.v5-hero>.v5-wrap{padding-top:48px;padding-bottom:24px}.v5-hero .v5-eyebrow{font-size:11px}.v5-hero h1{font-size:42px;letter-spacing:-1.5px;margin-top:22px}.v5-hero-description{font-size:14px;line-height:1.95;margin-top:24px;max-width:380px}.v5-desktop-br{display:none}.v5-hero-actions{gap:10px;margin-top:26px}.v5-button{min-height:48px;padding:12px 23px;font-size:14px;gap:12px}.v5-hero-presence{width:270px;height:245px;margin-top:18px}.v5-hero-presence>leef-avatar{width:218px;height:218px}.v5-presence-orbit{width:260px;height:105px}.v5-scroll{font-size:10px;margin-top:0}.v5-file-scene{height:410px}.v5-scene-file{font-size:10px;gap:9px}.v5-scene-file em{font-size:10px;padding:5px 8px}.v5-scene-file.f1{left:3%;top:25px}.v5-scene-file.f2{left:7%;top:238px}.v5-scene-file.f3{right:1%;top:64px}.v5-scene-file.f4{right:1%;top:257px}.v5-scene-center{top:50%}.v5-scene-center>span{font-size:38px}.v5-scene-center>p{font-size:11px}.v5-feature-grid{grid-template-columns:1fr;gap:42px}.v5-feature{max-width:480px;margin:auto;width:100%;padding-top:0}.v5-feature>div:first-child{height:230px;margin-bottom:22px}.v5-feature h3{font-size:24px}.v5-feature>p{font-size:15px}.v5-feature-number{font-size:10px;margin-bottom:9px}.v5-feature .v5-text-link{margin-top:12px}.v5-mini-groups{gap:30px}.v5-mini-groups .v5-folder{width:82px}.v5-feature-prompt leef-avatar{width:110px;height:110px}.v5-feature-prompt .v5-document{width:54px;height:68px}.v5-mini-bubble{bottom:35px;font-size:12px}.v5-hardware-layout{grid-template-columns:1fr;gap:36px}.v5-hardware-image{max-width:480px;width:100%;margin:auto}.v5-hardware-image img{border-radius:16px}.v5-hardware-copy h3{font-size:24px}.v5-hardware-copy article>p{font-size:15px}.v5-hardware-copy article{padding:24px 0}.v5-note{font-size:11px}.v5-appearance{overflow:hidden}.v5-appearance .v5-wrap{width:calc(100% - 32px)}.v5-wheel{max-width:390px;--v5-wheel-r:142px}.v5-wheel-item{width:50px;height:50px;padding:2px}.v5-wheel-center>leef-avatar{width:136px;height:136px}.v5-wheel-track{inset:11%}.v5-wheel-track:before{inset:15px}.v5-wheel-track:after{inset:42px}.v5-wheel-index{font-size:9px}.v5-wheel-controls h3{font-size:26px}.v5-wheel-controls p{font-size:12px;min-height:43px}.v5-wheel-controls{gap:10px}.v5-wheel-hint{font-size:10px;margin:18px 0 22px}.v5-look-details{padding:0 5px}.v5-core-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.v5-principle-flow{grid-template-columns:1fr 1fr;gap:30px 26px;margin:42px 0}.v5-principle-flow li{padding-top:18px}.v5-principle-flow h3{font-size:20px;margin:18px 0 12px}.v5-principle-flow p{font-size:13px}.v5-boundary p{font-size:13px}.v5-film-player{border-radius:16px}.v5-film-stage{aspect-ratio:4/3}.v5-film-watermark{top:16px;left:16px;font-size:7px;letter-spacing:1px}.v5-film-file{left:11%;top:34%;gap:12px}.v5-film-file .v5-document{width:35px;height:46px}.v5-film-file strong{font-size:8px}.v5-film-scene>leef-avatar{width:94px;height:94px;left:34%;top:22%}.v5-film-bubble{left:56%;right:5%;top:35%;padding:10px;font-size:10px;border-radius:15px}.v5-film-scene>p{font-size:10px;letter-spacing:0;bottom:20px}.v5-film-screen{width:158px;box-shadow:0 0 0 7px #c7b1da,0 20px 30px #74568b26;padding:17px;gap:8px;border-radius:18px}.v5-film-screen small{font-size:7px;letter-spacing:1px}.v5-film-screen>strong{font-size:15px;margin:3px 0 7px}.v5-film-screen>span{font-size:7px;gap:7px;padding-bottom:5px}.v5-film-screen b{font-size:7px}.v5-film-folders{gap:42px}.v5-film-folders .v5-folder{width:67px}.v5-film-folders strong{font-size:10px}.v5-film-confirm{font-size:9px;letter-spacing:0;margin-top:12px}.v5-film-play>span:first-child{width:58px;height:58px;font-size:17px}.v5-film-controls{padding:0 9px;gap:5px;height:58px}.v5-film-controls>button{font-size:11px;min-width:38px}.v5-film-controls>span{font-size:8px}.v5-closing{padding:88px 0}.v5-closing h2{font-size:39px;letter-spacing:-1px}.v5-closing p:not(.v5-eyebrow){font-size:15px}.v5-footer{padding:30px 0 24px}.v5-footer-top{align-items:flex-start;flex-direction:column;gap:15px}.v5-footer nav{gap:4px 22px}.v5-footer nav>*{font-size:11px}.v5-footer-bottom{flex-direction:column;gap:14px;margin-top:14px;padding-top:20px;font-size:9px}dialog{padding:34px 26px}dialog h2{font-size:27px}}
+@media(max-width:370px){.v5-hero h1{font-size:36px}.v5-hero-description{font-size:13px}.v5-wheel{--v5-wheel-r:119px}.v5-wheel-item{width:44px;height:44px}.v5-wheel-center>leef-avatar{width:112px;height:112px}.v5-core-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.v5-scene-file em{font-size:9px}.v5-nav-inner{width:calc(100% - 24px)}.v5-nav .v5-logo{font-size:22px;gap:5px}.v5-nav-actions{gap:0}.v5-button.v5-small{padding:10px 13px}.v5-hero-actions .v5-button{padding:12px 19px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.v5-hero [data-enter]{opacity:1;transform:none}}
+
+@media(max-width:700px){.v5-menu-toggle{display:block}.v5-nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fcfafff5;backdrop-filter:blur(20px);padding:14px 24px 20px;border-bottom:1px solid #dcd0e8;flex-direction:column;gap:0;align-items:stretch}.v5-nav nav a{min-height:48px;font-size:14px}.v5-nav.is-open nav{display:flex}.v5-wheel{touch-action:none}}
+/* Product fragments use the same file and agent assets as the full experience. */
+.v5-context-visual{display:flex;align-items:center;justify-content:center;gap:18px}
+.v5-context-visual>leef-avatar{width:96px;height:96px}
+.v5-context-visual>.v5-document{width:44px;height:56px}
+.v5-context-visual>.v5-mini-bubble{bottom:28px;font-size:10px;padding:9px 12px}
+.v5-group-visual{display:flex;align-items:center;justify-content:center;gap:25px}
+.v5-document.small{width:30px;height:39px;font-size:8px;border-radius:4px 11px 4px 4px}
+.v5-document.small:before{border-width:0 0 11px 11px}
+.v5-document.small:after{width:15px;height:2px;bottom:7px}
+.v5-group-source{display:flex;gap:0;align-items:center;min-width:65px}
+.v5-group-source>.v5-document{margin-right:-14px;rotate:-10deg}
+.v5-group-source>.v5-document:nth-child(2){rotate:0deg;translate:0 -9px}
+.v5-group-source>.v5-document:nth-child(3){rotate:10deg;translate:0 4px}
+.v5-group-line{width:28px;height:1px;background:#bca5d2;position:relative;margin-left:0}
+.v5-group-line:after{content:'';position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid #bca5d2;border-right:1px solid #bca5d2;rotate:45deg}
+.v5-mini-group{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11px;color:#745a89}
+.v5-mini-group .v5-folder{width:66px}.v5-mini-group small{font-size:9px;color:#967fa6}
+.v5-space-visual{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.v5-space-stack{display:flex;gap:8px;padding-bottom:3px;z-index:1}
+.v5-space-stack .v5-document:first-child{rotate:-10deg;translate:0 9px}.v5-space-stack .v5-document:last-child{rotate:10deg;translate:0 9px}
+.v5-space-visual .v5-space-tray{position:relative;width:145px;height:55px;z-index:2}
+.v5-space-note{font-size:10px;color:#866b9a;line-height:1.8;margin-top:12px}
+.v5-wheel{touch-action:none}
+@media(max-width:700px){.v5-menu-toggle{display:block}.v5-nav.is-open nav{display:flex;flex-direction:column;gap:0;align-items:stretch;box-shadow:0 20px 30px #60447712;border-bottom:1px solid #ddd1e8}.v5-nav.is-open nav>a{padding:5px 20px;min-height:48px}.v5-nav.is-open nav>a:after{display:none}.v5-film-controls>button{min-width:44px}.v5-context-visual>leef-avatar{width:110px;height:110px}.v5-context-visual>.v5-document{width:54px;height:68px}.v5-context-visual>.v5-mini-bubble{font-size:11px;bottom:32px}.v5-group-visual{gap:32px}.v5-mini-group .v5-folder{width:85px}.v5-document.small{width:38px;height:49px;font-size:10px}.v5-group-source{min-width:76px}.v5-space-visual .v5-space-tray{width:170px;height:65px}.v5-space-stack{gap:12px}.v5-space-note{font-size:11px}}
+</style><link rel="stylesheet" href="assets/leef-type.css">
+</head>
+<body class="v5-home">
+<a class="skip-link" href="#background">跳到产品介绍</a>
+<header class="v5-nav"><div class="v5-nav-inner"><a class="v5-logo" href="#home" aria-label="LEEF 首页">LEEF</a><nav id="v5-menu" aria-label="主导航"><a href="#background">为什么 LEEF</a><a href="#features">功能</a><a href="#hardware">硬件</a><a href="#appearance">形象</a><a href="#principle">工作原理</a></nav><div class="v5-nav-actions"><a class="v5-button v5-small" href="prototype.html">开始使用 <span aria-hidden="true">↗</span></a><button class="v5-menu-toggle" aria-expanded="false" aria-controls="v5-menu" aria-label="打开导航目录"><span></span><span></span></button></div></div></header>
+<main id="home">
+<section class="v5-hero" aria-labelledby="hero-title"><div class="v5-wrap v5-hero-content"><p class="v5-eyebrow" data-enter>LEEF · 文件情境智能体</p><h1 id="hero-title" data-enter>随手一指，<br>接回文件的前情。</h1><p class="v5-hero-description" data-enter>电脑给一句概括，手边硬件记全来源、版本和使用情境。<br class="v5-desktop-br">下载的资料先暂存，等你在电脑上一起整理。</p><div class="v5-hero-actions" data-enter><a class="v5-button" href="prototype.html">开始使用 <span aria-hidden="true">↗</span></a><a class="v5-button v5-secondary" href="#film"><span class="v5-play-icon" aria-hidden="true">▶</span>观看视频</a></div><div class="v5-hero-presence" data-enter><div class="v5-presence-orbit" aria-hidden="true"></div><leef-avatar id="v5-hero-agent" variant="8" task="idle" state="idle" label="LEEF 文件情境智能体"></leef-avatar><span class="v5-presence-dot a" aria-hidden="true"></span><span class="v5-presence-dot b" aria-hidden="true"></span><span class="v5-presence-dot c" aria-hidden="true"></span></div><a class="v5-scroll" href="#background" aria-label="向下了解 LEEF">往下看看 <span aria-hidden="true">↓</span></a></div></section>
+<section class="v5-background v5-section" id="background" aria-labelledby="background-title"><div class="v5-wrap"><div class="v5-heading v5-centered"><p class="v5-eyebrow">为什么需要 LEEF</p><h2 id="background-title">文件找到了，<br>当时的事，却想不起来了。</h2><p>所以我们做了 LEEF，让来源、版本和工作情境，跟着文件留下来。</p></div><div class="v5-file-scene" role="img" aria-label="散落的当前版、旧版和参考图，与缺失的来源和使用情境"><div class="v5-scene-file f1"><span class="v5-document fig">FIG</span><span>交互方案_v3.fig</span><em>这版改了哪里？</em></div><div class="v5-scene-file f2"><span class="v5-document fig">FIG</span><span>交互方案_v2.fig</span><em>哪份才是当前版？</em></div><div class="v5-scene-file f3"><span class="v5-document png">PNG</span><span>IMG_2048.png</span><em>当时为什么存下？</em></div><div class="v5-scene-file f4"><img src="assets/shared/a97d3f108a479c263939f5572e678b82.png" alt="" class="v5-folder"><span>机器人设计</span><em>哪些资料一起用？</em></div><div class="v5-scene-center"><span aria-hidden="true">?</span><p>名字还在，前情散了。</p></div></div></div></section>
+<section class="v5-features v5-section" id="features" aria-labelledby="features-title"><div class="v5-wrap"><div class="v5-heading v5-centered"><p class="v5-eyebrow">LEEF 能做什么</p><h2 id="features-title">从看懂一份文件，<br>到接着把事情做好。</h2></div><div class="v5-feature-grid"><article class="v5-feature"><div class="v5-feature-visual v5-context-visual"><span class="v5-document fig">FIG</span><leef-avatar variant="8" task="explain" state="static" label="解释文件情境的 LEEF"></leef-avatar><div class="v5-mini-bubble">这是第三版，上次你正在改交互。</div></div><p class="v5-feature-number">01 / 看懂文件</p><h3>文件的前情，一目了然。</h3><p>指向文件或文件夹，一句提醒接回上次的事。来源、版本变化和关联资料，都有线索可查。</p><a class="v5-text-link" href="prototype.html?focus=context">试试前情提要 <span aria-hidden="true">↗</span></a></article><article class="v5-feature"><div class="v5-feature-visual v5-group-visual"><div class="v5-group-source"><span class="v5-document png small">PNG</span><span class="v5-document fig small">FIG</span><span class="v5-document md small">MD</span></div><span class="v5-group-line" aria-hidden="true"></span><div class="v5-mini-group"><img src="assets/shared/a97d3f108a479c263939f5572e678b82.png" alt="" class="v5-folder"><span>机器人设计</span><small>3 份资料 · 同一个任务</small></div></div><p class="v5-feature-number">02 / 整理文件</p><h3>同一件事的文件，放到一起。</h3><p>按任务、时间或内容提出分组。先看资料和依据，你确认后再整理，随时可以撤销。</p><a class="v5-text-link" href="prototype.html?focus=organize">看看如何整理 <span aria-hidden="true">↗</span></a></article><article class="v5-feature"><div class="v5-feature-visual v5-space-visual"><div class="v5-space-stack"><span class="v5-document png small">PNG</span><span class="v5-document pdf small">PDF</span><span class="v5-document fig small">FIG</span></div><div class="v5-space-tray"><span>第三空间</span><b>3</b></div><span class="v5-space-note">先替你放在手边</span></div><p class="v5-feature-number">03 / 桌边硬件</p><h3>细节在手边，资料先暂存。</h3><p>小屏幕留住完整情境，多次下载先缓存到第三空间。等你准备好，按键回到电脑上一起整理。</p><a class="v5-text-link" href="#hardware">认识桌边硬件 <span aria-hidden="true">↓</span></a></article></div></div></section>
+<section class="v5-hardware v5-section" id="hardware" aria-labelledby="hardware-title"><div class="v5-wrap"><div class="v5-heading"><p class="v5-eyebrow">软件在眼前，硬件在手边</p><h2 id="hardware-title">一块小屏幕，<br>接住文件的前情和待办。</h2></div><div class="v5-hardware-layout"><div class="v5-hardware-image"><img src="assets/shared/e0aa66eeaf7ad1b929fc21bc93633a79.png" alt="团队设计的浅紫 LEEF 掌机硬件，带屏幕、正面双圆键及侧边快捷键" loading="lazy"></div><div class="v5-hardware-copy"><article><span class="v5-feature-number">看详情</span><h3>电脑一句话，手边看完整。</h3><p>来源、版本、使用记录与关联资料，在正方形小屏幕里翻看。电脑上继续做你的事。</p><a class="v5-text-link" href="prototype.html?focus=context">去样机上试试 <span aria-hidden="true">↗</span></a></article><article><span class="v5-feature-number">先暂存</span><h3>下载先放这里，按一下再整理。</h3><p>连续下载进入第三空间。右侧圆键短按预览分组，再按确认；长按可以暂存当前文件。整理结果在电脑上查看，也能撤销。</p><a class="v5-text-link" href="prototype.html?focus=space">试试第三空间 <span aria-hidden="true">↗</span></a></article><details class="v5-hardware-more"><summary>还有一个对话快捷键 <span aria-hidden="true">＋</span></summary><p>长按左上侧条形键，可打开语音指令演示。支持的浏览器会请求麦克风权限，也可直接点选指令。当前尚未接入真实 AI 对话。</p></details><p class="v5-note">外观图为团队方案；交互样机采用正方形屏幕。当前网页仅模拟双端联动，尚未连接实体硬件或真实文件。</p></div></div></div></section>
+<section class="v5-appearance v5-section" id="appearance" aria-labelledby="appearance-title"><div class="v5-wrap"><div class="v5-heading v5-centered"><p class="v5-eyebrow">认识你的 LEEF</p><h2 id="appearance-title">转一转，<br>遇见合你心意的那个。</h2><p>十二种形态，十八种内芯。拨动轮盘，就在这里换个样子。</p></div><div class="v5-dresser"><div class="v5-wheel" id="v5-wheel" role="group" aria-label="智能体形象轮盘，可拖动或使用方向键选择"><div class="v5-wheel-track" aria-hidden="true"></div><div class="v5-wheel-orbit" id="v5-wheel-orbit"></div><div class="v5-wheel-center"><leef-avatar id="v5-selected-agent" variant="8" state="idle" label="当前选择的 LEEF"></leef-avatar><span class="v5-wheel-index" id="v5-wheel-index">09 / 12</span></div></div><div class="v5-look-details"><div class="v5-wheel-controls"><button id="v5-wheel-prev" aria-label="选择上一个形象">←</button><div aria-live="polite"><h3 id="v5-look-name"></h3><p id="v5-look-description"></p></div><button id="v5-wheel-next" aria-label="选择下一个形象">→</button></div><p class="v5-wheel-hint">拖动轮盘 · 点击形象 · 方向键切换</p><button class="v5-button" id="v5-save-look">设为我的 LEEF</button><p class="v5-save-feedback" id="v5-save-feedback" role="status" aria-live="polite"></p><details class="v5-core-settings"><summary>换个内芯与材质 <span aria-hidden="true">＋</span></summary><div id="v5-core-grid" class="v5-core-grid" role="group" aria-label="选择内芯图标"></div><label>外壳透光 <output id="v5-opacity-output">70%</output><input id="v5-opacity" type="range" min="20" max="100" value="70"></label><label>磨砂程度 <output id="v5-frost-output">60%</output><input id="v5-frost" type="range" min="0" max="100" value="60"></label><button id="v5-reset-material" class="v5-text-link">恢复参考材质 ↺</button></details><a class="v5-text-link v5-3d-link" href="leef-3d.html">还想看看另一面？360° 展示 ↗</a></div></div></div></section>
+<section class="v5-principle v5-section" id="principle" aria-labelledby="principle-title"><div class="v5-wrap"><div class="v5-heading v5-centered"><p class="v5-eyebrow">工作原理</p><h2 id="principle-title">记住线索，<br>才能接回一件事。</h2><p>LEEF 的产品思路：把文件、使用情境和任务关联起来，再给出整理建议。</p></div><ol class="v5-principle-flow"><li><span>01</span><h3>留下情境</h3><p>来源、保存、版本与使用记录，构成文件的前情。</p></li><li><span>02</span><h3>连接任务</h3><p>把共同使用的文件与工作任务联系起来，保留依据。</p></li><li><span>03</span><h3>给出建议</h3><p>呈现关联与分组，区分已有记录和待确认的推测。</p></li><li><span>04</span><h3>由你决定</h3><p>预览、确认、撤销。不确定的资料，继续等你判断。</p></li></ol><details class="v5-boundary"><summary>当前原型做到哪一步？ <span aria-hidden="true">＋</span></summary><div><p>可以体验文件前情、软硬件画面同步、下载暂存与分组、确认及撤销。暂存清单与形象偏好保存在当前浏览器。</p><p>文件与情境均为预设示例。真实文件接入、情境采集、AI 分析、实体硬件通信仍待完成；记录控制与隐私说明属于产品设计目标。</p><a class="v5-text-link" href="prototype.html?open=settings">查看记录设置模拟演示 ↗</a></div></details></div></section>
+<section class="v5-film v5-section" id="film" aria-labelledby="film-title"><div class="v5-wrap"><div class="v5-heading v5-centered"><p class="v5-eyebrow">看 LEEF 如何工作</p><h2 id="film-title">从一句提醒，<br>到把资料放好。</h2><p>正式产品视频制作中，先看一段交互演示预览。</p></div><div class="v5-film-player" id="v5-film-player" aria-label="LEEF 三幕交互演示预览"><div class="v5-film-stage" id="v5-film-stage"><span class="v5-film-watermark">LEEF / CONCEPT PREVIEW</span><div class="v5-film-scene is-active" data-film-scene="0"><div class="v5-film-file"><span class="v5-document fig">FIG</span><strong>交互方案_v3.fig</strong></div><leef-avatar variant="8" task="explain" state="idle" label="LEEF 解释文件"></leef-avatar><div class="v5-film-bubble">这是第三版，上次你正在改交互。</div><p>01 / 指向文件，接回前情</p></div><div class="v5-film-scene" data-film-scene="1" hidden><div class="v5-film-screen"><small>LEEF · 文件情境</small><strong>机器人设计</strong><span>当前版本 <b>v3</b></span><span>上次使用 <b>与参考图一起修改</b></span><span>关联资料 <b>上一版 · 参考图 · 需求记录</b></span></div><p>02 / 详细情境，在手边查看</p></div><div class="v5-film-scene" data-film-scene="2" hidden><div class="v5-film-folders"><div><img class="v5-folder" src="assets/shared/a97d3f108a479c263939f5572e678b82.png" alt=""><strong>机器人设计</strong></div><div><img class="v5-folder" src="assets/shared/a97d3f108a479c263939f5572e678b82.png" alt=""><strong>待你判断</strong></div></div><div class="v5-film-confirm">先暂存 → 预览分组 → 你确认，再整理</div><p>03 / 把同一件事的资料放到一起</p></div><button class="v5-film-play" id="v5-film-play" aria-label="播放交互演示预览"><span aria-hidden="true">▶</span><span>播放演示</span></button></div><div class="v5-film-controls"><button id="v5-film-toggle" aria-label="播放演示">播放</button><button id="v5-film-restart" aria-label="从头播放演示">重播</button><input id="v5-film-progress" type="range" min="0" max="18" step="0.1" value="0" aria-label="演示播放进度"><span id="v5-film-time">00:00 / 00:18</span><span class="v5-film-tag">交互演示预览 · 无音频</span></div></div></div></section>
+<section class="v5-closing" aria-labelledby="closing-title"><div class="v5-wrap"><p class="v5-eyebrow">你的文件情境助手</p><h2 id="closing-title">LEEF，<br>帮你更懂你的文件。</h2><p>接回前情，再接着往下做。</p><a class="v5-button" href="prototype.html">开始使用 <span aria-hidden="true">↗</span></a></div></section>
+</main><footer class="v5-footer"><div class="v5-wrap"><div class="v5-footer-top"><a class="v5-logo" href="#home">LEEF</a><nav aria-label="页脚导航"><a href="prototype.html">开始使用</a><a href="#film">观看演示</a><a href="meet-leef.html">形象图鉴</a><a href="LEEF-V4.html">V4 存档</a><button id="v5-version-button">版本说明</button></nav></div><div class="v5-footer-bottom"><p>网页交互原型 · 文件与情境为示例 · 未连接真实文件系统、AI 服务或实体硬件</p><span>LEEF / 2026</span></div></div></footer>
+<dialog id="v5-version-dialog" aria-labelledby="v5-version-title"><button class="v5-dialog-close" aria-label="关闭版本说明">×</button><p class="v5-eyebrow">2026.11.18</p><h2 id="v5-version-title">先认识 LEEF，<br>再亲手体验。</h2><p>首页重新组织为产品概述、问题背景、三项功能、桌边硬件、内嵌形象轮盘、工作原理、演示预览与收尾。</p><p>完整电脑与硬件样机由“开始使用”进入。保留 V4 的正方形硬件屏幕、长按对话键、第三空间、整理确认与撤销。</p><p>演示预览为三幕网页动画，正式视频仍待制作；语音仅为指令原型。</p><a class="v5-text-link" href="LEEF-V4.html">查看 V4 存档 ↗</a></dialog>
+<script>/* Reused from the user's LEEF transparent-agent collection. */
+(() => {
+/* Silhouettes redrawn from the user's 3 × 6 Core Flat Icons reference.
+   Geometry follows the icon sheet; every fill comes from the agent's existing palette. */
+const coreIcons = [
+  {name:'耳机',en:'Headphones',draw:([a,b])=>`<path d="M48 9C24 9 10 28 10 51c0 15 7 27 20 34v10h40V85h10c9 0 12-5 12-14V49C92 26 74 9 48 9Z" fill="${a}"/><path d="M51 8v30" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><circle cx="51" cy="47" r="17" fill="${b}"/>`},
+  {name:'日历',en:'Calendar',draw:([a,b])=>`<rect x="8" y="14" width="84" height="80" rx="12" fill="${a}"/><path d="M20 14h60a12 12 0 0 1 12 12v9H8v-9a12 12 0 0 1 12-12Z" fill="${b}"/><path d="M32 9v13M68 9v13" fill="none" stroke="${b}" stroke-width="9" stroke-linecap="round"/>`},
+  {name:'望远镜 · I',en:'Binoculars I',draw:([a,b])=>`<path d="M20 8h10c8 0 13 5 13 13v8h14v-8c0-8 5-13 13-13h10c6 0 10 4 12 11l11 49c4 19-5 29-21 29-13 0-23-9-23-23V55H41v19c0 14-10 23-23 23C2 97-7 87-3 68L8 19C10 12 14 8 20 8Z" transform="translate(7 2) scale(.86)" fill="${b}"/><circle cx="27" cy="76" r="12" fill="${a}"/><circle cx="73" cy="76" r="12" fill="${a}"/>`},
+  {name:'望远镜 · II',en:'Binoculars II',draw:([a,b])=>`<path d="M26 8c10 0 17 6 17 15v11h14V23c0-9 7-15 17-15 8 0 14 5 16 13l11 51H-1l11-51C12 13 18 8 26 8Z" fill="${b}"/><path d="M39 46h22v27H39Z" fill="${b}"/><circle cx="22" cy="76" r="22" fill="${a}"/><circle cx="78" cy="76" r="22" fill="${a}"/>`},
+  {name:'图钉',en:'Pushpin',draw:([a,b])=>`<path d="M38 65 9 94" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M57 8c4-5 10-5 14-1l22 22c5 5 4 10-1 14L70 57l-8 29c-1 6-8 8-12 4L11 51c-5-5-3-11 3-13l28-7Z" fill="${a}"/>`},
+  {name:'编辑',en:'Edit',draw:([a,b])=>`<rect x="5" y="14" width="79" height="80" rx="10" fill="${a}"/><path d="m41 60 37-37 14-14c3-3 6-3 9 0l7 7c3 3 3 6 0 9L57 76l-20 4c-2 0-3-1-3-3Z" transform="translate(-1 -3)" fill="${b}"/>`},
+  {name:'笑脸日历',en:'Happy Calendar',draw:([a,b])=>`<rect x="8" y="19" width="84" height="75" rx="11" fill="${a}"/><path d="M27 15v15M73 15v15" stroke="${b}" stroke-width="13" stroke-linecap="round"/><circle cx="37" cy="49" r="6.5" fill="${b}"/><circle cx="63" cy="49" r="6.5" fill="${b}"/><path d="M31 66c6 18 32 18 38 0" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'切换开关',en:'Toggles',draw:([a,b])=>`<rect x="5" y="7" width="90" height="38" rx="19" fill="${a}"/><rect x="5" y="57" width="90" height="38" rx="19" fill="${a}"/><circle cx="73" cy="26" r="10" fill="${b}"/><circle cx="27" cy="76" r="10" fill="${b}"/>`},
+  {name:'点触',en:'Touch',draw:([a,b])=>`<path d="M25 39a24 24 0 1 1 48 0" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M41 35c0-11 16-11 16 0v27h15c12 0 19 9 19 20v10c0 4-3 6-7 6H44c-6 0-10-3-13-7l-4-7c-5-9 0-17 14-18Z" fill="${a}"/>`},
+  {name:'机器人',en:'Robot',draw:([a,b])=>`<path d="M13 39H9c-6 0-9 5-9 11v7c0 5 5 8 13 7Zm74 0h4c6 0 9 5 9 11v7c0 5-5 8-13 7Z" fill="${b}"/><path d="M25 84v9M75 84v9" fill="none" stroke="${b}" stroke-width="13" stroke-linecap="round"/><rect x="10" y="14" width="80" height="76" rx="19" fill="${a}"/><path d="M20 41h60v24H20Z" fill="${b}"/><path d="M27 78h6M67 78h6" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'折叠地图',en:'Folded Map',draw:([a,b,c])=>`<path d="m6 15 29-7 30 7 27-6c5-1 8 2 8 7v66c0 5-2 7-6 8l-29 7-30-7-27 6c-5 1-8-2-8-7V23c0-4 2-7 6-8Z" fill="${a}"/><path d="m35 8 30 7v82l-30-7Z" fill="${b}"/><path d="m65 15 29-6c3-1 6 2 6 6v66c0 5-2 8-6 9l-29 7Z" fill="${c}"/>`},
+  {name:'水杯',en:'Glass',draw:([a,b])=>`<path d="M15 8h70c4 0 6 2 5 6l-8 68c-1 12-7 17-19 17H37c-12 0-18-5-19-17l-8-68c-1-4 1-6 5-6Z" fill="${a}"/><path d="M23 39h54l-5 41c-1 7-4 9-11 9H39c-7 0-10-2-11-9Z" fill="${b}"/>`},
+  {name:'植物',en:'Plant',draw:([a,b])=>`<path d="M51 78V58c0-20-11-31-19-34M52 68c4-16 13-22 23-26" fill="none" stroke="${a}" stroke-width="8" stroke-linecap="round"/><path d="M5 5C39 3 53 14 43 36 22 53 7 41 5 5ZM94 20c-1 28-15 37-32 27-11-19 0-31 32-27Z" fill="${a}"/><path d="M31 70h40l-4 24c0 4-2 5-6 5H41c-4 0-6-1-6-5Z" fill="${b}"/>`},
+  {name:'对话',en:'Chat',draw:([a,b])=>`<path d="M50 5a45 45 0 1 1-20 85L8 95c-3 1-4 0-3-3l6-20A45 45 0 0 1 50 5Z" fill="${a}"/><path d="M31 40h38M31 61h24" stroke="${b}" stroke-width="8" stroke-linecap="round"/>`},
+  {name:'硬盘',en:'Drive',draw:([a,b])=>`<path d="m18 12-13 42h90L82 12c-1-5-5-7-10-7H28c-5 0-9 2-10 7Z" fill="${b}"/><rect x="5" y="52" width="90" height="41" rx="7" fill="${a}"/><path d="M28 73h18" stroke="${b}" stroke-width="9" stroke-linecap="round"/><circle cx="73" cy="73" r="6.5" fill="${b}"/>`},
+  {name:'图片',en:'Image',draw:([a,b,c])=>`<rect x="8" y="8" width="84" height="84" rx="10" fill="${a}"/><circle cx="65" cy="35" r="11.5" fill="${b}"/><path d="M50 70c15-8 30-7 42-2v14c0 7-4 10-10 10H50Z" fill="${b}"/><path d="M8 51c34-8 54 11 59 41H18c-7 0-10-4-10-10Z" fill="${b}"/><path d="M67 92C62 66 44 50 24 50" fill="none" stroke="${c}" stroke-width="6"/>`},
+  {name:'打字机',en:'Typewriter',draw:([a,b])=>`<path d="M25 8h50c5 0 8 4 8 9v28H17V17c0-5 3-9 8-9Z" fill="${a}"/><path d="M14 45c0-5 5-8 10-8h15v5a11 11 0 0 0 22 0v-5h15c5 0 10 3 10 8v12l10 20v10c0 5-4 9-9 9H13c-5 0-9-4-9-9V77l10-20Z" fill="${b}"/><path d="M9 52h7M84 52h7" stroke="${b}" stroke-width="10" stroke-linecap="round"/><path d="M28 67h7M48 67h7M68 67h7M28 83h46" stroke="${a}" stroke-width="7" stroke-linecap="round"/>`},
+  {name:'博物馆',en:'Museum',draw:([a,b])=>`<path d="M13 40h74v40H13Z" fill="${b}"/><path d="M30 40v39M60 40v39" stroke="${a}" stroke-width="12"/><rect x="5" y="79" width="90" height="18" rx="5" fill="${a}"/><path d="m8 33 37-25c3-2 7-2 10 0l37 25c6 4 4 12-3 12H11c-7 0-9-8-3-12Z" fill="${a}"/>`}
+];
+
+// Original inner-core palettes, in the same order as the twelve existing agents.
+const corePalettes = [
+ ['#ed42cf','#ffe6a0','#9e23f3'], ['#b39bff','#f3a14a','#dd3965'],
+ ['#f6be76','#ef4c80','#a845fc'], ['#66dcbd','#527cfc','#c3e56f'],
+ ['#ef5fbc','#906cff','#e77c8d'], ['#75dbb5','#548cff','#dbed5a'],
+ ['#f7999f','#ffe3ad','#f7999f'], ['#397fc9','#396cec','#397fc9'],
+ ['#d2b3ff','#d183f7','#a289ee'], ['#37c6ef','#6466ff','#5edfff'],
+ ['#6fd0d2','#c953dc','#8aafd9'], ['#f891b3','#ba5ae3','#e57abf']
+];
+function coreIconSVG(iconIndex, palette) {
+ return `<svg viewBox="-5 0 110 105" aria-hidden="true">${coreIcons[iconIndex].draw(palette)}</svg>`;
+}
+function agentIconMarkup(agent, index) {
+ const size=index===9?52:65, x=index===9?38:31.5, y=index===9?51:32;
+ return `<g class="lfa-core-icon" data-icon="${agent.icon}" transform="translate(${x} ${y}) scale(${size/100})">${coreIcons[agent.icon].draw(corePalettes[index])}</g>`;
+}
+
+/* Existing silhouettes and expressions with reference icon cores. */
+const agents = [
+  {
+    "name": "灵感",
+    "en": "Spark",
+    "description": "一束暖暖的灵感，正在透明的小脑袋里悄悄发光。",
+    "path": "M44 20C56 7 79 12 87 27C109 25 124 47 111 66C119 85 108 112 87 112C77 117 67 109 62 103C45 121 21 113 16 96C10 88 13 75 15 69C-1 54 6 34 24 31C28 24 33 21 44 20Z",
+    "eyes": "<path d=\"M49 48L44 68M64 49L59 68\"/>",
+    "tilt": -6,
+    "icon": 0
+  },
+  {
+    "name": "甜心",
+    "en": "Sweet Tooth",
+    "description": "把一点点甜，藏进今天的心情。每一段日程，也可以很柔软。",
+    "path": "M42 22C56 9 77 13 87 25C108 26 123 48 113 66C123 88 108 113 89 111C75 117 66 110 60 106C44 121 21 113 16 98C9 88 13 76 15 69C1 53 13 30 31 29Z",
+    "eyes": "<path d=\"M55 41L54 53M69 39L68 51\"/>",
+    "tilt": 5,
+    "icon": 1
+  },
+  {
+    "name": "眨眼",
+    "en": "A Little Wink",
+    "description": "发现了一个好点子。嘘，这是只属于我们的默契。",
+    "path": "M49 23C63 9 87 15 92 33C110 31 124 45 119 61C117 71 109 77 101 79C108 95 97 114 80 115C67 119 58 113 52 106C33 120 10 106 13 87C0 74 2 54 19 45C20 30 34 21 49 23Z",
+    "eyes": "<path d=\"M49 54L44 74M68 57L57 66L67 75\"/>",
+    "tilt": -7,
+    "icon": 2
+  },
+  {
+    "name": "出神",
+    "en": "Daydream",
+    "description": "思绪转了一个圈，又一个圈。正在自己的小宇宙漫游。",
+    "path": "M45 25C58 12 78 16 88 28C108 28 122 47 116 64C112 74 115 81 111 93C106 109 87 108 77 104C64 111 51 107 44 105C24 112 9 100 10 82C1 66 6 47 23 43C25 33 32 27 45 25Z",
+    "eyes": "<g class=\"lfa-spiral\" stroke-width=\"1.6\"><path d=\"M40 74C24 79 24 57 36 59C47 61 43 74 35 71C29 69 33 62 37 65C40 68 35 70 34 67\"/><path d=\"M65 82C49 87 49 65 61 67C72 69 68 82 60 79C54 77 58 70 62 73C65 76 60 78 59 75\"/></g>",
+    "tilt": 1,
+    "icon": 3
+  },
+  {
+    "name": "晕乎",
+    "en": "Dizzy Daisy",
+    "description": "信息有一点多，世界有一点转。让我们慢慢来。",
+    "path": "M43 23C58 7 79 14 88 30C108 26 123 43 115 62C111 70 106 74 102 76C117 91 105 113 86 114C75 118 66 110 61 106C42 122 20 111 18 94C1 90 4 68 14 61C1 43 16 27 33 30Z",
+    "eyes": "<g stroke-width=\"1.6\"><path d=\"M45 62C29 67 29 45 41 47C52 49 48 62 40 59C34 57 38 50 42 53C45 56 40 58 39 55\"/><path d=\"M70 70C54 75 54 53 66 55C77 57 73 70 65 67C59 65 63 58 67 61C70 64 65 66 64 63\"/></g>",
+    "tilt": 6,
+    "icon": 4
+  },
+  {
+    "name": "探头",
+    "en": "Peekaboo",
+    "description": "藏在小小的壳里，偷偷看看外面的世界。你也在看我吗？",
+    "path": "M47 29C63 17 82 23 91 36C109 36 120 53 113 69C120 82 113 101 99 104C89 111 75 106 67 105C54 113 42 108 36 105C17 109 6 98 10 83C1 69 9 49 25 47C28 36 36 30 47 29Z",
+    "eyes": "<path d=\"M35 79L34 84M48 78L47 85\"/>",
+    "tilt": -5,
+    "icon": 5
+  },
+  {
+    "name": "心动",
+    "en": "Supernova",
+    "description": "有一颗小太阳，在胸口“砰”地亮了一下。",
+    "path": "M50 24C65 6 90 10 95 31C114 30 126 46 116 64C112 71 108 77 105 80C119 97 107 117 90 115C74 118 65 109 59 106C40 119 17 119 16 98C13 88 20 79 20 75C3 67 5 43 10 34C20 23 36 31 40 30Z",
+    "eyes": "<path d=\"M43 50L44 69M57 48L57 68\"/>",
+    "tilt": -6,
+    "icon": 6
+  },
+  {
+    "name": "安静",
+    "en": "Soft Silence",
+    "description": "不用一直说话。安安静静地陪着，也很好。",
+    "path": "M44 25C58 12 81 17 87 34C107 35 120 50 112 68C119 86 106 104 90 101C77 116 61 108 54 102C37 112 20 104 21 91C1 89 1 69 13 59C8 40 22 29 37 30Z",
+    "eyes": "<path d=\"M55 45L53 55M69 46L67 56\"/>",
+    "tilt": 4,
+    "icon": 7
+  },
+  {
+    "name": "开心",
+    "en": "Happy Pocket",
+    "description": "一口装下今天的好心情。笑一笑，紫色也会变甜。",
+    "path": "M44 23C59 9 80 17 88 31C109 31 123 48 114 67C123 88 112 111 91 109C78 118 66 111 60 104C43 117 20 112 17 95C4 88 7 72 13 64C1 49 16 31 33 31Z",
+    "eyes": "<path d=\"M48 46L48 56M62 47L62 57\"/>",
+    "tilt": -3,
+    "icon": 8
+  },
+  {
+    "name": "躲猫猫",
+    "en": "Little Hideaway",
+    "description": "缩成一团柔软的小云。今天想被轻轻地发现。",
+    "path": "M39 47C52 32 78 32 87 45C105 42 117 57 114 72C120 80 120 100 111 105C91 109 71 108 64 108C49 109 29 109 15 108C4 105 5 95 10 82C9 61 20 47 39 47Z",
+    "eyes": "<path d=\"M37 77L38 77M51 79L52 79\"/>",
+    "tilt": 0,
+    "icon": 9
+  },
+  {
+    "name": "好奇",
+    "en": "Curious Cloud",
+    "description": "头歪一点，问题再多一点。每一件小事都值得好奇。",
+    "path": "M45 24C58 11 81 15 88 31C109 27 125 44 116 62C113 73 102 77 99 78C111 95 99 117 80 113C66 118 56 108 52 104C32 116 11 104 14 86C0 83 1 63 13 54C17 35 30 29 45 24Z",
+    "eyes": "<path d=\"M63 39Q69 48 70 59M77 36Q84 47 84 57\"/>",
+    "tilt": 4,
+    "icon": 10
+  },
+  {
+    "name": "温柔",
+    "en": "Warm Embrace",
+    "description": "粉红色的温度，刚刚好。给你一个透明的拥抱。",
+    "path": "M45 24C57 10 79 13 87 30C107 30 124 45 114 64C117 83 108 95 92 96C86 116 65 119 52 105C35 119 14 106 16 88C0 81 0 60 14 53C19 36 31 29 45 24Z",
+    "eyes": "<path d=\"M52 36Q46 44 44 54M65 38Q59 46 57 55\"/>",
+    "tilt": 4,
+    "icon": 11
+  }
+];
+
+function agentSVG(index, prefix='card', coreIndex=null) {
+ const a={...agents[index],icon:coreIndex??agents[index].icon},id=`${prefix}-${index}`;
+ return `<svg class="lfa-svg" viewBox="0 0 128 128" role="img" aria-label="${a.name}：半透明蓝紫色花瓣智能体"><defs>
+ <path id="${id}-shape" d="${a.path}"/>
+ <clipPath id="${id}-clip"><use href="#${id}-shape"/></clipPath>
+ <linearGradient id="${id}-base" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#2D2BFF"/><stop offset=".5" stop-color="#4941FF"/><stop offset="1" stop-color="#6358FF"/></linearGradient>
+ <radialGradient id="${id}-haze" cx="45%" cy="80%" r="65%"><stop stop-color="#6358ff" stop-opacity=".20"/><stop offset=".55" stop-color="#5148ff" stop-opacity=".09"/><stop offset="1" stop-color="#8b82ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${id}-rim"><stop offset=".48" stop-color="#5148ff" stop-opacity="0"/><stop offset=".79" stop-color="#918aff" stop-opacity=".10"/><stop offset="1" stop-color="#b2adff" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="${id}-edge" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#c3c6ff" stop-opacity=".73"/><stop offset=".3" stop-color="#9b9aff" stop-opacity=".21"/><stop offset=".65" stop-color="#4941ff" stop-opacity=".1"/><stop offset="1" stop-color="#a29aff" stop-opacity=".37"/></linearGradient>
+ <filter id="${id}-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.15"/></filter>
+ <filter id="${id}-bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="${id}-surface" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter>
+ </defs>
+ <g transform="rotate(${a.tilt} 64 64)">
+ <use href="#${id}-shape" fill="#5148ff" opacity=".15" filter="url(#${id}-soft)"/>
+ <g clip-path="url(#${id}-clip)">
+ <use class="lfa-shell-fill" href="#${id}-shape" fill="url(#${id}-base)"/>
+ <g class="lfa-core" opacity=".83">${agentIconMarkup(a,index)}</g>
+ <use href="#${id}-shape" fill="url(#${id}-haze)"/>
+ <use href="#${id}-shape" fill="none" stroke="#9290ff" stroke-width="7" opacity=".24" filter="url(#${id}-bloom)"/>
+ <use href="#${id}-shape" fill="none" stroke="url(#${id}-edge)" stroke-width="2.5" filter="url(#${id}-soft)"/>
+ <use href="#${id}-shape" fill="none" stroke="url(#${id}-edge)" stroke-width=".6" opacity=".55"/>
+ </g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9e9" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#${id}-bloom)">${a.eyes}</g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}-surface)">${a.eyes}</g>
+ </g></svg>`;
+}
+
+window.LeefAvatarCatalog={agents,coreIcons,corePalettes,agentSVG,coreIconSVG};
+})();
+
+/* All illustration geometry comes from the existing transparent-agent collection. */
+(() => {
+ 'use strict';
+ const {agents,coreIcons,corePalettes,agentSVG,coreIconSVG}=window.LeefAvatarCatalog;
+ const taskCores={search:2,explain:13,chat:13,versions:1,history:1,relations:10,pin:4,organize:14};
+ let serial=0;
+ const randomVariant=()=>Math.floor(Math.random()*agents.length);
+ const normalize=v=>Math.max(0,Math.min(agents.length-1,Number.isInteger(Number(v))?Number(v):0));
+ const styles=`
+ :host{display:inline-block;aspect-ratio:1/1;line-height:0;vertical-align:middle;flex-shrink:0;contain:style;user-select:none;-webkit-user-select:none}
+ .lfa-frame{display:block;width:100%;height:100%;aspect-ratio:1/1;pointer-events:none}
+ .lfa-svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:none}
+ .lfa-shell-fill{opacity:var(--lfa-shell-opacity,.8)}
+ .lfa-core{filter:blur(var(--lfa-core-blur,3px));transform-origin:64px 64px}
+ :host([state=idle]) .lfa-frame{animation:lfa-breathe 5s ease-in-out infinite}
+ :host([state=working]) .lfa-core{animation:lfa-working 1.3s ease-in-out infinite}
+ :host([paused]) .lfa-frame,:host([paused]) .lfa-core{animation:none!important}
+ @keyframes lfa-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+ @keyframes lfa-working{0%,100%{opacity:.7}50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.lfa-frame,.lfa-core{animation:none!important;transition:none!important}}
+ `;
+ class LeefAvatar extends HTMLElement{
+  static get observedAttributes(){return ['variant','core','task','state','label'];}
+  constructor(){super();this._variant=randomVariant();this._id='lfa-'+(++serial);this._key='';this.attachShadow({mode:'open'});}
+  connectedCallback(){
+   this.classList.add('lfa-avatar');if(!this.hasAttribute('variant'))this.setAttribute('variant',String(this._variant));
+   this.setAttribute('role','img');this._ready=true;this.paint();
+  }
+  attributeChangedCallback(){if(this._ready)this.paint();}
+  get variant(){return this._variant;}
+  get coreIndex(){
+   if(this.hasAttribute('core')){const v=Number(this.getAttribute('core'));if(Number.isInteger(v)&&coreIcons[v])return v;}
+   return taskCores[this.getAttribute('task')]??agents[this._variant].icon;
+  }
+  setTask(task='idle'){if(this.getAttribute('task')!==task)this.setAttribute('task',task);}
+  paint(){
+   this._variant=normalize(this.getAttribute('variant')??this._variant);const core=this.coreIndex,key=this._variant+'/'+core;
+   this.dataset.variant=String(this._variant);this.dataset.core=String(core);this.dataset.coreName=coreIcons[core].name;
+   if(key!==this._key){
+    this._key=key;this.shadowRoot.innerHTML='<style>'+styles+'</style><span class="lfa-frame">'+agentSVG(this._variant,this._id,core).replace('role="img"','aria-hidden="true"').replace(/ aria-label="[^"]*"/,'')+'</span>';
+   }
+   this.setAttribute('aria-label',this.getAttribute('label')||'LEEF · '+agents[this._variant].name+' · '+coreIcons[core].name);
+  }
+ }
+ customElements.define('leef-avatar',LeefAvatar);
+ window.LeefAvatar=Object.freeze({
+  create({variant,core,task='idle',state='static',className='',label='LEEF 智能体'}={}){
+   const n=document.createElement('leef-avatar');if(variant!==undefined)n.setAttribute('variant',String(normalize(variant)));if(core!==undefined)n.setAttribute('core',String(core));n.setAttribute('task',task);n.setAttribute('state',state);n.setAttribute('label',label);n.className=className;return n;
+  },
+  randomVariant,
+  variants:agents.map((a,i)=>({index:i,name:a.name,en:a.en,description:a.description,icon:a.icon})),
+  icons:coreIcons.map((i,index)=>({index,name:i.name,en:i.en})),
+  palettes:corePalettes.map(p=>[...p]),
+  iconSVG:(index,variant=0)=>coreIconSVG(index,corePalettes[normalize(variant)]),
+  taskCores:Object.freeze({...taskCores})
+ });
+})();
+
+(() => {
+ 'use strict';
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+ const nav=$('.v5-nav'),menu=$('#v5-menu'),menuButton=$('.v5-menu-toggle');
+ function closeMenu(){nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}
+ menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menuButton.setAttribute('aria-expanded',String(open));});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+ matchMedia('(min-width:701px)').addEventListener('change',closeMenu);
+ const dialog=$('#v5-version-dialog');$('#v5-version-button').addEventListener('click',()=>dialog.showModal());dialog.querySelector('.v5-dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+ const agents=LeefAvatar.variants,cores=LeefAvatar.icons;
+ const preference=read('leef.v4.appearance',{default:null,files:{},types:{}});preference.files=preference.files||{};preference.types=preference.types||{};
+ const valid=n=>Number.isInteger(n)&&n>=0&&n<agents.length;
+ let selected=valid(preference.default)?preference.default:8,rotation=selected*30,dragging=false,moved=false,suppressClick=false,lastAngle=0,startX=0,startY=0;
+ const wheel=$('#v5-wheel'),orbit=$('#v5-wheel-orbit'),preview=$('#v5-selected-agent'),hero=$('#v5-hero-agent');
+ const coreChoices=read('leef.v5.coreChoices',{}),material=read('leef.v5.material',{opacity:70,frost:60});
+ material.opacity=Number.isFinite(+material.opacity)?Math.max(20,Math.min(100,+material.opacity)):70;material.frost=Number.isFinite(+material.frost)?Math.max(0,Math.min(100,+material.frost)):60;
+ const buttons=agents.map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='v5-wheel-item';b.style.setProperty('--base',i*30+'deg');b.dataset.variant=String(i);b.setAttribute('aria-label','选择'+a.name);b.append(LeefAvatar.create({variant:i,label:a.name}));b.addEventListener('click',()=>choose(i));orbit.append(b);return b;});
+ const coreButtons=cores.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='v5-core-option';b.setAttribute('aria-label','内芯：'+c.name);b.title=c.name;b.dataset.core=String(i);b.addEventListener('click',()=>{coreChoices[selected]=i;write('leef.v5.coreChoices',coreChoices);renderCore();});$('#v5-core-grid').append(b);return b;});
+ function coreIndex(){const value=coreChoices[selected];return Number.isInteger(value)&&value>=0&&value<cores.length?value:agents[selected].icon;}
+ function renderCore(){const index=coreIndex();preview.setAttribute('core',String(index));coreButtons.forEach((b,i)=>{b.innerHTML=LeefAvatar.iconSVG(i,selected);b.setAttribute('aria-pressed',String(i===index));});}
+ function paint(){orbit.style.setProperty('--rotation',rotation+'deg');buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));preview.setAttribute('variant',String(selected));preview.setAttribute('label','当前形象：'+agents[selected].name);$('#v5-look-name').textContent=agents[selected].name;$('#v5-look-description').textContent=agents[selected].description;$('#v5-wheel-index').textContent=String(selected+1).padStart(2,'0')+' / 12';renderCore();}
+ function choose(index){const delta=((index-selected+18)%12)-6;rotation+=delta*30;selected=(index+12)%12;$('#v5-save-feedback').textContent='';paint();}
+ function step(direction){rotation+=direction*30;selected=((Math.round(rotation/30)%12)+12)%12;$('#v5-save-feedback').textContent='';paint();}
+ const angle=e=>{const r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;};
+ wheel.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging=true;moved=false;startX=e.clientX;startY=e.clientY;lastAngle=angle(e);wheel.classList.add('is-dragging');});
+ wheel.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.hypot(e.clientX-startX,e.clientY-startY)>7)moved=true;if(!moved)return;if(!wheel.hasPointerCapture(e.pointerId))wheel.setPointerCapture(e.pointerId);const a=angle(e),delta=((a-lastAngle+540)%360)-180;rotation-=delta;lastAngle=a;selected=((Math.round(rotation/30)%12)+12)%12;paint();});
+ function finishDrag(e){if(!dragging)return;dragging=false;wheel.classList.remove('is-dragging');if(wheel.hasPointerCapture(e.pointerId))wheel.releasePointerCapture(e.pointerId);if(moved){suppressClick=true;rotation=Math.round(rotation/30)*30;paint();setTimeout(()=>suppressClick=false,0);}}
+ wheel.addEventListener('pointerup',finishDrag);window.addEventListener('pointerup',finishDrag);wheel.addEventListener('pointercancel',finishDrag);wheel.addEventListener('lostpointercapture',()=>{dragging=false;wheel.classList.remove('is-dragging');});
+ wheel.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
+ wheel.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();if(e.key==='Home')choose(0);else if(e.key==='End')choose(11);else step(['ArrowRight','ArrowDown'].includes(e.key)?1:-1);buttons[selected].focus({preventScroll:true});}});
+ let wheelTime=0;wheel.addEventListener('wheel',e=>{if(!wheel.contains(document.activeElement))return;e.preventDefault();if(performance.now()-wheelTime<180)return;wheelTime=performance.now();step(Math.sign(e.deltaX||e.deltaY));},{passive:false});
+ $('#v5-wheel-prev').addEventListener('click',()=>step(-1));$('#v5-wheel-next').addEventListener('click',()=>step(1));
+ function applyMaterial(){preview.style.setProperty('--lfa-shell-opacity',String(.55+(material.opacity/100)*.35));preview.style.setProperty('--lfa-core-blur',material.frost/20+'px');$('#v5-opacity').value=String(material.opacity);$('#v5-frost').value=String(material.frost);$('#v5-opacity-output').value=material.opacity+'%';$('#v5-frost-output').value=material.frost+'%';}
+ for(const [id,key]of [['v5-opacity','opacity'],['v5-frost','frost']])$('#'+id).addEventListener('input',e=>{material[key]=Number(e.target.value);applyMaterial();write('leef.v5.material',material);});
+ $('#v5-reset-material').addEventListener('click',()=>{material.opacity=70;material.frost=60;delete coreChoices[selected];write('leef.v5.coreChoices',coreChoices);write('leef.v5.material',material);applyMaterial();renderCore();});
+ $('#v5-save-look').addEventListener('click',()=>{preference.default=selected;const saved=write('leef.v4.appearance',preference);hero.setAttribute('variant',String(selected));$('#v5-save-feedback').textContent=saved?'已设为默认形象，单独设置过的文件保留原形象。':'形象已预览；当前浏览器暂时无法保存偏好。';});
+ hero.setAttribute('variant',String(selected));paint();applyMaterial();
+ // An explicit, playable storyboard while the final product film is being made.
+ const player=$('#v5-film-player'),progress=$('#v5-film-progress'),toggle=$('#v5-film-toggle'),overlay=$('#v5-film-play'),timeLabel=$('#v5-film-time');let filmTime=0,playing=false,lastTick=0,frame=null,scene=-1;
+ const time=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
+ function renderFilm(){const next=Math.min(2,Math.floor(filmTime/6));if(next!==scene){scene=next;$$('[data-film-scene]').forEach((n,i)=>{n.hidden=i!==scene;n.classList.toggle('is-active',i===scene);});}progress.value=String(filmTime);progress.setAttribute('aria-valuetext',time(filmTime)+'，共18秒');timeLabel.textContent=time(filmTime)+' / 00:18';toggle.textContent=playing?'暂停':'播放';toggle.setAttribute('aria-label',playing?'暂停演示':'播放演示');player.classList.toggle('is-playing',playing);overlay.hidden=playing||(filmTime>0&&filmTime<18);overlay.lastElementChild.textContent=filmTime>=18?'再看一次':'播放演示';overlay.setAttribute('aria-label',filmTime>=18?'重新播放交互演示预览':'播放交互演示预览');}
+ function tick(now){if(!playing)return;if(lastTick)filmTime=Math.min(18,filmTime+(now-lastTick)/1000);lastTick=now;if(filmTime>=18){playing=false;frame=null;}renderFilm();if(playing)frame=requestAnimationFrame(tick);}
+ function play(){if(filmTime>=18)filmTime=0;if(playing)return;playing=true;lastTick=0;renderFilm();frame=requestAnimationFrame(tick);}
+ function pause(){playing=false;cancelAnimationFrame(frame);frame=null;lastTick=0;renderFilm();}
+ overlay.addEventListener('click',play);toggle.addEventListener('click',()=>playing?pause():play());$('#v5-film-restart').addEventListener('click',()=>{filmTime=0;scene=-1;if(playing)pause();play();});progress.addEventListener('input',e=>{const value=Number(e.target.value);pause();filmTime=value;renderFilm();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&playing)pause();},{threshold:0}).observe(player);renderFilm();
+ window.LEEFV5={choose,step,get selected(){return selected},get filmTime(){return filmTime},get playing(){return playing}};
+})();
+</script></body></html>

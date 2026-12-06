@@ -6,7 +6,10 @@
   const pause = controls.querySelector('[data-scene-pause]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const sceneLengths = [10800, 11800, 12500];
-  const transitionTime = 780;
+  const transitionTime = 1050;
+  const gsap = window.gsap;
+  if (gsap) viewport.setAttribute('data-wheel-3d', '');
+  let orbitTween;
   let active = 0;
   let visible = false;
   let paused = false;
@@ -33,20 +36,54 @@
     }
     if (running && runningSince === null) {
       runningSince = performance.now();
-      timer = setTimeout(() => show(active + 1, 1), remaining);
+      timer = setTimeout(() => {
+        if (active === scenes.length - 1) viewport.dispatchEvent(new Event('leef:scene-cycle'));
+        show(active + 1, 1);
+      }, remaining);
     }
   }
 
   function settle() {
     clearTimeout(settleTimer);
+    orbitTween?.kill();
+    orbitTween = undefined;
     scenes.forEach((scene, index) => {
       scene.removeAttribute('data-entering');
       scene.removeAttribute('data-leaving');
+      scene.removeAttribute('data-orbiting');
+      if (gsap) gsap.set(scene, {clearProps:'transform,opacity'});
       if (index !== active) {
         scene.hidden = true;
         scene.removeAttribute('data-playing');
       }
     });
+  }
+
+  function turnOnArc(outgoing, incoming, direction) {
+    const way = direction > 0 ? 1 : -1;
+    const radius = viewport.clientWidth * .68;
+    const sweep = Math.PI * .39;
+    const progress = { value: 0 };
+    outgoing.setAttribute('data-orbiting', '');
+    incoming.setAttribute('data-orbiting', '');
+    function pose(scene, theta) {
+      const depth = Math.cos(theta);
+      gsap.set(scene, {
+        x: Math.sin(theta) * radius,
+        y: (1 - depth) * viewport.clientHeight * .13,
+        z: (depth - 1) * radius,
+        rotationY: theta * 180 / Math.PI,
+        opacity: Math.max(0, (depth - Math.cos(sweep)) / (1 - Math.cos(sweep))),
+        transformOrigin: '50% 50%'
+      });
+    }
+    function render() {
+      pose(outgoing, -way * sweep * progress.value);
+      pose(incoming, way * sweep * (1 - progress.value));
+    }
+    render();
+    orbitTween = gsap.to(progress, {value:1, duration:transitionTime/1000,
+      ease:'power2.inOut', onUpdate:render, onComplete:settle});
   }
 
   function show(next, direction) {
@@ -66,11 +103,13 @@
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === active)));
     if (reduceMotion.matches) {
       settle();
+    } else if (gsap) {
+      turnOnArc(outgoing, incoming, direction);
     } else {
       const way = direction > 0 ? 'next' : 'previous';
       incoming.dataset.entering = way;
       outgoing.dataset.leaving = way;
-      settleTimer = setTimeout(settle, transitionTime);
+      settleTimer = setTimeout(settle, 780);
     }
     remaining = sceneLengths[active];
     runningSince = null;
@@ -140,17 +179,42 @@
   let pending = 0;
   let ready = false;
   let flying = false;
+  let dockReady = false;
+  const parkedDock = document.createElement('img');
+  parkedDock.className = 'hardware-dock-waiting';
+  parkedDock.alt = '';
+  parkedDock.setAttribute('aria-hidden','true');
+  landing.prepend(parkedDock);
+  function dockLoaded() {
+    if (!parkedDock.naturalWidth) return;
+    dockReady = true;
+    landing.setAttribute('data-dock-ready','');
+    schedule();
+  }
+  parkedDock.addEventListener('load', dockLoaded);
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== iframe.contentWindow ||
+        event.data?.type !== 'leef-hardware-dock-preview') return;
+    const image = event.data.dataUrl;
+    if (typeof image === 'string' && image.startsWith('data:image/png;base64,')) {
+      parkedDock.src = image;
+      if (parkedDock.complete) dockLoaded();
+    }
+  });
   const clamp = (value) => Math.max(0, Math.min(1, value));
   const ease = (value) => value * value * (3 - 2 * value);
 
   function send(active, progress = 0) {
-    iframe.contentWindow?.postMessage({type:'leef-hardware-journey', active, progress}, location.origin);
+    iframe.contentWindow?.postMessage({type:'leef-hardware-journey', active, progress,
+      separateDock: dockReady}, location.origin);
   }
 
   function update() {
     pending = 0;
     const vh = innerHeight;
-    const casesTop = cases.getBoundingClientRect().top;
+    const end = cases.querySelector('.case-sort-end');
+    const flightStart = end?.getClientRects().length ? end : cases.querySelector('.case-sort') || cases;
+    const casesTop = flightStart.getBoundingClientRect().top;
     const slot = landing.getBoundingClientRect();
     const startY = vh * .67;
     const dockY = Math.min(vh * .57, vh - slot.height * .55);
@@ -185,7 +249,13 @@
   function schedule() {
     if (!pending) pending = requestAnimationFrame(update);
   }
-  function loaded() { ready = true; schedule(); }
+  function loaded() {
+    ready = true;
+    dockReady = false;
+    landing.removeAttribute('data-dock-ready');
+    iframe.contentWindow?.postMessage({type:'leef-hardware-dock-request'}, location.origin);
+    schedule();
+  }
   iframe.addEventListener('load', loaded);
   if (iframe.contentDocument?.readyState === 'complete' && iframe.contentDocument.URL !== 'about:blank') loaded();
   window.addEventListener('scroll', schedule, {passive:true});

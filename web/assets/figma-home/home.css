@@ -5,7 +5,7 @@ body.merge-home {
   --leef-lavender: #8075ff;
   --leef-line: #e4e1ff;
   --leef-paper: #f7f6ff;
-  --leef-display: "FZYaSongS-H-GB", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --leef-display: var(--leef-sans, sans-serif);
   --v5-text: var(--leef-ink);
   --v5-muted: var(--leef-copy);
   --v5-line: var(--leef-line);
@@ -29,13 +29,13 @@ body.merge-home {
 .merge-home .figma-hero .hero-copy { width: min(100%, 1440px); height: clamp(615px, 51.11vw, 736px); min-height: 0; margin: auto; }
 .figma-hero .hero-copy > img { position: absolute; pointer-events: none; }
 .figma-hero-letters { left: 8.35%; top: 6.4%; width: 84.5%; height: auto; opacity: .96; }
-.figma-hero-character { top: 14.1%; left: 34.5%; width: 32.64%; animation: leef-hero-hover 7s ease-in-out infinite; }
-.figma-hero-accent { top: 21.7%; left: 18.7%; width: 7.55%; transform: rotate(-17.4deg); }
+.figma-hero-character { top: 14.1%; left: 34.5%; width: 32.64%; animation: leef-home-agent-float 12s ease-in-out infinite; }
+.figma-hero-accent { top: 11.21%; left: 17.71%; width: 7.55%; transform: rotate(-17.4deg); animation: leef-home-accent-float 12s ease-in-out infinite; }
 .figma-hero-wordmark { top: 41.03%; left: 19.3%; width: 61.6%; height: auto; z-index: 2; }
-.merge-home .figma-hero .figma-hero-custom { width: 32.64%; top: 14.1%; left: 34.5%; transform: none; animation: leef-hero-hover 7s ease-in-out infinite; }
+.merge-home .figma-hero .figma-hero-custom { width: 32.64%; top: 14.1%; left: 34.5%; transform: none; animation: leef-home-agent-float 12s ease-in-out infinite; }
 .figma-hero-custom[hidden], .figma-hero:has(.figma-hero-custom:not([hidden])) .figma-hero-character { display: none; }
 .figma-hero-kicker { position: absolute; top: 6.65%; margin: 0; color: #e1e3ff; font-size: 14px; letter-spacing: .06em; }
-.merge-home .figma-hero h1 { top: 26.9%; margin: 0; color: #fff; font: 700 clamp(30px, 3.47vw, 50px)/1.18 var(--leef-display); letter-spacing: .04em; }
+.merge-home .figma-hero h1 { top: 12.77%; left: 5.56%; right: 1.25%; margin: 0; color: #fff; font: 700 clamp(30px, 3.61vw, 52px)/1.135 var(--leef-display); letter-spacing: 0; }
 .merge-home .figma-hero .hero-description { top: 78.94%; bottom: auto; color: var(--leef-copy); font-size: 14px; line-height: 1.24; }
 .merge-home .figma-hero .v5-hero-actions { top: 89.87%; bottom: auto; }
 .figma-hero .v5-hero-actions .v5-button:first-child { background: #5546ff url("hero-button.png") center / 100% 100%; }
@@ -48,6 +48,17 @@ body.merge-home {
 @keyframes leef-hero-hover {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-9px) rotate(1deg); }
+}
+@keyframes leef-home-agent-float {
+  0%, 100% { transform: translate3d(0,-10px,0); }
+  50% { transform: translate3d(0,20px,0); }
+}
+@keyframes leef-home-accent-float {
+  0%, 100% { transform: translate3d(0,-5px,0) rotate(-17.4deg); }
+  50% { transform: translate3d(0,10px,0) rotate(-17.4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figma-hero-character, .figma-hero-accent, .merge-home .figma-hero .figma-hero-custom { animation: none; }
 }
 
 .merge-home .figma-problem { position: relative; isolation: isolate; width: min(100%, 1440px); min-height: clamp(690px, 59.64vw, 859px); margin: 0 auto; padding: 0; overflow: hidden; background: #fff; }
@@ -140,6 +151,18 @@ body.merge-home {
   min-height: 44px; padding: 0 12px; color: var(--leef-copy); border: 0;
   border-radius: 8px; background: none; text-decoration: underline; text-underline-offset: .25em;
 }
+.leef-windows-status {
+  width: min(calc(100% - 40px), 36rem);
+  margin: 22px auto 0;
+  padding: 14px 18px;
+  border: 1px solid var(--leef-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--leef-ink);
+  text-align: center;
+}
+.leef-windows-status h3 { margin: 0 0 4px; font-size: 16px; }
+.leef-windows-status p { margin: 0; color: var(--leef-copy); font-size: 14px; }
 .figma-problem h2 span, .merge-home .v5-hardware h2 span { display: block; }
 .figma-problem h2 span + span, .merge-home .v5-hardware h2 span + span { margin-top: .29em; }
 .merge-home .v5-hardware .v5-heading { margin-bottom: clamp(38px, 3.7vw, 53px); }
@@ -203,15 +226,16 @@ html:has(.figma-info-dialog[open]) { overflow: hidden; }
   .merge-home .figma-hero .hero-copy { height: 620px; }
   .figma-hero-character, .merge-home .figma-hero .figma-hero-custom { top: 20%; }
   .figma-hero-letters { top: 18%; }
-  .figma-hero-accent { top: 24%; }
+  .figma-hero-accent { top: 13%; left: 15%; }
   .figma-problem-desktop { top: 44%; }
+  .merge-home .v5-feature > .figma-feature-art { width: 100%; height: auto; }
 }
 @media (max-width: 700px) {
   .merge-home .v5-wrap { width: calc(100% - 40px); }
   .merge-home .v5-nav { height: 68px; }
   .merge-home .v5-nav-inner { grid-template-columns: 1fr auto; }
   .merge-home .figma-hero .hero-copy { height: 575px; }
-  .merge-home .figma-hero h1 { top: 17%; font-size: clamp(23px, 5.15vw, 34px); }
+  .merge-home .figma-hero h1 { top: 13%; left: 16px; right: 16px; font-size: clamp(23px, 5.15vw, 34px); }
   .figma-hero-character, .merge-home .figma-hero .figma-hero-custom { top: 24%; width: 59%; left: 20.5%; }
   .figma-hero-accent { top: 31%; left: 10%; width: 14%; }
   .figma-hero-letters { top: 31%; width: 100%; left: 0; }
@@ -226,7 +250,7 @@ html:has(.figma-info-dialog[open]) { overflow: hidden; }
   .figma-problem-desktop { top: 54%; left: 52%; width: 45%; }
   .figma-problem-arrow { left: 40%; top: 58%; width: 14%; }
   .figma-problem-wordmark { width: 80%; top: 81%; }
-  .merge-home .v5-feature-grid { grid-template-columns: 1fr; gap: 50px; }
+  .merge-home .v5-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 50px; }
   .figma-feature { width: min(100%, 430px); margin: 0 auto; }
   .merge-home .v5-features { background: linear-gradient(#fff 0%,#8075ff 15%,#2523ec 38%); }
   .merge-home .v5-hardware .v5-hardware-layout { grid-template-columns: 1fr; }
@@ -240,4 +264,13 @@ html:has(.figma-info-dialog[open]) { overflow: hidden; }
   .figma-experience-agent { left: 63%; top: 0; width: min(33%, 140px); }
   .figma-closing-agent { width: 29%; top: 29%; left: -2%; }
   .merge-home .figma-closing-copy h2 { font-size: clamp(24px,5.2vw,36px); }
+}
+
+@media (max-width: 370px) {
+  .merge-home .v5-nav .v5-logo { gap: 5px; }
+  .merge-home .v5-nav .v5-logo > .figma-nav-icon { width: 36px; height: 36px; }
+  .figma-nav-icon img { width: 97px; height: 36px; }
+  .merge-home .v5-nav .figma-nav-wordmark { width: 70px; }
+  .merge-home .v5-nav-actions { gap: 8px; }
+  .merge-home .v5-nav-actions .v5-button span[aria-hidden="true"] { display: none; }
 }

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  function mount({ demo, model, scrollToWorkbench, onPlaybackChange, functionOne, showFunctionOne }) {
+  function mount({ demo, model, scrollToWorkbench, onPlaybackChange, functionOne, showFunctionOne, organizer }) {
     const guide = document.querySelector('[data-demo-guide]');
     if (!guide) return;
     const hardware = document.getElementById('v4-hardware');
@@ -11,6 +11,7 @@
     const stopButton = status.querySelector('[data-stop-guide]');
     const controls = [...guide.querySelectorAll('[data-guide]')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const fixedWorkbench = document.documentElement.hasAttribute('data-home-workbench-guide');
     let active;
     let highlight;
     let cursorTarget;
@@ -47,14 +48,16 @@
 
     async function moveTo(node, signal) {
       signal.throwIfAborted();
-      const rect = node.getBoundingClientRect();
-      const frame = window.frameElement?.getBoundingClientRect();
-      const parentHeight = frame ? window.parent.innerHeight : innerHeight;
-      const viewportTop = frame ? Math.max(0, 72 - frame.top) : 0;
-      const viewportBottom = frame ? Math.min(innerHeight, parentHeight - frame.top) : innerHeight;
-      const center = rect.top + rect.height / 2;
-      if (center < viewportTop + 18 || center > viewportBottom - 18) {
-        node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      if (!fixedWorkbench) {
+        const rect = node.getBoundingClientRect();
+        const frame = window.frameElement?.getBoundingClientRect();
+        const parentHeight = frame ? window.parent.innerHeight : innerHeight;
+        const viewportTop = frame ? Math.max(0, 72 - frame.top) : 0;
+        const viewportBottom = frame ? Math.min(innerHeight, parentHeight - frame.top) : innerHeight;
+        const center = rect.top + rect.height / 2;
+        if (center < viewportTop + 18 || center > viewportBottom - 18) {
+          node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+        }
       }
       cursorTarget = node;
       position(node);
@@ -136,6 +139,22 @@
         ['硬件端 · 显示工作情境卡片', signal => moveTo(player(), signal)]
       ];
     }
+    function contentGuide() {
+      return [
+        ['电脑端 · 指向交互方案_v3.fig', signal => point('fig', signal)],
+        ['硬件端 · 向下查看文件内容总览', nextScreen],
+        ['硬件端 · 阅读文件总结', signal => moveTo(player(), signal)]
+      ];
+    }
+    function historyGuide() {
+      return [
+        ['电脑端 · 指向交互方案_v3.fig', signal => point('fig', signal)],
+        ['硬件端 · 查看文件内容', nextScreen],
+        ['硬件端 · 查看关联工作环境', nextScreen],
+        ['硬件端 · 向下查看历史工作记录', nextScreen],
+        ['硬件端 · 阅读历史记录', signal => moveTo(player(), signal)]
+      ];
+    }
     function workGuide() {
       return [
         ['电脑端 · 指向交互方案_v3.fig', signal => point('fig', signal)],
@@ -160,9 +179,9 @@
       ];
     }
 
-    function downloadsGuide() {
+    function downloadsGuide(fromDock = false) {
       return [
-        ['电脑端 · 打开图片素材库', signal => press('[data-v4-action="pinterest"]', demo.host, signal)],
+        ['电脑端 · 打开图片素材库', signal => press(fromDock === true ? '[data-app="Safari"]' : '[data-v4-action="pinterest"]', demo.host, signal)],
         ...[0, 1, 2].flatMap(index => [
           ['电脑端 · 打开第 ' + (index + 1) + ' 张图片并选择下载', async signal => {
             if (index) await press('.pin-demo-detail .pin-demo-back', demo.host, signal);
@@ -185,7 +204,41 @@
       ];
     }
 
-    const lessons = { file: fileGuide, work: workGuide, props: propertiesGuide, download: downloadsGuide, voice: voiceGuide };
+    async function waitForOrganize(expected, signal) {
+      for (let i = 0; i < 60; i++) {
+        signal.throwIfAborted();
+        if (organizer.key === expected) return;
+        await wait(100, signal);
+      }
+      throw new Error('整理画面暂未加载');
+    }
+    function organizeSteps(route) {
+      const key = async (signal, from, to, held = 0) => {
+        await waitForOrganize(route + from, signal);
+        await press('#v4-ai-key', hardware, signal, () => organizer.deviceInput(65, held));
+        await waitForOrganize(route + to, signal);
+      };
+      return [
+        ['硬件端 · 响应整理提醒', signal => key(signal, '01', '02')],
+        ['硬件端 · 立即整理', signal => key(signal, '02', '10')],
+        ['硬件端 · 长按左键选择智能识别', signal => key(signal, '10', '20', 650)],
+        ['两端联动 · 确认整理方案', signal => key(signal, '20', '30')],
+        ['整理完成 · 查看分类结果', signal => moveTo(screen, signal)]
+      ];
+    }
+    function organizeGuide() {
+      return [
+        ['电脑端 · 打开 Dock 文件夹', async signal => {
+          await press('[data-app="Folder"]', demo.host, signal);
+          await waitForOrganize('B01', signal);
+        }],
+        ...organizeSteps('B')
+      ];
+    }
+    function browserOrganizeGuide() {
+      return [...downloadsGuide(true), ...organizeSteps('A')];
+    }
+    const lessons = { file: fileGuide, 'file-content': contentGuide, 'file-history': historyGuide, work: workGuide, props: propertiesGuide, download: downloadsGuide, voice: voiceGuide, 'organize-auto': organizeGuide, 'organize-download': browserOrganizeGuide, 'organize-desktop': organizeGuide };
 
     function wait(ms, signal) {
       signal.throwIfAborted();
@@ -221,6 +274,11 @@
       if (active) finish(active, '');
       const script = lessons[control.dataset.guide];
       if (!script) return;
+      // Start new download demonstrations with a clean sample so interrupted/replayed downloads are deterministic.
+      if (['organize-download', 'organize-desktop'].includes(control.dataset.guide)) {
+        closeWindows();
+        demo.reset();
+      }
       const session = { controller: new AbortController() };
       active = session;
       onPlaybackChange(true);
@@ -229,12 +287,14 @@
       stopButton.hidden = false;
       control.setAttribute('aria-pressed', 'true');
       closeWindows();
+      if (organizer?.key) organizer.close();
       cursor.hidden = false;
       cursor.style.transition = 'none';
-      position(control);
+      const cursorStart = control.getClientRects().length ? control : demo.shell;
+      position(cursorStart);
       cursor.getBoundingClientRect();
       cursor.style.removeProperty('transition');
-      cursorTarget = control;
+      cursorTarget = cursorStart;
       scrollToWorkbench();
 
       try {
@@ -260,11 +320,33 @@
     }
 
     for (const control of controls) control.addEventListener('click', () => play(control));
-    stopButton.addEventListener('click', () => { if (active) finish(active, '演示已停止，可以继续手动操作。'); });
+    guide.querySelector('[data-reset-example]')?.addEventListener('click', () => {
+      if (active) finish(active, '');
+      closeWindows();
+      demo.reset();
+      status.hidden = true;
+    });
+    model.addEventListener('change', event => {
+      if (event.detail !== 'reset') return;
+      if (active) finish(active, '');
+      status.hidden = true;
+    });
+    function stop() {
+      if (active) finish(active, '演示已停止，可以继续手动操作。');
+    }
+
+    stopButton.addEventListener('click', stop);
     document.addEventListener('pointerdown', interrupt, true);
     document.addEventListener('keydown', interrupt, true);
     document.addEventListener('scroll', followTarget, true);
     addEventListener('resize', followTarget);
+    return {
+      play(name) {
+        const control = controls.find(button => button.dataset.guide === name);
+        if (control) return play(control);
+      },
+      stop
+    };
   }
 
   window.LeefDemoGuide = { mount };

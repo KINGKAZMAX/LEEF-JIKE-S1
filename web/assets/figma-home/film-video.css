@@ -1,0 +1,10 @@
+/* V84 · play the supplied 16:9 product film without cropping or fake scenes. */
+#v5-film-stage { aspect-ratio: 16 / 9; background: #13101b; }
+#v5-film-video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+#v5-film-player .v5-film-controls > #v5-film-sound { min-width: 60px; white-space: nowrap; }
+#v5-film-player .v5-film-controls > #v5-film-time { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  #v5-film-player .v5-film-controls { gap: 5px; padding-inline: 9px; }
+  #v5-film-player .v5-film-controls > #v5-film-sound { min-width: 48px; }
+  #v5-film-player .v5-film-controls > #v5-film-time { font-size: 9px; }
+}
