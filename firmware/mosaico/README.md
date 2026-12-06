@@ -14,7 +14,7 @@
 
 ## 准备和编译
 
-固件源码取自原 Windows 交付包。以下命令从 `hardware/mosaico` 运行，生成独立的 Mosaico 工作区。ESP-IDF 使用原项目锁定的提交 `7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`，目标为 `esp32s31`。
+固件源码取自原 Windows 交付包。以下命令从 `firmware/mosaico` 运行，生成独立的 Mosaico 工作区。ESP-IDF 使用原项目锁定的提交 `7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`，目标为 `esp32s31`。
 
 ```sh
 python3 prepare.py /tmp/leef-moss

@@ -13,7 +13,7 @@
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f)](https://kingkazmax.github.io/LEEF-JIKE-S1/)
 [![License](https://img.shields.io/badge/license-TBD-lightgrey)](#license)
 
-**[在线体验](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [完整演示视频](docs/media/LEEF-Web全功能演示.mp4) · [项目汇报 PDF](docs/pitch/Motech-LEEF：桌面文件智能管理助手.pdf) · [A1 海报 & 易拉宝](#a1-路演海报--易拉宝) · [资产包下载](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/tag/s1-assets) · [English](README.en.md)
+**[在线体验](https://kingkazmax.github.io/LEEF-JIKE-S1/)** · [完整演示视频](pitch/video/LEEF-Web全功能演示.mp4) · [项目汇报 PDF](pitch/slides/Motech-LEEF：桌面文件智能管理助手.pdf) · [A1 海报 & 易拉宝](#a1-路演海报--易拉宝) · [资产包下载](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/tag/s1-assets) · [English](README.en.md)
 
 </div>
 
@@ -58,8 +58,8 @@ LEEF 读取用户选中的文件，提炼出「任务、进度、下一步」，
 </p>
 
 <p align="center">
-  <a href="docs/media/LEEF-Web全功能演示.mp4"><b>▶ Web 全功能演示（6 分钟 MP4）</b></a> ·
-  <a href="pitch/video/9aa5567f39f198c54323e5d4fdea56bb.mp4">路演短片（52 秒）</a>
+  <a href="pitch/video/LEEF-Web全功能演示.mp4"><b>▶ Web 全功能演示（6 分钟 MP4）</b></a> ·
+  <a href="pitch/video/LEEF-路演短片.mp4">路演短片（52 秒）</a>
 </p>
 
 ## 三、Web 端交互与三维展示
@@ -172,7 +172,7 @@ Windows 桌面端说明见 [`desktop/`](desktop/)：[接入说明](desktop/READM
 
 ## 八、项目汇报与海报
 
-[📄 下载项目汇报 PDF（27 页）](docs/pitch/Motech-LEEF：桌面文件智能管理助手.pdf)
+[📄 下载项目汇报 PDF（27 页）](pitch/slides/Motech-LEEF：桌面文件智能管理助手.pdf)
 
 <details open>
 <summary><b>汇报全部 27 页（点击收起）</b></summary>
@@ -217,7 +217,7 @@ Windows 桌面端说明见 [`desktop/`](desktop/)：[接入说明](desktop/READM
 </tr>
 </table>
 
-路演脚本：[`pitch/DEMO.md`](pitch/DEMO.md) · [`pitch/ROADSHOW.md`](pitch/ROADSHOW.md)
+路演脚本：[`pitch/scripts/DEMO.md`](pitch/scripts/DEMO.md) · [`pitch/scripts/ROADSHOW.md`](pitch/scripts/ROADSHOW.md)
 
 ### 大文件资产包（GitHub Release）
 
@@ -232,16 +232,22 @@ Windows 桌面端说明见 [`desktop/`](desktop/)：[接入说明](desktop/READM
 
 ## 九、仓库结构
 
-```
-LEEF-JIKE-S1/
-├── web/            前端：静态网站、交互原型、三维展示（GitHub Pages 部署源）
-├── firmware/       烧录：StackChan K151 与 ESP-Mosaico 固件
-├── hardware/cad/   结构：外壳、卡扣、装配
-├── desktop/        桌面端：Windows 接入、USB 协议、验收
-├── assets/art/     美术：表情包、品牌、角色、场景、图标
-├── pitch/          路演：海报、视频、脚本
-└── docs/           文档：赛程、交付、设计、README 素材
-```
+| 类别 | 目录 | 内容 |
+| --- | --- | --- |
+| 🌐 前端 | [`web/`](web/) | 静态网站、交互原型、三维展示（GitHub Pages 部署源） |
+| | [`cloudflare/`](cloudflare/) | Cloudflare Workers 部署配置与语音/视频接口 |
+| 🔌 烧录固件 | [`firmware/stackchan/`](firmware/stackchan/) | M5Stack StackChan K151：源码、镜像、烧录脚本、表情 |
+| | [`firmware/mosaico/`](firmware/mosaico/) | ESP-Mosaico：触屏语音桥接、`leef_avatar` 固件、USB 补丁 |
+| 🧱 硬件结构 | [`hardware/cad/`](hardware/cad/) | v0 卡扣、v1 整机装配、诊断件 |
+| 🖥 桌面端 | [`desktop/`](desktop/) | Windows 工作台源码、USB 协议、打包与台架验收 |
+| 🎨 美术资产 | [`assets/art/`](assets/art/) | 表情包、品牌、角色、场景、图标、硬件形象 |
+| | [`assets/source/`](assets/source/) | 原始素材压缩包与 SHA256 |
+| 🎤 路演 | [`pitch/slides/`](pitch/slides/) | 项目汇报 PDF |
+| | [`pitch/poster/`](pitch/poster/) | A1 展板、易拉宝 |
+| | [`pitch/video/`](pitch/video/) | Web 全功能演示、路演短片 |
+| | [`pitch/scripts/`](pitch/scripts/) | 路演脚本、提交清单、证据与检查点 |
+| 📚 文档 | [`docs/`](docs/) | 赛程规则、交付运营、产品、设计、硬件计划；`docs/readme/` 为本页素材 |
+| 📦 大文件 | [Release s1-assets](https://github.com/KINGKAZMAX/LEEF-JIKE-S1/releases/tag/s1-assets) | 研究汇报 PDF、路演循环视频、Windows 包、V84 网站包 |
 
 ## 十、快速开始
 
@@ -264,8 +270,8 @@ py -3 desktop/windows/frontend/desktop/launch.pyw
 
 ### ESP-Mosaico 固件与语音桥接源码
 
-- `hardware/mosaico/leef_avatar/` 是 `leef_avatar` 固件项目，目标为 ESP32-S31，需要配套的 ESP-Mosaico SDK 与 ESP-IDF 环境。 公开源码中的中文字库由构建者配置，请将具备使用授权的字体放入固件项目的 `components/app_hello/ui/fonts/simhei.ttf`。
-- `hardware/mosaico/firmware/` 包含语音 USB 桥接补丁。持有对应的 Windows 原始交付包时，可用 `python3 hardware/mosaico/prepare.py <目标目录> --archive <原始交付包>` 准备构建工作区。
+- `firmware/mosaico/leef_avatar/` 是 `leef_avatar` 固件项目，目标为 ESP32-S31，需要配套的 ESP-Mosaico SDK 与 ESP-IDF 环境。 公开源码中的中文字库由构建者配置，请将具备使用授权的字体放入固件项目的 `components/app_hello/ui/fonts/simhei.ttf`。
+- `firmware/mosaico/firmware/` 包含语音 USB 桥接补丁。持有对应的 Windows 原始交付包时，可用 `python3 firmware/mosaico/prepare.py <目标目录> --archive <原始交付包>` 准备构建工作区。
 - Windows 实机联动使用初始化好的 ESP-Iris 环境及 `desktop/windows/leef-mosaico/` 工作区。Mac 语音桥接从环境变量 `MOSS_API_KEY` 或终端安全输入读取凭据。
 
 各目录的第三方代码与字库保留原有版权及许可证标记。
