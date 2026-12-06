@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="300" viewBox="0 0 1400 300" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b3cf0"/></marker></defs>
+<rect width="1400" height="300" rx="20" fill="#f6f4ff"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#2a28e8">LEEF 工作流程</text>
+<g font-size="17" text-anchor="middle">
+<g><rect x="40" y="90" width="220" height="150" rx="16" fill="#fff" stroke="#4b3cf0" stroke-width="2"/><text x="150" y="130" font-size="34" font-weight="700" fill="#4b3cf0">1</text><text x="150" y="170" font-weight="700" fill="#1e1b4b">选中样本文件</text><text x="150" y="200" fill="#555">用户指向一个文件</text></g>
+<g><rect x="310" y="90" width="220" height="150" rx="16" fill="#fff" stroke="#4b3cf0" stroke-width="2"/><text x="420" y="130" font-size="34" font-weight="700" fill="#4b3cf0">2</text><text x="420" y="170" font-weight="700" fill="#1e1b4b">只读预览</text><text x="420" y="200" fill="#555">最多读取前 32 行</text></g>
+<g><rect x="580" y="90" width="240" height="150" rx="16" fill="#fff" stroke="#4b3cf0" stroke-width="2"/><text x="700" y="130" font-size="34" font-weight="700" fill="#4b3cf0">3</text><text x="700" y="170" font-weight="700" fill="#1e1b4b">在线提取前情</text><text x="700" y="198" fill="#555">task / progress / next_step</text><text x="700" y="222" fill="#555">带行号引证校验</text></g>
+<g><rect x="870" y="90" width="230" height="150" rx="16" fill="#4b3cf0"/><text x="985" y="130" font-size="34" font-weight="700" fill="#fff">4</text><text x="985" y="170" font-weight="700" fill="#fff">ESP-Iris 物理键</text><text x="985" y="200" fill="#e0dcff">用户按键确认</text></g>
+<g><rect x="1150" y="90" width="210" height="150" rx="16" fill="#fff" stroke="#4b3cf0" stroke-width="2"/><text x="1255" y="130" font-size="34" font-weight="700" fill="#4b3cf0">5</text><text x="1255" y="170" font-weight="700" fill="#1e1b4b">Windows 宿主</text><text x="1255" y="200" fill="#555">受控恢复相关资源</text></g>
+</g>
+<g stroke="#4b3cf0" stroke-width="3" marker-end="url(#a)"><line x1="262" y1="165" x2="306" y2="165"/><line x1="532" y1="165" x2="576" y2="165"/><line x1="822" y1="165" x2="866" y2="165"/><line x1="1102" y1="165" x2="1146" y2="165"/></g>
+<text x="40" y="278" font-size="15" fill="#777">预览只读，不修改原文件；提取结果须附行号引证，校验通过后才进入确认；恢复动作需物理按键确认后由宿主受控执行。</text>
+</svg>
