@@ -390,8 +390,17 @@
       paintSpeech(from,performance.now(),1-t);
       onPaint(canvas);
     }
+    var perfVisible=true, perfDeferred=false, perfIO=null;
     function schedule() {
       if(dialog)return;
+      // perf: 屏幕外或标签页隐藏时暂停自动推进，回到视口再继续
+      let perfEl=null; try{perfEl=canvas;}catch(_){}
+      if(!perfIO&&'IntersectionObserver' in window&&perfEl){
+        perfIO=new IntersectionObserver(([e])=>{perfVisible=e.isIntersecting;if(perfVisible&&perfDeferred&&!document.hidden){perfDeferred=false;schedule();}},{rootMargin:'200px 0px'});
+        perfIO.observe(perfEl);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden&&perfVisible&&perfDeferred){perfDeferred=false;schedule();}});
+      }
+      if(!perfVisible||document.hidden){perfDeferred=true;return;}
       const edge = flow[id]?.links.find(item => item.trigger === 'AFTER_TIMEOUT');
       if(edge)currentTimer=setTimeout(()=>go(edge),edge.value >= 15 ? edge.value : edge.value*1000);
     }
