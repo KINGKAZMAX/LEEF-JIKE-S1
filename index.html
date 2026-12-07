@@ -1233,6 +1233,7 @@ body.merge-home{background:#f7f7fa;color:#242331;isolation:isolate;padding-botto
 <script src="assets/figma-home/home-agents.js?v=20261206" defer></script>
 <style id="perf-cv">/* perf: 屏幕外区块跳过渲染 */
 .figma-hardware-gallery,.v5-appearance,.v5-film,.v5-closing,.v5-footer{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+[data-perf-off],[data-perf-off] *{animation-play-state:paused!important}
 @media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important}}
 </style></head>
 <body class="v5-home v4-page merge-home"><div class="motion-dial" aria-hidden="true"><span class="dial-inner"></span><span class="dial-arc"></span></div>
@@ -3023,4 +3024,5 @@ const stop=v=>{if(!v.paused){v.dataset.auto='1';v.pause();delete v.dataset.auto}
 if('IntersectionObserver'in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.inview=e.isIntersecting?'1':'0';e.isIntersecting?go(v):stop(v)}),{rootMargin:'200px 0px',threshold:0.01});vids.forEach(v=>vo.observe(v))}else vids.forEach(go);
 document.addEventListener('visibilitychange',()=>vids.forEach(v=>document.hidden?stop(v):(v.dataset.inview==='1'&&go(v))));
 })();</script>
+<script>/* perf: 屏幕外区块暂停 CSS 动画 */(()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.removeAttribute('data-perf-off');else e.target.setAttribute('data-perf-off','')}),{rootMargin:'300px 0px'});document.querySelectorAll('main > section, footer').forEach(el=>io.observe(el));})();</script>
 </body></html>
