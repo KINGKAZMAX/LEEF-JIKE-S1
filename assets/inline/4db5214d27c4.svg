@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lfa-svg" viewBox="0 0 128 128" role="img" aria-label="安静：半透明蓝紫色花瓣智能体"><style>.lfa-shell-fill{opacity:.8}.lfa-core{filter:blur(3px)}</style><defs>
+ <path id="asset-7-7-shape" d="M44 25C58 12 81 17 87 34C107 35 120 50 112 68C119 86 106 104 90 101C77 116 61 108 54 102C37 112 20 104 21 91C1 89 1 69 13 59C8 40 22 29 37 30Z"/>
+ <clipPath id="asset-7-7-clip"><use href="#asset-7-7-shape"/></clipPath>
+ <linearGradient id="asset-7-7-base" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#2D2BFF"/><stop offset=".5" stop-color="#4941FF"/><stop offset="1" stop-color="#6358FF"/></linearGradient>
+ <radialGradient id="asset-7-7-haze" cx="45%" cy="80%" r="65%"><stop stop-color="#6358ff" stop-opacity=".20"/><stop offset=".55" stop-color="#5148ff" stop-opacity=".09"/><stop offset="1" stop-color="#8b82ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="asset-7-7-rim"><stop offset=".48" stop-color="#5148ff" stop-opacity="0"/><stop offset=".79" stop-color="#918aff" stop-opacity=".10"/><stop offset="1" stop-color="#b2adff" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="asset-7-7-edge" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#c3c6ff" stop-opacity=".73"/><stop offset=".3" stop-color="#9b9aff" stop-opacity=".21"/><stop offset=".65" stop-color="#4941ff" stop-opacity=".1"/><stop offset="1" stop-color="#a29aff" stop-opacity=".37"/></linearGradient>
+ <filter id="asset-7-7-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.15"/></filter>
+ <filter id="asset-7-7-bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="asset-7-7-surface" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter>
+ </defs>
+ <g transform="rotate(4 64 64)">
+ <use href="#asset-7-7-shape" fill="#5148ff" opacity=".15" filter="url(#asset-7-7-soft)"/>
+ <g clip-path="url(#asset-7-7-clip)">
+ <use class="lfa-shell-fill" href="#asset-7-7-shape" fill="url(#asset-7-7-base)"/>
+ <g class="lfa-core" opacity=".83"><g class="core-icon" data-icon="7" transform="translate(31.5 32) scale(0.65)"><rect x="5" y="7" width="90" height="38" rx="19" fill="#397fc9"/><rect x="5" y="57" width="90" height="38" rx="19" fill="#397fc9"/><circle cx="73" cy="26" r="10" fill="#396cec"/><circle cx="27" cy="76" r="10" fill="#396cec"/></g></g>
+ <use href="#asset-7-7-shape" fill="url(#asset-7-7-haze)"/>
+ <use href="#asset-7-7-shape" fill="none" stroke="#9290ff" stroke-width="7" opacity=".24" filter="url(#asset-7-7-bloom)"/>
+ <use href="#asset-7-7-shape" fill="none" stroke="url(#asset-7-7-edge)" stroke-width="2.5" filter="url(#asset-7-7-soft)"/>
+ <use href="#asset-7-7-shape" fill="none" stroke="url(#asset-7-7-edge)" stroke-width=".6" opacity=".55"/>
+ </g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9e9" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#asset-7-7-bloom)"><path d="M55 45L53 55M69 46L67 56"/></g>
+ <g class="lfa-eyes" fill="none" stroke="#fff9ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#asset-7-7-surface)"><path d="M55 45L53 55M69 46L67 56"/></g>
+ </g></svg>
